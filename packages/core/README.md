@@ -32,6 +32,20 @@ const css = themeToCss(createTheme({ mode: "dark", background: "#0b1020", foregr
 
 Also exports `cn()`, `contrast()`, `themeToStyle()` and hooks such as `useMounted()`.
 
+**Emotion:** if your app uses Emotion, `@kineticui/core/emotion` gives you the same tokens in the `css` prop and `styled`, typed, and following dark/light mode and the accent live (`@emotion/react` is an optional peer dependency).
+
+```tsx
+import { KineticEmotionProvider } from "@kineticui/core/emotion";
+
+<ThemeProvider>
+  <KineticEmotionProvider>
+    <div css={(t) => ({ background: t.colors.surface, borderRadius: t.radii.lg })} />
+  </KineticEmotionProvider>
+</ThemeProvider>
+```
+
+See https://kinetic-ui.chaitanya-nk.com/docs/emotion for the Next.js App Router setup.
+
 Docs: https://kinetic-ui.chaitanya-nk.com
 
 Part of [Kinetic UI](https://github.com/Chaitanya-NK/kinetic-ui). MIT licensed.

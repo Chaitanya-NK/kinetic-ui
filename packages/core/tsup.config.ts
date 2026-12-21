@@ -19,4 +19,13 @@ export default defineConfig([
     external: ["react"],
     banner: { js: '"use client";' },
   },
+  {
+    // Optional Emotion adapter. @emotion/react is an optional peer dependency.
+    entry: { emotion: "src/emotion.tsx" },
+    format: ["esm"],
+    dts: true,
+    sourcemap: true,
+    external: ["react", "@emotion/react"],
+    banner: { js: '"use client";' },
+  },
 ]);

@@ -16,6 +16,8 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
 - `PieChart`: a pie (or donut, with `innerRadius`) with hover and keyboard tooltips, slice pull-out, percentage labels, a legend and `onSliceClick`.
 - `InfiniteScroll` and `useInfiniteScroll`: load more as people scroll, with loading, end and error states, retry, and a Load more button for keyboard users.
 
+- Emotion theming: `@kineticui/core/emotion` exports `KineticEmotionProvider`, a typed `kineticTheme` (colours, fonts, sizes, radii, spacing, shadows, easings, media queries) for the `css` prop and `styled`, `createKineticTheme()` to extend it, `useKineticTheme()` and `kn()`. Colours are CSS variables, so dark/light mode, accents and named themes apply to Emotion styles with no re-render. `@emotion/react` is an optional peer dependency. New "Emotion theming" docs page, including an App Router style registry.
+
 ### Fixed
 - `Calendar` no longer causes a hydration mismatch when the server and the visitor disagree on today's date (different time zone or clock). Without an explicit month it now settles on the current month after mount.
 - `Calendar` ranges ending late in the day (such as 23:59) showed the last day with low-contrast text. `aria-selected` moved from the day button to its grid cell, where it's allowed.

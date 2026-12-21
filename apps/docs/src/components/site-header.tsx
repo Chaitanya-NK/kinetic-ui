@@ -57,6 +57,7 @@ export function SiteHeader() {
     { id: "ai-tools", label: "AI tools & MCP", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/ai") },
     { id: "figma", label: "Figma kit", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/figma") },
     { id: "updating", label: "Updating components", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/updating") },
+    { id: "emotion", label: "Emotion theming", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/emotion") },
     ...blocks.map((e) => ({
       id: `block-${e.name}`,
       label: e.title,
