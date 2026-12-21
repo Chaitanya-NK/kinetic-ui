@@ -211,8 +211,20 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `searchPlaceholder?`: `string` = "Search…"
 - `selectable?`: `boolean`. Row checkboxes plus a bulk-action bar.
 - `bulkActions?`: `((selected: T[], clear: () => void) => ReactNode)`
-- `pageSize?`: `number` = 8
-- `toolbar?`: `ReactNode`. Extra controls next to the search box.
+- `pageSize?`: `number` = 8. Rows per page, or per batch in infinite mode.
+- `pagination?`: `"none" | "pages" | "infinite"` = "pages". "pages" (default), "infinite" (load as you scroll) or "none" (every row).
+- `onLoadMore?`: `(() => void | Promise<unknown>)`. Infinite mode: fetch the next batch and append it to `data`. Without it, infinite mode reveals `data` that's already loaded, `pageSize` rows at a time.
+- `hasMore?`: `boolean`. Infinite mode with `onLoadMore`: whether the server has more rows.
+- `loadingMore?`: `boolean`. Infinite mode with `onLoadMore`: set while a batch is loading (optional if onLoadMore returns a promise).
+- `maxHeight?`: `string | number`. Fixed height with a sticky header and internal scrolling. Defaults to 480px in infinite mode.
+- `resizableColumns?`: `boolean` = false. Drag a header's edge (or use arrow keys on it) to resize.
+- `reorderableColumns?`: `boolean` = false. Drag headers to reorder them.
+- `columnMenu?`: `boolean` = false. A ⋯ menu on each header for sorting, pinning, moving and hiding.
+- `columnState?`: `DataTableColumnState`
+- `defaultColumnState?`: `DataTableColumnState`
+- `onColumnStateChange?`: `((state: DataTableColumnState) => void)`
+- `storageKey?`: `string`. Save column order, widths, visibility and pins in localStorage under this key.
+- `toolbar?`: `ReactNode | ((api: DataTableColumnApi<T>) => ReactNode)`. Extra controls next to the search box. Receives the column API for building your own controls.
 - `emptyMessage?`: `ReactNode` = "No results."
 - `onRowClick?`: `((row: T) => void)`
 - `className?`: `string`

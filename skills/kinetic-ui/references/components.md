@@ -1,6 +1,6 @@
 # Kinetic UI components (v0.4.0)
 
-209 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
+211 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
 ## ai
 
@@ -51,13 +51,15 @@
 - **carousel**: Scroll-snap carousel with swipe, arrows, dots and autoplay. `import { Carousel } from "@kineticui/ui"`
 - **charts**: Dependency-free SVG bar, line, area, donut, sparkline and funnel charts, plus the shared tooltip and size helpers. `import { ChartTooltip, BarChart, LineChart, AreaChart, DonutChart, Sparkline, … } from "@kineticui/ui"`
 - **code-block**: File tabs, line numbers, highlighted lines and copy, with a tiny built-in highlighter. `import { CodeBlock } from "@kineticui/ui"`
-- **data-table**: Sortable, searchable, paginated table with row selection and bulk actions. `import { DataTable } from "@kineticui/ui"`
+- **data-cells**: Ready-made table cells: link, image with preview, popup, date, change history, status badge and tags. `import {  } from "@kineticui/ui"`
+- **data-table**: Sortable, searchable table with row selection, bulk actions, pages or infinite scroll, and columns you can resize, reorder, pin and hide. `import { DataTable } from "@kineticui/ui"`
 - **diff-viewer**: Unified and split code diff with +/- stats. `import { DiffViewer } from "@kineticui/ui"`
 - **file-preview**: Previews images, PDF, video, audio, code and CSV with download. `import { FilePreview } from "@kineticui/ui"`
 - **filter-builder**: Field / operator / value rules joined by AND or OR, with chips and applyFilters(). `import { FilterBuilder } from "@kineticui/ui"`
 - **gantt**: Project timeline with progress, milestones and a today marker. `import { Gantt } from "@kineticui/ui"`
 - **gauge**: Speedometer gauge with coloured zones, a springy needle, counting value and zone label. `import { Gauge } from "@kineticui/ui"`
 - **heatmap**: GitHub-style contribution calendar with tooltips. `import { Heatmap } from "@kineticui/ui"`
+- **infinite-scroll**: Load the next page as people scroll, with a keyboard-friendly Load more button, loading and end states, and retry on error. `import { InfiniteScroll, InfiniteScrollLoader } from "@kineticui/ui"`
 - **invoice-preview**: Printable invoice with tax, status stamp and save-as-PDF. `import { InvoicePreview } from "@kineticui/ui"`
 - **json-viewer**: Collapsible, syntax-coloured JSON with copy-path. `import { JsonViewer } from "@kineticui/ui"`
 - **kanban**: Drag-and-drop board with WIP limits and keyboard moves. `import { Kanban } from "@kineticui/ui"`

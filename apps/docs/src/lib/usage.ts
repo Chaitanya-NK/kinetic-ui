@@ -229,4 +229,67 @@ export async function POST(req: Request) {
 />`,
     },
   ],
+  "data-table": [
+    {
+      title: "Resize, reorder, pin and hide",
+      note: "Column layout is saved in localStorage under storageKey. Use columnState and onColumnStateChange to save it on your server instead.",
+      code: `<DataTable
+  data={invoices}
+  getRowId={(r) => r.id}
+  columns={[
+    { key: "id", header: "Invoice", pin: "left", lockPin: true },
+    { key: "customer", header: "Customer", sortable: true, minWidth: 180 },
+    { key: "notes", header: "Notes", hidden: true },        // people can show it from the menu
+    { key: "amount", header: "Amount", align: "right", pin: "right" },
+  ]}
+  resizableColumns
+  reorderableColumns
+  columnMenu
+  storageKey="invoices"
+/>`,
+    },
+    {
+      title: "Infinite scroll from your API",
+      code: `const { data, fetchNextPage, hasNextPage } = useInfiniteQuery(/* … */);
+
+<DataTable
+  data={data.pages.flat()}
+  columns={columns}
+  getRowId={(r) => r.id}
+  pagination="infinite"
+  maxHeight={520}
+  onLoadMore={fetchNextPage}   // return a promise and the table waits for it
+  hasMore={hasNextPage}
+/>`,
+    },
+  ],
+  "data-cells": [
+    {
+      code: `import { cells } from "@/components/ui/data-cells";
+
+const columns: DataTableColumn<Product>[] = [
+  { key: "name", header: "Product", cell: cells.image({ src: (r) => r.photo, alt: (r) => r.name, caption: (r) => r.name }) },
+  { key: "url", header: "Page", cell: cells.link({ href: (r) => r.url }) },
+  { key: "status", header: "Status", cell: cells.badge({ value: (r) => r.status, tones: { active: "success", paused: "warning" } }) },
+  { key: "tags", header: "Tags", cell: cells.tags({ value: (r) => r.tags, max: 2 }) },
+  { key: "notes", header: "Notes", cell: cells.popup({ trigger: () => "View", content: (r) => r.notes }) },
+  { key: "updated", header: "Updated", cell: cells.date({ value: (r) => r.updatedAt, format: "relative" }) },
+  { key: "history", header: "History", cell: cells.history({ entries: (r) => r.changes }) },
+];`,
+    },
+  ],
+  "infinite-scroll": [
+    {
+      code: `<InfiniteScroll
+  hasMore={hasNextPage}
+  onLoadMore={fetchNextPage}     // a returned promise blocks repeat calls until it settles
+  end={<p>You're all caught up</p>}
+>
+  {posts.map((p) => <Post key={p.id} post={p} />)}
+</InfiniteScroll>
+
+// Or build your own with the hook
+const { sentinelRef, loading } = useInfiniteScroll({ onLoadMore, hasMore });`,
+    },
+  ],
 };

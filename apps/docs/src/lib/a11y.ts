@@ -7,6 +7,9 @@ export type A11yNote = { primitive?: string; keys?: [string, string][]; note?: s
 const radix = (primitive: string, keys: [string, string][], note?: string): A11yNote => ({ primitive, keys, note });
 
 export const a11y: Record<string, A11yNote> = {
+  "data-table": { keys: [["Tab", "Move through sort buttons, column menus and resize handles"], ["Arrow Left / Right", "On a resize handle: narrow or widen the column (Shift for bigger steps)"], ["Enter / Home", "On a resize handle: reset the width"], ["Enter / Space", "On a column menu: open sort, pin, move and hide options"]], note: "Sorted columns set aria-sort. Resize handles are separators with aria-valuenow. Moving, pinning and hiding a column is announced in a polite live region, and every drag action has a menu equivalent." },
+  "data-cells": { note: "Links that open a new tab say so to screen readers. Image previews are buttons named after the image and open a labelled dialog. Dates use a <time> element with the full date as a title. Popup and history cells are popover buttons." },
+  "infinite-scroll": { keys: [["Tab", "Reach the Load more button, which appears when focused"], ["Enter", "Load the next page"]], note: "Loading, end and error states are announced in a polite live region, and a failed load offers Try again." },
   "dynamic-island": { keys: [["Enter / Space", "Expand the island"], ["Esc", "Collapse"]], note: "Activity changes are announced through a polite live region. Controls inside are labelled buttons." },
   "morph-surface": { keys: [["Enter / Space", "Open the panel"], ["Esc", "Close and return focus to the button"]], note: "The open panel is a labelled dialog and focus moves to its first field. The success state is a role=status message." },
   "theme-ripple": { note: "The ripple is skipped for reduced motion and in browsers without View Transitions; the theme still changes instantly." },

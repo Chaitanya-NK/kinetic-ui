@@ -2,6 +2,14 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`) share one version number.
 
+## [Unreleased]
+
+### Added
+- `DataTable` columns can be resized (drag the edge, or arrow keys on the handle; double-click resets), reordered (drag a header), pinned left or right (sticky while scrolling sideways, with `lockPin` for columns that must stay put) and hidden. New `columnMenu` adds a ⋯ menu per header for sorting, pinning, moving and hiding, so every drag action also works from the keyboard. Column layout can be controlled (`columnState`, `onColumnStateChange`) or saved in localStorage with `storageKey`. Column options: `minWidth`, `maxWidth`, `resizable`, `reorderable`, `pin`, `lockPin`, `hidden`, `hideable`, `label`.
+- `DataTable` infinite scroll: `pagination="infinite"` with `onLoadMore` and `hasMore` (or reveal already-loaded rows in batches), plus `maxHeight` for a sticky header. `pagination="none"` shows every row. `toolbar` can be a function that receives the column API.
+- `cells`: ready-made table cells for links, images with a full-size preview, popups, dates (relative, date, time), change history with a timeline popover, status badges and tags. New Data Cells docs page.
+- `InfiniteScroll` and `useInfiniteScroll`: load more as people scroll, with loading, end and error states, retry, and a Load more button for keyboard users.
+
 ## [0.4.0] — 2026-11-18
 
 ### Added

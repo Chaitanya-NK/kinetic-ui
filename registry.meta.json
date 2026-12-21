@@ -367,7 +367,17 @@
   "data-table": {
     "title": "Data Table",
     "category": "data",
-    "description": "Sortable, searchable, paginated table with row selection and bulk actions."
+    "description": "Sortable, searchable table with row selection, bulk actions, pages or infinite scroll, and columns you can resize, reorder, pin and hide."
+  },
+  "data-cells": {
+    "title": "Data Cells",
+    "category": "data",
+    "description": "Ready-made table cells: link, image with preview, popup, date, change history, status badge and tags."
+  },
+  "infinite-scroll": {
+    "title": "Infinite Scroll",
+    "category": "data",
+    "description": "Load the next page as people scroll, with a keyboard-friendly Load more button, loading and end states, and retry on error."
   },
   "charts": {
     "title": "Charts",

@@ -11,6 +11,8 @@ import {
   Carousel,
   CodeBlock,
   DataTable,
+  InfiniteScroll,
+  cells,
   DiffViewer,
   DonutChart,
   FunnelChart,
@@ -29,6 +31,7 @@ import {
   WeekCalendar,
   toast,
   type DataTableColumn,
+  type HistoryEntry,
   type KanbanColumn,
   type LogLine,
 } from "@kineticui/ui";
@@ -62,11 +65,12 @@ const invoices: Invoice[] = Array.from({ length: 23 }, (_, i) => {
 
 const tone = { Paid: "success", Pending: "warning", Overdue: "danger" } as const;
 const invoiceCols: DataTableColumn<Invoice>[] = [
-  { key: "id", header: "Invoice", sortable: true, cell: (r) => <span className="font-mono text-xs">{r.id}</span> },
+  { key: "id", header: "Invoice", sortable: true, pin: "left", width: 120, cell: (r) => <span className="font-mono text-xs">{r.id}</span> },
   {
     key: "customer",
     header: "Customer",
     sortable: true,
+    width: 240,
     cell: (r) => (
       <div className="flex items-center gap-2.5">
         <Avatar alt={r.customer} size="sm" />
@@ -79,8 +83,91 @@ const invoiceCols: DataTableColumn<Invoice>[] = [
   },
   { key: "status", header: "Status", sortable: true, cell: (r) => <Badge variant={tone[r.status]} dot>{r.status}</Badge> },
   { key: "date", header: "Date", sortable: true, cell: (r) => <span className="text-muted">{r.date}</span> },
-  { key: "amount", header: "Amount", sortable: true, align: "right", cell: (r) => `$${r.amount.toLocaleString("en-US")}` },
+  { key: "amount", header: "Amount", sortable: true, align: "right", width: 120, cell: (r) => `$${r.amount.toLocaleString("en-US")}` },
 ];
+
+/* ---- data-cells demo: a product catalogue */
+type Product = { sku: string; name: string; img: string; url: string; status: string; tags: string[]; updated: string; notes: string; history: HistoryEntry[] };
+const swatch = (a: string, b: string) =>
+  `data:image/svg+xml;utf8,${encodeURIComponent(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 120 120"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="${a}"/><stop offset="1" stop-color="${b}"/></linearGradient></defs><rect width="120" height="120" fill="url(#g)"/><circle cx="60" cy="60" r="26" fill="none" stroke="#0B0B0C" stroke-opacity=".35" stroke-width="6"/></svg>`)}`;
+const products: Product[] = [
+  { sku: "KN-201", name: "Orbit desk lamp", img: swatch("#C6F432", "#5B7A12"), url: "https://kinetic.dev/p/orbit", status: "active", tags: ["lighting", "desk", "new"], updated: "2026-06-15T08:10:00+05:30", notes: "Ships with a USB-C cable. Restock due on 22 June.", history: [
+    { at: "2026-06-15T08:10:00+05:30", label: "Price set to $89", by: "Maya Kapoor" },
+    { at: "2026-06-12T16:30:00+05:30", label: "Marked as new", by: "Rohan Joshi" },
+    { at: "2026-06-02T11:00:00+05:30", label: "Created", by: "Maya Kapoor" },
+  ] },
+  { sku: "KN-202", name: "Drift chair", img: swatch("#7C8CFF", "#2B3170"), url: "https://kinetic.dev/p/drift", status: "paused", tags: ["seating"], updated: "2026-06-13T19:45:00+05:30", notes: "Paused while the supplier swaps fabric.", history: [
+    { at: "2026-06-13T19:45:00+05:30", label: "Paused", by: "Kemi Okafor", detail: "Fabric supplier change" },
+    { at: "2026-05-20T10:00:00+05:30", label: "Created", by: "Kemi Okafor" },
+  ] },
+  { sku: "KN-203", name: "Pulse speaker", img: swatch("#F4A86A", "#7A3E12"), url: "https://kinetic.dev/p/pulse", status: "active", tags: ["audio", "bluetooth", "portable", "gift"], updated: "2026-06-15T09:55:00+05:30", notes: "Best seller this month.", history: [
+    { at: "2026-06-15T09:55:00+05:30", label: "Stock updated to 340", by: "Arjun Rao" },
+  ] },
+  { sku: "KN-204", name: "Fold notebook", img: swatch("#E5E5E5", "#6B6B6B"), url: "https://kinetic.dev/p/fold", status: "archived", tags: ["stationery"], updated: "2026-04-01T12:00:00+05:30", notes: "Replaced by the Fold Pro.", history: [
+    { at: "2026-04-01T12:00:00+05:30", label: "Archived", by: "Lena Fischer" },
+    { at: "2026-01-10T12:00:00+05:30", label: "Created", by: "Lena Fischer" },
+  ] },
+];
+const productCols: DataTableColumn<Product>[] = [
+  { key: "name", header: "Product", sortable: true, pin: "left", lockPin: true, width: 220, cell: cells.image({ src: (r) => r.img, alt: (r) => r.name, caption: (r) => <span className="font-medium">{r.name}</span> }) },
+  { key: "status", header: "Status", sortable: true, width: 120, cell: cells.badge({ value: (r) => r.status, tones: { active: "success", paused: "warning", archived: "neutral" }, dot: true }) },
+  { key: "url", header: "Store page", width: 190, cell: cells.link({ href: (r) => r.url }) },
+  { key: "tags", header: "Tags", width: 220, accessor: (r) => r.tags.join(" "), cell: cells.tags({ value: (r) => r.tags, max: 2 }) },
+  { key: "notes", header: "Notes", width: 150, cell: cells.popup({ trigger: () => "View note", content: (r) => r.notes, label: (r) => `View note for ${r.name}` }) },
+  { key: "updated", header: "Updated", sortable: true, width: 150, accessor: (r) => new Date(r.updated), cell: cells.date({ value: (r) => r.updated, format: "relative" }) },
+  { key: "history", header: "History", width: 220, accessor: (r) => r.history.length, cell: cells.history({ entries: (r) => r.history }) },
+];
+
+/* ---- infinite-scroll demo: a feed that fetches pages */
+type Activity = { id: number; who: string; what: string; when: string };
+const verbs = ["merged a pull request", "opened an issue", "deployed to production", "left a review", "published a release", "closed a ticket"];
+const makeActivity = (start: number, n: number): Activity[] =>
+  Array.from({ length: n }, (_, k) => {
+    const i = start + k;
+    return { id: i, who: people[(i * 5) % people.length]!, what: verbs[(i * 7) % verbs.length]!, when: `${2 + i * 3}m ago` };
+  });
+
+function InfiniteFeedDemo() {
+  const [items, setItems] = React.useState(() => makeActivity(0, 12));
+  const done = items.length >= 60;
+  return (
+    <div className="h-[420px] w-full max-w-md overflow-y-auto rounded-2xl border border-border bg-surface" id="feed-scroll">
+      <InfiniteScroll
+        className="divide-y divide-border"
+        hasMore={!done}
+        onLoadMore={() => new Promise<void>((res) => window.setTimeout(() => { setItems((x) => [...x, ...makeActivity(x.length, 12)]); res(); }, 700))}
+        end={<p className="py-4 text-center text-xs text-subtle">You're all caught up</p>}
+      >
+        {items.map((a) => (
+          <div key={a.id} className="flex items-center gap-3 px-4 py-3 text-sm">
+            <Avatar alt={a.who} size="sm" />
+            <p className="min-w-0 flex-1 truncate"><span className="font-medium">{a.who}</span> <span className="text-muted">{a.what}</span></p>
+            <span className="shrink-0 text-xs text-subtle">{a.when}</span>
+          </div>
+        ))}
+      </InfiniteScroll>
+    </div>
+  );
+}
+
+function InfiniteTableDemo() {
+  const [rows, setRows] = React.useState(() => invoices.slice(0, 10));
+  const all = React.useMemo(() => Array.from({ length: 80 }, (_, i) => ({ ...invoices[i % invoices.length]!, id: `INV-${2000 + i}` })), []);
+  return (
+    <DataTable
+      className="w-full"
+      data={rows}
+      columns={invoiceCols}
+      getRowId={(r) => r.id}
+      searchable={false}
+      pagination="infinite"
+      pageSize={10}
+      maxHeight={360}
+      hasMore={rows.length < all.length}
+      onLoadMore={() => new Promise<void>((res) => window.setTimeout(() => { setRows((r) => all.slice(0, r.length + 10)); res(); }, 600))}
+    />
+  );
+}
 
 function KanbanDemo() {
   type Card = { id: string; title: string; tag: string; who: string };
@@ -190,6 +277,10 @@ export const dataDemos: Record<string, () => React.ReactNode> = {
       getRowId={(r) => r.id}
       selectable
       pageSize={6}
+      resizableColumns
+      reorderableColumns
+      columnMenu
+      storageKey="docs-invoices"
       searchPlaceholder="Search invoices"
       toolbar={<Button size="sm" variant="secondary" className="ml-auto">Export CSV</Button>}
       bulkActions={(rows, clear) => (
@@ -199,6 +290,15 @@ export const dataDemos: Record<string, () => React.ReactNode> = {
         </>
       )}
     />
+  ),
+  "data-cells": () => (
+    <DataTable className="w-full" data={products} columns={productCols} getRowId={(r) => r.sku} searchPlaceholder="Search products" pagination="none" resizableColumns columnMenu />
+  ),
+  "infinite-scroll": () => (
+    <div className="grid w-full items-start gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
+      <InfiniteFeedDemo />
+      <InfiniteTableDemo />
+    </div>
   ),
   charts: () => (
     <div className="grid w-full gap-8 lg:grid-cols-2">
