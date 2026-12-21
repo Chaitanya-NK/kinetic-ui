@@ -24,6 +24,7 @@ import {
   Kanban,
   Leaderboard,
   LineChart,
+  PieChart,
   LogViewer,
   Sparkline,
   StatCard,
@@ -383,7 +384,11 @@ export const dataDemos: Record<string, () => React.ReactNode> = {
         <div className="mb-4 text-sm font-medium">Checkout funnel</div>
         <FunnelChart steps={[{ label: "Visited", value: 12400 }, { label: "Added to cart", value: 4210 }, { label: "Checkout", value: 2120 }, { label: "Purchased", value: 1380 }]} />
       </div>
-      <div className="rounded-2xl border border-border bg-surface p-5 lg:col-span-2">
+      <div className="rounded-2xl border border-border bg-surface p-5">
+        <div className="mb-4 text-sm font-medium">Plan mix</div>
+        <PieChart data={[{ label: "Free", value: 6120 }, { label: "Pro", value: 2840 }, { label: "Team", value: 1290 }, { label: "Enterprise", value: 310 }]} size={190} title="Customers by plan" />
+      </div>
+      <div className="rounded-2xl border border-border bg-surface p-5">
         <div className="mb-3 text-sm font-medium">Latency p50 / p95 (ms)</div>
         <LineChart data={Array.from({ length: 24 }, (_, i) => ({ hour: `${i}:00`, p50: Math.round(80 + Math.sin(i / 3) * 18), p95: Math.round(190 + Math.sin(i / 3) * 40 + (i === 14 ? 120 : 0)) }))} index="hour" series={[{ key: "p50" }, { key: "p95", color: "#F4A86A" }]} height={200} />
       </div>

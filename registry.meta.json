@@ -229,6 +229,16 @@
     "category": "forms",
     "description": "Scroll-wheel hours, minutes and AM/PM."
   },
+  "date-time-picker": {
+    "title": "Date Time Picker",
+    "category": "forms",
+    "description": "Pick a day and a time in one popover: calendar, time wheels and quick picks like Tomorrow 9 AM."
+  },
+  "relative-date-range": {
+    "title": "Relative Date Range",
+    "category": "forms",
+    "description": "Time range picker with quick-selects (Last 24 hours, Yesterday, Last week) and date math like now-1d/d, plus a parser you can use on its own."
+  },
   "rating": {
     "title": "Rating",
     "category": "forms",
@@ -392,7 +402,7 @@
   "charts": {
     "title": "Charts",
     "category": "data",
-    "description": "Dependency-free SVG bar, line, area, donut, sparkline and funnel charts, plus the shared tooltip and size helpers."
+    "description": "Dependency-free SVG bar (grouped or stacked), line, area, pie, donut, sparkline and funnel charts with hover tooltips, plus the shared tooltip and size helpers."
   },
   "stat-card": {
     "title": "Stat Card",

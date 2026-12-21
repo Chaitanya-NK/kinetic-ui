@@ -1,6 +1,6 @@
 # Kinetic UI components (v0.4.0)
 
-213 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
+215 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
 ## ai
 
@@ -49,7 +49,7 @@
 - **bulk-action-bar**: Floating toolbar for selected rows with select-all, shortcuts and Esc to clear. `import { BulkActionBar } from "@kineticui/ui"`
 - **candlestick-chart**: OHLC candles with volume, moving averages, crosshair price readout and a last-price tag. `import { CandlestickChart } from "@kineticui/ui"`
 - **carousel**: Scroll-snap carousel with swipe, arrows, dots and autoplay. `import { Carousel } from "@kineticui/ui"`
-- **charts**: Dependency-free SVG bar, line, area, donut, sparkline and funnel charts, plus the shared tooltip and size helpers. `import { ChartTooltip, BarChart, LineChart, AreaChart, DonutChart, Sparkline, … } from "@kineticui/ui"`
+- **charts**: Dependency-free SVG bar (grouped or stacked), line, area, pie, donut, sparkline and funnel charts with hover tooltips, plus the shared tooltip and size helpers. `import { ChartTooltip, BarChart, LineChart, AreaChart, DonutChart, PieChart, … } from "@kineticui/ui"`
 - **code-block**: File tabs, line numbers, highlighted lines and copy, with a tiny built-in highlighter. `import { CodeBlock } from "@kineticui/ui"`
 - **column-chooser**: A Columns button that opens a transfer list in a dialog to pick and order table columns, saved to localStorage. `import { ColumnChooser } from "@kineticui/ui"`
 - **data-cells**: Ready-made table cells: link, image with preview, popup, date, change history, status badge and tags. `import {  } from "@kineticui/ui"`
@@ -138,6 +138,7 @@
 - **color-picker**: Saturation area, hue slider, hex field, eyedropper and swatches. `import { ColorPicker } from "@kineticui/ui"`
 - **combobox**: Searchable select; set multiple for tag-style multi-select, with create. `import { Combobox } from "@kineticui/ui"`
 - **currency-input**: Formats money as you type per currency and locale, with presets and limits. `import { CurrencyInput } from "@kineticui/ui"`
+- **date-time-picker**: Pick a day and a time in one popover: calendar, time wheels and quick picks like Tomorrow 9 AM. `import { DateTimePicker } from "@kineticui/ui"`
 - **emoji-picker**: Searchable emoji picker with recents, plus Slack-style reaction chips. `import { EmojiPicker, ReactionBar } from "@kineticui/ui"`
 - **file-dropzone**: Drag-and-drop uploads with validation, plus FileItem progress rows. `import { FileDropzone, FileItem } from "@kineticui/ui"`
 - **font-picker**: Font chooser with categories, live preview text and optional Google Fonts loading. `import { FontPicker } from "@kineticui/ui"`
@@ -153,6 +154,7 @@
 - **phone-input**: Country picker with auto-formatting and E.164 output. `import { PhoneInput } from "@kineticui/ui"`
 - **radio-group**: Radio, RadioGroup and selectable RadioCard. `import { RadioGroup, Radio, RadioCard } from "@kineticui/ui"`
 - **rating**: Star rating with hover preview, labels and keyboard support. `import { Rating } from "@kineticui/ui"`
+- **relative-date-range**: Time range picker with quick-selects (Last 24 hours, Yesterday, Last week) and date math like now-1d/d, plus a parser you can use on its own. `import { RelativeDateRangePicker } from "@kineticui/ui"`
 - **rich-text-editor**: WYSIWYG editor with toolbar, shortcuts, plain-text paste and word count. `import { RichTextEditor } from "@kineticui/ui"`
 - **search-input**: Search field with clear button, / shortcut and result count. `import { SearchInput } from "@kineticui/ui"`
 - **select**: Custom select with groups, icons and descriptions. `import { Select } from "@kineticui/ui"`

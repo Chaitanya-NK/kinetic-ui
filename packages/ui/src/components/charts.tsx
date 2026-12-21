@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@kineticui/core";
 
 /* Dependency-free SVG charts. Colours default to the accent plus a muted palette. */
@@ -344,6 +344,190 @@ export function DonutChart({
           </li>
         ))}
       </ul>
+    </div>
+  );
+}
+
+/** Point on a circle, 0 rad = 12 o'clock, clockwise. */
+const polar = (cx: number, cy: number, r: number, a: number) => [cx + r * Math.sin(a), cy - r * Math.cos(a)] as const;
+
+function arcPath(cx: number, cy: number, r: number, inner: number, a0: number, a1: number) {
+  const large = a1 - a0 > Math.PI ? 1 : 0;
+  // A full circle can't be drawn with one arc; split it.
+  if (a1 - a0 >= Math.PI * 2 - 1e-6) {
+    const outer = `M${cx} ${cy - r}A${r} ${r} 0 1 1 ${cx} ${cy + r}A${r} ${r} 0 1 1 ${cx} ${cy - r}Z`;
+    return inner > 0 ? `${outer}M${cx} ${cy - inner}A${inner} ${inner} 0 1 0 ${cx} ${cy + inner}A${inner} ${inner} 0 1 0 ${cx} ${cy - inner}Z` : outer;
+  }
+  const [x0, y0] = polar(cx, cy, r, a0);
+  const [x1, y1] = polar(cx, cy, r, a1);
+  if (inner <= 0) return `M${cx} ${cy}L${x0} ${y0}A${r} ${r} 0 ${large} 1 ${x1} ${y1}Z`;
+  const [x2, y2] = polar(cx, cy, inner, a1);
+  const [x3, y3] = polar(cx, cy, inner, a0);
+  return `M${x0} ${y0}A${r} ${r} 0 ${large} 1 ${x1} ${y1}L${x2} ${y2}A${inner} ${inner} 0 ${large} 0 ${x3} ${y3}Z`;
+}
+
+export type PieChartProps = {
+  data: DonutSlice[];
+  /** Diameter in px. Default 240. */
+  size?: number;
+  /** 0 for a pie; a fraction of the radius (e.g. 0.6) for a donut. Default 0. */
+  innerRadius?: number;
+  /** Show percentage labels on slices big enough to hold them. Default true. */
+  labels?: boolean;
+  /** Pull the hovered slice outward. Default true. */
+  explode?: boolean;
+  /** Gap between slices in px. Default 2. */
+  gap?: number;
+  legend?: boolean;
+  format?: (v: number) => string;
+  /** Accessible name for the chart. */
+  title?: string;
+  onSliceClick?: (slice: DonutSlice, index: number) => void;
+  className?: string;
+};
+
+/**
+ * Pie (or donut, with `innerRadius`) chart with hover and keyboard tooltips, slice pull-out,
+ * percentage labels and a legend. Slices are focusable and announce their value.
+ */
+export function PieChart({
+  data,
+  size = 240,
+  innerRadius = 0,
+  labels = true,
+  explode = true,
+  gap = 2,
+  legend = true,
+  format = defaultFormat,
+  title = "Pie chart",
+  onSliceClick,
+  className,
+}: PieChartProps) {
+  const reduce = useReducedMotion();
+  const [active, setActive] = React.useState<number | null>(null);
+  const [tip, setTip] = React.useState<ChartTip>(null);
+  const wrap = React.useRef<HTMLDivElement>(null);
+  const total = data.reduce((a, d) => a + Math.max(0, d.value), 0);
+  const pad = explode ? 10 : 2;
+  const cx = size / 2;
+  const cy = size / 2;
+  const r = size / 2 - pad;
+  const inner = Math.max(0, Math.min(0.9, innerRadius)) * r;
+  const pct = (v: number) => (total ? (v / total) * 100 : 0);
+  const pctText = (v: number) => {
+    const p = pct(v);
+    return p > 0 && p < 1 ? "<1%" : `${Math.round(p)}%`;
+  };
+
+  let a = 0;
+  const slices = data.map((d, i) => {
+    const sweep = total ? (Math.max(0, d.value) / total) * Math.PI * 2 : 0;
+    const s = { d, i, a0: a, a1: a + sweep, mid: a + sweep / 2, color: d.color ?? chartPalette[i % chartPalette.length]! };
+    a += sweep;
+    return s;
+  });
+
+  const show = (i: number, x?: number, y?: number) => {
+    setActive(i);
+    const s = slices[i]!;
+    const [tx, ty] = x === undefined ? polar(cx, cy, (r + inner) / 2, s.mid) : [x, y!];
+    setTip({ x: tx, y: ty, label: s.d.label, rows: [{ name: format(s.d.value), value: pctText(s.d.value), color: s.color }] });
+  };
+  const hide = () => {
+    setActive(null);
+    setTip(null);
+  };
+
+  return (
+    <div className={cn("flex flex-wrap items-center gap-6", className)}>
+      <div ref={wrap} className="relative shrink-0" style={{ width: size, height: size }}>
+        <svg width={size} height={size} viewBox={`0 0 ${size} ${size}`} role="group" aria-label={title} className="overflow-visible">
+          {total === 0 && <circle cx={cx} cy={cy} r={r} fill="var(--kn-surface-raised)" />}
+          {slices.map((s) => {
+            if (s.a1 - s.a0 <= 0) return null;
+            const isOn = active === s.i;
+            const [dx, dy] = explode && isOn && slices.length > 1 ? polar(0, 0, 8, s.mid) : [0, 0];
+            const single = s.a1 - s.a0 >= Math.PI * 2 - 1e-6;
+            return (
+              <motion.path
+                key={s.d.label}
+                d={arcPath(cx, cy, r, inner, s.a0, s.a1)}
+                fill={s.color}
+                stroke="var(--kn-surface)"
+                strokeWidth={single ? 0 : gap}
+                strokeLinejoin="round"
+                tabIndex={0}
+                role="img"
+                aria-label={`${s.d.label}: ${format(s.d.value)}, ${pctText(s.d.value)}`}
+                initial={reduce ? false : { opacity: 0, scale: 0.6 }}
+                animate={{ opacity: active === null || isOn ? 1 : 0.45, scale: 1, x: dx, y: dy }}
+                transition={{ type: "spring", stiffness: 260, damping: 24, opacity: { duration: 0.15 } }}
+                style={{ transformOrigin: `${cx}px ${cy}px`, transformBox: "view-box" }}
+                onPointerMove={(e) => {
+                  const box = wrap.current!.getBoundingClientRect();
+                  show(s.i, e.clientX - box.left, e.clientY - box.top);
+                }}
+                onPointerLeave={hide}
+                onFocus={() => show(s.i)}
+                onBlur={hide}
+                onClick={() => onSliceClick?.(s.d, s.i)}
+                onKeyDown={(e) => {
+                  if ((e.key === "Enter" || e.key === " ") && onSliceClick) {
+                    e.preventDefault();
+                    onSliceClick(s.d, s.i);
+                  }
+                }}
+                className={cn("outline-none focus-visible:[stroke:var(--kn-foreground)]", onSliceClick && "cursor-pointer")}
+              />
+            );
+          })}
+          {labels &&
+            slices.map((s) => {
+              const sweep = s.a1 - s.a0;
+              // Only label slices with room for the text.
+              if (sweep < 0.35) return null;
+              const [lx, ly] = polar(cx, cy, inner ? (r + inner) / 2 : r * 0.64, s.mid);
+              const [dx, dy] = explode && active === s.i ? polar(0, 0, 8, s.mid) : [0, 0];
+              return (
+                <text
+                  key={`l-${s.d.label}`}
+                  x={lx + dx}
+                  y={ly + dy}
+                  textAnchor="middle"
+                  dominantBaseline="central"
+                  aria-hidden
+                  className="pointer-events-none select-none font-mono text-[11px] font-semibold transition-[x,y] duration-200"
+                  style={{ fill: "#0B0B0C" }}
+                >
+                  {pctText(s.d.value)}
+                </text>
+              );
+            })}
+          {inner > 0 && (
+            <text x={cx} y={cy} textAnchor="middle" dominantBaseline="central" aria-hidden className="pointer-events-none font-display text-xl font-semibold" style={{ fill: "var(--kn-foreground)" }}>
+              {format(active === null ? total : data[active]!.value)}
+            </text>
+          )}
+        </svg>
+        <ChartTooltip tip={tip} />
+      </div>
+      {legend && (
+        <ul className="flex min-w-0 flex-col gap-2 text-sm" aria-label="Legend">
+          {slices.map((s) => (
+            <li
+              key={s.d.label}
+              onPointerEnter={() => show(s.i)}
+              onPointerLeave={hide}
+              className={cn("flex items-center gap-2.5 transition-opacity", active !== null && active !== s.i && "opacity-40")}
+            >
+              <span aria-hidden className="size-2.5 shrink-0 rounded-[3px]" style={{ background: s.color }} />
+              <span className="min-w-24 truncate text-muted">{s.d.label}</span>
+              <span className="ml-auto pl-3 font-mono text-xs tabular-nums text-foreground">{format(s.d.value)}</span>
+              <span className="w-10 text-right font-mono text-xs tabular-nums text-subtle">{pctText(s.d.value)}</span>
+            </li>
+          ))}
+        </ul>
+      )}
     </div>
   );
 }

@@ -10,7 +10,15 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
 - `cells`: ready-made table cells for links, images with a full-size preview, popups, dates (relative, date, time), change history with a timeline popover, status badges and tags. New Data Cells docs page.
 - `TransferList`: two lists side by side to move items across, filter, and drag the chosen ones into order. Items can be `locked` to the chosen side. Full keyboard support: Space selects, Enter moves, Alt+Arrow reorders.
 - `ColumnChooser`: a Columns button that opens a transfer list in a dialog to pick and order columns. Add it to a DataTable with `columnChooser` (saved with the table's `storageKey`), or use it on its own with `columns` and `storageKey`. `readSavedColumns` reads a saved choice.
+- `DateTimePicker`: a calendar and time wheels in one popover, with quick picks (Now, In 1 hour, Tomorrow 9 AM, Next Monday), 12- or 24-hour clocks, minute steps and disabled days.
+- `RelativeDateRangePicker`: quick-selects (Last 15 minutes … This year, including Yesterday and Last week), From and To fields that take date math like `now-1d/d` and `now/w`, and a calendar for fixed dates. The value keeps the expressions so saved views stay relative.
+- `parseRelativeDate`, `resolveRelativeRange`, `describeRelativeDate` and `relativePresets`: Grafana/Elasticsearch-style date math (`now-7d`, `now/M`, `now-1w/w`, `2026-06-01||+1M/d`) with no date library. Covered by new unit tests.
+- `PieChart`: a pie (or donut, with `innerRadius`) with hover and keyboard tooltips, slice pull-out, percentage labels, a legend and `onSliceClick`.
 - `InfiniteScroll` and `useInfiniteScroll`: load more as people scroll, with loading, end and error states, retry, and a Load more button for keyboard users.
+
+### Fixed
+- `Calendar` no longer causes a hydration mismatch when the server and the visitor disagree on today's date (different time zone or clock). Without an explicit month it now settles on the current month after mount.
+- `Calendar` ranges ending late in the day (such as 23:59) showed the last day with low-contrast text. `aria-selected` moved from the day button to its grid cell, where it's allowed.
 
 ## [0.4.0] — 2026-11-18
 

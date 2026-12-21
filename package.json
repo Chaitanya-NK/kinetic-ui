@@ -24,7 +24,7 @@
     "test:e2e": "playwright test",
     "test:a11y": "playwright test --project=a11y",
     "test:visual": "playwright test --project=visual",
-    "test:unit": "npm test -w @kineticui/cli",
+    "test:unit": "npm test -w @kineticui/cli && node --test packages/ui/test/*.test.mjs",
     "figma": "node figma/build.mjs",
     "test:figma": "node figma/build.mjs && node figma/test/smoke.mjs"
   },

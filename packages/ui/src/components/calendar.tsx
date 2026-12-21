@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
-import { cn } from "@kineticui/core";
+import { cn, useMounted } from "@kineticui/core";
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "@kineticui/icons";
 
 export type DateRange = { from?: Date; to?: Date };
@@ -30,12 +30,26 @@ export type CalendarProps =
 /** Month grid with single or range selection and full keyboard support. No date library needed. */
 export function Calendar(props: CalendarProps) {
   const { weekStartsOn = 0, disabled, locale = "en-US", className } = props;
-  const initial = props.defaultMonth ?? (props.mode === "range" ? props.selected?.from : props.selected) ?? new Date();
+  const explicit = props.defaultMonth ?? (props.mode === "range" ? props.selected?.from : props.selected);
+  // "This month" and "today" come from the viewer's clock, which the server can't know. Without an
+  // explicit month, render a fixed placeholder month hidden until mount, then jump to today, so the
+  // server and hydration render match whatever the time zone.
+  const mounted = useMounted();
+  const initial = explicit ?? new Date(2000, 0, 1);
   const [month, setMonth] = React.useState(new Date(initial.getFullYear(), initial.getMonth(), 1));
   const [focus, setFocus] = React.useState<Date>(startOfDay(initial));
   const [hover, setHover] = React.useState<Date>();
   const gridRef = React.useRef<HTMLDivElement>(null);
-  const today = startOfDay(new Date());
+  const today = mounted ? startOfDay(new Date()) : undefined;
+  const waiting = !mounted && !explicit;
+  React.useEffect(() => {
+    if (explicit) return;
+    const now = new Date();
+    setMonth(new Date(now.getFullYear(), now.getMonth(), 1));
+    setFocus(startOfDay(now));
+    // Only on mount.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
 
   const days = React.useMemo(() => {
     const first = new Date(month.getFullYear(), month.getMonth(), 1);
@@ -72,7 +86,7 @@ export function Calendar(props: CalendarProps) {
   };
 
   return (
-    <div className={cn("w-[280px] select-none", className)}>
+    <div className={cn("w-[280px] select-none", className)} style={waiting ? { visibility: "hidden" } : undefined}>
       <div className="mb-3 flex items-center justify-between">
         <button type="button" aria-label="Previous month" onClick={() => setMonth(new Date(month.getFullYear(), month.getMonth() - 1, 1))} className="flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-overlay hover:text-foreground">
           <ChevronLeftIcon size={16} />
@@ -98,16 +112,16 @@ export function Calendar(props: CalendarProps) {
           const isDisabled = disabled?.(d) ?? false;
           const selectedSingle = props.mode !== "range" && sameDay(d, props.selected as Date | undefined);
           const edge = range && (sameDay(d, range.from) || sameDay(d, range.to));
-          const mid = range && inRange(d);
+          // Edges win: a range ending at 23:59 would otherwise make its last day both edge and middle.
+          const mid = range && !edge && inRange(d);
           const isFocus = sameDay(d, focus);
           return (
-            <span key={d.toISOString()} role="gridcell" className={cn("flex justify-center", mid && "bg-accent-soft")}>
+            <span key={d.toISOString()} role="gridcell" aria-selected={selectedSingle || edge || mid || undefined} className={cn("flex justify-center", mid && "bg-accent-soft")}>
               <button
                 type="button"
                 tabIndex={isFocus ? 0 : -1}
                 data-focus={isFocus}
                 disabled={isDisabled}
-                aria-selected={selectedSingle || edge || undefined}
                 aria-label={new Intl.DateTimeFormat(locale, { dateStyle: "full" }).format(d)}
                 onClick={() => {
                   setFocus(d);

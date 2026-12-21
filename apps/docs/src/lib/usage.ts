@@ -331,4 +331,53 @@ const { sentinelRef, loading } = useInfiniteScroll({ onLoadMore, hasMore });`,
 const initial = readSavedColumns("report") ?? defaultColumns;`,
     },
   ],
+  "date-time-picker": [
+    {
+      code: `const [startsAt, setStartsAt] = useState<Date | null>(null);
+
+<DateTimePicker
+  value={startsAt}
+  onValueChange={setStartsAt}
+  minuteStep={15}
+  hour12={false}
+  disabled={(d) => d < new Date()}              // no past days
+  shortcuts={[{ label: "Tomorrow 9 AM", value: () => tomorrowAt(9) }]}
+/>`,
+    },
+  ],
+  "relative-date-range": [
+    {
+      title: "Picker",
+      note: "Save value.relative, not the dates, so a saved \"Last week\" still means last week next month.",
+      code: `<RelativeDateRangePicker
+  defaultValue={{ from: "now-1w/w", to: "now-1w/w" }}   // Last week
+  onValueChange={({ from, to, relative, label }) => {
+    setQuery({ from, to });
+    saveView(relative);                                 // { from: "now-1w/w", to: "now-1w/w" }
+  }}
+/>`,
+    },
+    {
+      title: "Date math on its own",
+      code: `parseRelativeDate("now-1d/d")                    // start of yesterday
+parseRelativeDate("now-1d/d", { roundUp: true })  // end of yesterday
+parseRelativeDate("now/w", { weekStartsOn: 0 })   // this Sunday, 00:00
+parseRelativeDate("2026-06-01||+1M/d")            // 1 July 2026
+resolveRelativeRange({ from: "now-1M/M", to: "now-1M/M" })  // all of last month`,
+    },
+  ],
+  charts: [
+    {
+      title: "Pie chart",
+      code: `<PieChart
+  data={[
+    { label: "Free", value: 6120 },
+    { label: "Pro", value: 2840 },
+    { label: "Team", value: 1290 },
+  ]}
+  innerRadius={0}          // 0.6 for a donut
+  onSliceClick={(slice) => setFilter(slice.label)}
+/>`,
+    },
+  ],
 };

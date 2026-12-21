@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@kineticui/core";
+import { cn, useMounted } from "@kineticui/core";
 import { ExternalLinkIcon, HistoryIcon } from "@kineticui/icons";
 import { Badge, type BadgeProps } from "./badge";
 import { Dialog, DialogContent, DialogTitle } from "./dialog";
@@ -145,15 +145,31 @@ export function formatRelative(d: Date, locale?: string, now = Date.now()) {
   return "";
 }
 
+/**
+ * Dates depend on the viewer's clock and time zone, which the server doesn't know. The first render
+ * (server and hydration) formats in UTC so both match; after mount it switches to local time, and
+ * relative text ("3 hours ago") appears.
+ */
+function useClientTZ() {
+  const mounted = useMounted();
+  return mounted ? undefined : "UTC";
+}
+
+function Ago({ d, locale }: { d: Date; locale?: string }) {
+  const tz = useClientTZ();
+  return <>{tz ? d.toLocaleDateString(locale, { dateStyle: "medium", timeZone: tz }) : formatRelative(d, locale)}</>;
+}
+
 function DateCell({ value, format = "date", locale }: { value: Date | string | number | null | undefined; format?: DateCellOptions<unknown>["format"]; locale?: string }) {
+  const timeZone = useClientTZ();
   const d = toDate(value);
   if (!d || Number.isNaN(d.getTime())) return <span className="text-subtle">—</span>;
-  const full = d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short" });
+  const full = d.toLocaleString(locale, { dateStyle: "medium", timeStyle: "short", timeZone });
   const shown =
-    format === "relative" ? formatRelative(d, locale)
+    format === "relative" ? <Ago d={d} locale={locale} />
     : format === "datetime" ? full
-    : format === "time" ? d.toLocaleTimeString(locale, { timeStyle: "short" })
-    : d.toLocaleDateString(locale, { dateStyle: "medium" });
+    : format === "time" ? d.toLocaleTimeString(locale, { timeStyle: "short", timeZone })
+    : d.toLocaleDateString(locale, { dateStyle: "medium", timeZone });
   return (
     <time dateTime={d.toISOString()} title={full} className="whitespace-nowrap tabular-nums">
       {shown}
@@ -173,6 +189,7 @@ export type HistoryCellOptions<T> = {
 };
 
 function HistoryCell({ entries, locale, title = "History" }: { entries: HistoryEntry[]; locale?: string; title?: string }) {
+  const timeZone = useClientTZ();
   if (!entries.length) return <span className="text-subtle">—</span>;
   const sorted = [...entries].sort((a, b) => toDate(b.at)!.getTime() - toDate(a.at)!.getTime());
   const latest = sorted[0]!;
@@ -186,7 +203,7 @@ function HistoryCell({ entries, locale, title = "History" }: { entries: HistoryE
         <span className="min-w-0">
           <span className="block truncate">{latest.label}</span>
           <span className="block text-xs text-subtle">
-            {formatRelative(toDate(latest.at)!, locale)}
+            <Ago d={toDate(latest.at)!} locale={locale} />
             {sorted.length > 1 ? ` · ${sorted.length} changes` : ""}
           </span>
         </span>
@@ -204,7 +221,7 @@ function HistoryCell({ entries, locale, title = "History" }: { entries: HistoryE
                   <span className="block text-foreground">{e.label}</span>
                   {e.detail && <span className="block text-muted">{e.detail}</span>}
                   <span className="block text-xs text-subtle">
-                    <time dateTime={d.toISOString()} title={d.toLocaleString(locale)}>{formatRelative(d, locale)}</time>
+                    <time dateTime={d.toISOString()} title={d.toLocaleString(locale, { timeZone })}><Ago d={d} locale={locale} /></time>
                     {e.by ? ` · ${e.by}` : ""}
                   </span>
                 </span>

@@ -9,6 +9,11 @@ import {
   Combobox,
   DatePicker,
   DateRangePicker,
+  DateTimePicker,
+  RelativeDateRangePicker,
+  parseRelativeDate,
+  describeRelativeDate,
+  type RelativeDateRangeValue,
   FileDropzone,
   FileItem,
   InlineEdit,
@@ -80,6 +85,57 @@ function CalendarDemo() {
         <DateRangePicker />
         <p className="text-xs text-subtle">Sundays are disabled in the calendar on the left. Arrow keys move between days.</p>
       </S>
+    </div>
+  );
+}
+
+function DateTimeDemo() {
+  const [when, setWhen] = React.useState<Date | null>(() => new Date("2026-06-18T09:00:00Z"));
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  return (
+    <S className="w-80">
+      <DateTimePicker value={when} onValueChange={setWhen} aria-label="Meeting time" />
+      <DateTimePicker hour12={false} minuteStep={15} placeholder="Deploy window (24-hour)" disabled={(d) => d.getDay() === 0 || d.getDay() === 6} aria-label="Deploy window" />
+      <p className="text-xs text-subtle">
+        {when && mounted ? <>Stored as <code className="font-mono text-muted">{when.toISOString()}</code>.</> : when ? "" : "Nothing picked yet."} The second picker uses a 24-hour clock and skips weekends.
+      </p>
+    </S>
+  );
+}
+
+const exprExamples = ["now-1d/d", "now/w", "now-1w/w", "now-1M/M", "now-24h", "2026-06-01||+1M/d"];
+
+function RelativeRangeDemo() {
+  const [range, setRange] = React.useState<RelativeDateRangeValue | undefined>();
+  const [expr, setExpr] = React.useState("now-1w/w");
+  // Resolve in the browser only: the result depends on the viewer's clock.
+  const [mounted, setMounted] = React.useState(false);
+  React.useEffect(() => setMounted(true), []);
+  const parsed = mounted ? parseRelativeDate(expr) : null;
+  const fmt = (d: Date) => d.toLocaleString("en-US", { dateStyle: "medium", timeStyle: "short" });
+  return (
+    <div className="flex w-full max-w-xl flex-col gap-6">
+      <S>
+        <RelativeDateRangePicker defaultValue={{ from: "now-1w/w", to: "now-1w/w" }} onValueChange={setRange} />
+        {range && (
+          <p className="font-mono text-xs text-subtle">
+            {range.relative ? `${range.relative.from} → ${range.relative.to}` : "absolute"} · {fmt(range.from)} – {fmt(range.to)}
+          </p>
+        )}
+      </S>
+      <div className="rounded-2xl border border-border bg-surface p-4">
+        <label htmlFor="expr-try" className="text-xs font-medium text-muted">Try date math</label>
+        <input id="expr-try" value={expr} onChange={(e) => setExpr(e.target.value)} spellCheck={false} className="mt-1.5 h-10 w-full rounded-lg border border-border bg-background px-3 font-mono text-sm outline-none focus:border-accent" />
+        <p className="mt-2 text-sm" aria-live="polite">
+          {!mounted ? <span className="text-subtle">…</span> : parsed ? <><span className="text-foreground">{fmt(parsed)}</span> <span className="text-subtle">· {describeRelativeDate(expr)}</span></> : <span className="text-danger">Not a valid expression</span>}
+        </p>
+        <div className="mt-3 flex flex-wrap gap-1.5">
+          {exprExamples.map((x) => (
+            <button key={x} type="button" onClick={() => setExpr(x)} className="rounded-md border border-border bg-surface-overlay px-2 py-1 font-mono text-xs text-muted hover:border-accent hover:text-foreground">{x}</button>
+          ))}
+        </div>
+      </div>
     </div>
   );
 }
@@ -203,6 +259,8 @@ export const formDemos: Record<string, () => React.ReactNode> = {
     </S>
   ),
   "time-picker": () => <TimeDemo />,
+  "date-time-picker": () => <DateTimeDemo />,
+  "relative-date-range": () => <RelativeRangeDemo />,
   rating: () => <Rating defaultValue={4} labels={["Poor", "Fair", "Good", "Great", "Loved it"]} />,
   calendar: () => <CalendarDemo />,
   "file-dropzone": () => <DropzoneDemo />,
