@@ -220,6 +220,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `resizableColumns?`: `boolean` = false. Drag a header's edge (or use arrow keys on it) to resize.
 - `reorderableColumns?`: `boolean` = false. Drag headers to reorder them.
 - `columnMenu?`: `boolean` = false. A ⋯ menu on each header for sorting, pinning, moving and hiding.
+- `columnChooser?`: `boolean` = false. A "Columns" button in the toolbar that opens a column chooser dialog.
 - `columnState?`: `DataTableColumnState`
 - `defaultColumnState?`: `DataTableColumnState`
 - `onColumnStateChange?`: `((state: DataTableColumnState) => void)`

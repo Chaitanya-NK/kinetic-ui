@@ -10,8 +10,10 @@ import {
   Button,
   Carousel,
   CodeBlock,
+  ColumnChooser,
   DataTable,
   InfiniteScroll,
+  TransferList,
   cells,
   DiffViewer,
   DonutChart,
@@ -146,6 +148,67 @@ function InfiniteFeedDemo() {
           </div>
         ))}
       </InfiniteScroll>
+    </div>
+  );
+}
+
+const fields = [
+  { value: "name", label: "Full name", description: "Text" },
+  { value: "email", label: "Email", description: "Text" },
+  { value: "phone", label: "Phone", description: "+91 98765 43210" },
+  { value: "company", label: "Company", description: "Text" },
+  { value: "role", label: "Role", description: "Select" },
+  { value: "plan", label: "Plan", description: "Select" },
+  { value: "mrr", label: "MRR", description: "Currency" },
+  { value: "seats", label: "Seats", description: "Number" },
+  { value: "country", label: "Country", description: "Select" },
+  { value: "created", label: "Signed up", description: "Date" },
+  { value: "last", label: "Last active", description: "Date" },
+  { value: "id", label: "Customer ID", description: "Always exported", locked: true },
+];
+
+function TransferDemo() {
+  const [value, setValue] = React.useState(["id", "name", "email", "plan", "mrr"]);
+  return (
+    <div className="flex w-full max-w-3xl flex-col gap-3">
+      <TransferList items={fields} value={value} onValueChange={setValue} availableTitle="Fields" chosenTitle="Export columns" />
+      <p className="font-mono text-xs text-subtle">
+        export.csv → <span className="text-muted">{value.join(", ")}</span>
+      </p>
+    </div>
+  );
+}
+
+const chooserCols: DataTableColumn<Invoice>[] = [
+  { ...invoiceCols[0]!, lockPin: true, hideable: false },
+  ...invoiceCols.slice(1),
+  { key: "email", header: "Email", hidden: true, cell: (r) => <span className="text-muted">{r.email}</span> },
+];
+
+function ColumnChooserDemo() {
+  const [visible, setVisible] = React.useState<string[] | null>(null);
+  return (
+    <div className="flex w-full flex-col gap-10">
+      <DataTable
+        className="w-full"
+        data={invoices}
+        columns={chooserCols}
+        getRowId={(r) => r.id}
+        pageSize={5}
+        columnChooser
+        columnMenu
+        storageKey="docs-column-chooser"
+        searchPlaceholder="Search invoices"
+      />
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-dashed border-border p-4 text-sm">
+        <span className="text-muted">Standalone, for any view:</span>
+        <ColumnChooser
+          storageKey="docs-report"
+          columns={fields.map((f) => ({ key: f.value, label: f.label, required: f.locked }))}
+          onValueChange={setVisible}
+        />
+        {visible && <span className="font-mono text-xs text-subtle">{visible.join(", ")}</span>}
+      </div>
     </div>
   );
 }
@@ -294,6 +357,8 @@ export const dataDemos: Record<string, () => React.ReactNode> = {
   "data-cells": () => (
     <DataTable className="w-full" data={products} columns={productCols} getRowId={(r) => r.sku} searchPlaceholder="Search products" pagination="none" resizableColumns columnMenu />
   ),
+  "transfer-list": () => <TransferDemo />,
+  "column-chooser": () => <ColumnChooserDemo />,
   "infinite-scroll": () => (
     <div className="grid w-full items-start gap-6 lg:grid-cols-[minmax(0,26rem)_minmax(0,1fr)]">
       <InfiniteFeedDemo />

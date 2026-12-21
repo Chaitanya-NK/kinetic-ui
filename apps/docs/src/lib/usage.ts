@@ -292,4 +292,43 @@ const columns: DataTableColumn<Product>[] = [
 const { sentinelRef, loading } = useInfiniteScroll({ onLoadMore, hasMore });`,
     },
   ],
+  "transfer-list": [
+    {
+      code: `const [fields, setFields] = useState(["id", "name", "email"]);
+
+<TransferList
+  items={[
+    { value: "id", label: "Customer ID", locked: true },   // can't be removed
+    { value: "name", label: "Full name" },
+    { value: "email", label: "Email" },
+    { value: "plan", label: "Plan", description: "Select" },
+  ]}
+  value={fields}                 // chosen side, in order
+  onValueChange={setFields}
+  availableTitle="Fields"
+  chosenTitle="Export columns"
+/>`,
+    },
+  ],
+  "column-chooser": [
+    {
+      title: "With DataTable",
+      note: "The choice is saved with the table's storageKey, along with widths and pins.",
+      code: `<DataTable data={rows} columns={columns} getRowId={(r) => r.id} columnChooser storageKey="invoices" />
+
+// Or place it yourself
+<DataTable toolbar={(api) => <ColumnChooser api={api} />} storageKey="invoices" … />`,
+    },
+    {
+      title: "Standalone",
+      code: `<ColumnChooser
+  storageKey="report"            // saved under kinetic-columns:report
+  columns={[{ key: "id", label: "ID", required: true }, { key: "name", label: "Name" }]}
+  onValueChange={(visible) => setVisible(visible)}
+/>
+
+// Read the saved choice on load
+const initial = readSavedColumns("report") ?? defaultColumns;`,
+    },
+  ],
 };

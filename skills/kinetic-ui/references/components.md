@@ -1,6 +1,6 @@
 # Kinetic UI components (v0.4.0)
 
-211 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
+213 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
 ## ai
 
@@ -51,6 +51,7 @@
 - **carousel**: Scroll-snap carousel with swipe, arrows, dots and autoplay. `import { Carousel } from "@kineticui/ui"`
 - **charts**: Dependency-free SVG bar, line, area, donut, sparkline and funnel charts, plus the shared tooltip and size helpers. `import { ChartTooltip, BarChart, LineChart, AreaChart, DonutChart, Sparkline, … } from "@kineticui/ui"`
 - **code-block**: File tabs, line numbers, highlighted lines and copy, with a tiny built-in highlighter. `import { CodeBlock } from "@kineticui/ui"`
+- **column-chooser**: A Columns button that opens a transfer list in a dialog to pick and order table columns, saved to localStorage. `import { ColumnChooser } from "@kineticui/ui"`
 - **data-cells**: Ready-made table cells: link, image with preview, popup, date, change history, status badge and tags. `import {  } from "@kineticui/ui"`
 - **data-table**: Sortable, searchable table with row selection, bulk actions, pages or infinite scroll, and columns you can resize, reorder, pin and hide. `import { DataTable } from "@kineticui/ui"`
 - **diff-viewer**: Unified and split code diff with +/- stats. `import { DiffViewer } from "@kineticui/ui"`
@@ -162,6 +163,7 @@
 - **time-picker**: Scroll-wheel hours, minutes and AM/PM. `import { TimePicker } from "@kineticui/ui"`
 - **time-range-slider**: Dual-thumb time picker with busy blocks, ticks and duration. `import { TimeRangeSlider } from "@kineticui/ui"`
 - **toggle-group**: Pressable button group, single or multiple. `import { ToggleGroup, ToggleGroupItem } from "@kineticui/ui"`
+- **transfer-list**: Two lists side by side: move items across, filter, and drag the chosen ones into order. Fully keyboard-operable. `import { TransferList } from "@kineticui/ui"`
 - **tree-select**: Hierarchical picker with search highlighting, tri-state parent checkboxes and animated chips. `import { TreeSelect } from "@kineticui/ui"`
 - **upload-queue**: Upload queue with concurrency, progress, speed, pause/resume, retry and totals. `import { UploadQueue } from "@kineticui/ui"`
 - **form**: React Hook Form wiring with any schema: animated errors, shake on failed submit, valid checks, error summary and a stateful submit button. `import { Form, FormField, FormSubmit, FormErrorSummary } from "@kineticui/ui/form"`

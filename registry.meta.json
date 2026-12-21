@@ -379,6 +379,16 @@
     "category": "data",
     "description": "Load the next page as people scroll, with a keyboard-friendly Load more button, loading and end states, and retry on error."
   },
+  "transfer-list": {
+    "title": "Transfer List",
+    "category": "forms",
+    "description": "Two lists side by side: move items across, filter, and drag the chosen ones into order. Fully keyboard-operable."
+  },
+  "column-chooser": {
+    "title": "Column Chooser",
+    "category": "data",
+    "description": "A Columns button that opens a transfer list in a dialog to pick and order table columns, saved to localStorage."
+  },
   "charts": {
     "title": "Charts",
     "category": "data",

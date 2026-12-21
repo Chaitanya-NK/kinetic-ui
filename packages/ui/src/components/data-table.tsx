@@ -16,6 +16,7 @@ import {
   RefreshIcon,
   SearchIcon,
 } from "@kineticui/icons";
+import { ColumnChooser } from "./column-chooser";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu";
 import { InfiniteScrollLoader, useInfiniteScroll } from "./infinite-scroll";
 
@@ -92,6 +93,8 @@ export type DataTableProps<T> = {
   reorderableColumns?: boolean;
   /** A ⋯ menu on each header for sorting, pinning, moving and hiding. */
   columnMenu?: boolean;
+  /** A "Columns" button in the toolbar that opens a column chooser dialog. */
+  columnChooser?: boolean;
   columnState?: DataTableColumnState;
   defaultColumnState?: DataTableColumnState;
   onColumnStateChange?: (state: DataTableColumnState) => void;
@@ -173,6 +176,7 @@ export function DataTable<T>({
   resizableColumns = false,
   reorderableColumns = false,
   columnMenu = false,
+  columnChooser = false,
   columnState: columnStateProp,
   defaultColumnState,
   onColumnStateChange,
@@ -406,7 +410,7 @@ export function DataTable<T>({
 
   return (
     <div className={cn("flex flex-col gap-3", className)}>
-      {searchable || toolbar ? (
+      {searchable || toolbar || columnChooser ? (
         <div className="flex flex-wrap items-center gap-2">
           {searchable ? (
             <label className="flex h-9 min-w-56 flex-1 items-center gap-2 rounded-[10px] border border-border bg-surface px-3 text-sm focus-within:border-accent sm:max-w-xs">
@@ -424,6 +428,7 @@ export function DataTable<T>({
             </label>
           ) : null}
           {typeof toolbar === "function" ? toolbar(api) : toolbar}
+          {columnChooser ? <ColumnChooser api={api} className={toolbar ? undefined : "ml-auto"} /> : null}
         </div>
       ) : null}
 
