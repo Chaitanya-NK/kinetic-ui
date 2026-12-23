@@ -20,7 +20,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/build-esm.mjs motion",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {

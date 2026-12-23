@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { Badge, Button, CopyButton, Timeline } from "@kineticui/ui";

@@ -59,7 +59,7 @@ export function SettingsPage() {
             <h2 className="font-display text-xl font-semibold tracking-tight">{sections.find((s) => s.id === section)?.label}</h2>
             {section === "profile" ? (
               <div className="mt-4 flex flex-col gap-5">
-                <AvatarUploader onUpload={(f, p) => new Promise<void>((r) => { let x = 0; const t = setInterval(() => { x += 0.25; p(Math.min(1, x)); if (x >= 1) { clearInterval(t); touch(); r(); } }, 150); })} onRemove={touch} size={72} />
+                <AvatarUploader onUpload={(_f, p) => new Promise<void>((r) => { let x = 0; const t = setInterval(() => { x += 0.25; p(Math.min(1, x)); if (x >= 1) { clearInterval(t); touch(); r(); } }, 150); })} onRemove={touch} size={72} />
                 <div className="grid gap-4 sm:grid-cols-2">
                   <Field label="Full name" htmlFor="kn-set-name">
                     <Input id="kn-set-name" value={name} onChange={(e) => { setName(e.target.value); touch(); }} />

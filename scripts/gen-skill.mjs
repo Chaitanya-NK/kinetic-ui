@@ -34,7 +34,7 @@ const byCat = (list) => {
 /* ---------------------------------------------------------------- SKILL.md */
 
 const description =
-  "Build interfaces with Kinetic UI, the motion-first React component library for Next.js and Tailwind CSS v4 (@kineticui/*). Use when a project imports @kineticui packages or has a components/kinetic folder, or when asked to build pages, forms, dashboards, AI chat or animated UI with Kinetic UI.";
+  "Build interfaces with Kinetic UI, the motion-first React component library for Tailwind CSS v4 (@kineticui/*), usable in Next.js, Vite, React Router or any React 18/19 app. Use when a project imports @kineticui packages or has a components/kinetic folder, or when asked to build pages, forms, dashboards, AI chat or animated UI with Kinetic UI.";
 
 const skill = `---
 name: kinetic-ui

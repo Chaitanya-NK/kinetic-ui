@@ -1,4 +1,3 @@
-import * as React from "react";
 
 /** One-line footer: brand, links and copyright. */
 export function FooterSimple({

@@ -1,7 +1,7 @@
 {
   "name": "@kineticui/blocks",
   "version": "0.5.0",
-  "description": "Kinetic UI blocks — ready-made sections, screens and app layouts built from Kinetic components.",
+  "description": "Kinetic UI blocks \u2014 ready-made sections, screens and app layouts built from Kinetic components.",
   "license": "MIT",
   "type": "module",
   "sideEffects": false,
@@ -20,7 +20,7 @@
     "LICENSE"
   ],
   "scripts": {
-    "build": "tsup",
+    "build": "tsup && node ../../scripts/build-esm.mjs blocks",
     "typecheck": "tsc -p tsconfig.json"
   },
   "dependencies": {

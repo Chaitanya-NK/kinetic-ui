@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { cn } from "@kineticui/core";
 import { ChevronLeftIcon, ChevronRightIcon } from "@kineticui/icons";
 

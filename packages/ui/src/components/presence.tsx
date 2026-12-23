@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Tooltip as TooltipPrimitive } from "radix-ui";
 import { cn } from "@kineticui/core";

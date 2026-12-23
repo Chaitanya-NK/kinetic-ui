@@ -3,7 +3,7 @@ import index from "@/generated/index.json";
 export const site = {
   name: "Kinetic UI",
   description:
-    "Motion-first React components for Next.js and Tailwind CSS v4. Install from npm or copy the code with one command.",
+    "Motion-first React components for Tailwind CSS v4, in Next.js, Vite, React Router or any React app. Install from npm or copy the code with one command.",
   github: "https://github.com/Chaitanya-NK/kinetic-ui",
   npmScope: "@kineticui",
   /** Shown in the header and the homepage pill. Updated by `npm run version:set`. */

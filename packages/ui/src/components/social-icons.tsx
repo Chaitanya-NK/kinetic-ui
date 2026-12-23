@@ -1,4 +1,3 @@
-import * as React from "react";
 
 /* Simple single-path brand marks for contact UIs. Trademarks belong to their owners. */
 const paths = {

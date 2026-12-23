@@ -3,7 +3,7 @@
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@kineticui/core";
-import { CheckIcon, MicIcon, MusicIcon, PauseIcon, PhoneIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SparkleIcon, TimerIcon, UploadIcon, XIcon } from "@kineticui/icons";
+import { CheckIcon, MicIcon, PauseIcon, PhoneIcon, PlayIcon, SkipBackIcon, SkipForwardIcon, SparkleIcon, TimerIcon, UploadIcon, XIcon } from "@kineticui/icons";
 
 export type IslandActivity = {
   /** Changing the id morphs to the new activity. */

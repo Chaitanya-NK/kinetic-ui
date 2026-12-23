@@ -1,4 +1,3 @@
-import * as React from "react";
 
 export type FormatNumberOptions = {
   /** decimal (default), currency, percent (0.42 → 42%), compact (12,400 → 12.4K), unit. */

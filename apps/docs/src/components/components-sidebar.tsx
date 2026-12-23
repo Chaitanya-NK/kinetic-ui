@@ -10,6 +10,7 @@ export function ComponentsSidebar({ active }: { active?: string }) {
           <span className="px-3 pb-1 font-mono text-[10px] uppercase tracking-wider text-subtle">Getting started</span>
           <Link href="/docs" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Introduction</Link>
           <Link href="/docs#installation" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Installation</Link>
+          <Link href="/docs#frameworks" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Frameworks</Link>
           <Link href="/docs#theming" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Theming</Link>
           <Link href="/docs/updating" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Updating components</Link>
           <Link href="/docs/emotion" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Emotion theming</Link>

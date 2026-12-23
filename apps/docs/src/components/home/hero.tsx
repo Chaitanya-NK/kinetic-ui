@@ -196,7 +196,7 @@ export function Hero({ counts }: { counts: { components: number; blocks: number;
             </motion.span>
           </h1>
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.35 }} className="max-w-xl text-lg leading-relaxed text-muted">
-            Motion-first React components and full-screen blocks for Next.js and Tailwind CSS v4. Accessible by default, themeable in seconds. Install from npm, or copy the source and own every line.
+            Motion-first React components and full-screen blocks for Tailwind CSS v4, in Next.js, Vite, React Router or any React app. Accessible by default, themeable in seconds. Install from npm, or copy the source and own every line.
           </motion.p>
           <motion.div initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.45 }} className="flex flex-wrap justify-center gap-3 lg:justify-start">
             <Button asChild size="lg">

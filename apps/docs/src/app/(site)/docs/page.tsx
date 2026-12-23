@@ -3,6 +3,7 @@ import Link from "next/link";
 import { Alert } from "@kineticui/ui";
 import { CodeBlock, Command } from "@/components/code-block";
 import { ComponentsSidebar } from "@/components/components-sidebar";
+import { FrameworkGuide } from "@/components/framework-guide";
 
 export const metadata: Metadata = { title: "Getting started" };
 
@@ -22,7 +23,9 @@ export default function DocsPage() {
         <span className="font-mono text-xs tracking-widest text-accent">GETTING STARTED</span>
         <h1 className="font-display text-5xl font-semibold tracking-tight text-foreground">Introduction</h1>
         <p className="text-lg">
-          Kinetic UI is a set of motion-first, accessible React components for Next.js and Tailwind CSS v4. Every component ships
+          Kinetic UI is a set of motion-first, accessible React components for Tailwind CSS v4. It works in any React 18 or 19
+          app: Next.js, Vite, React Router, Astro and more (see{" "}
+          <Link href="#frameworks" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">frameworks</Link>). Every component ships
           <strong className="text-foreground"> two ways from the same source</strong>:
         </p>
         <div className="grid gap-4 sm:grid-cols-2">
@@ -37,13 +40,23 @@ export default function DocsPage() {
         </div>
 
         <H2 id="installation">Installation</H2>
-        <p>Start with a Next.js app that uses Tailwind CSS v4 (<code className="font-mono text-foreground">npx create-next-app@latest</code> sets this up).</p>
+        <p>
+          Start with any React 18 or 19 app that uses Tailwind CSS v4: <code className="font-mono text-foreground">npx create-next-app@latest</code>,{" "}
+          <code className="font-mono text-foreground">npm create vite@latest</code> (then add Tailwind) or{" "}
+          <code className="font-mono text-foreground">npx create-react-router@latest</code> all work. The steps below are the same everywhere; only the file
+          names differ, and the{" "}
+          <Link href="#frameworks" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">framework guide</Link> shows them.
+        </p>
 
         <h3 className="mt-2 font-display text-xl font-semibold text-foreground">Option A — Kinetic CLI (copy the code)</h3>
         <Command command="npx @kineticui/cli init" />
         <p>This adds the design tokens to your global CSS and creates <code className="font-mono text-foreground">kinetic.json</code>. Then add components:</p>
         <Command command="npx @kineticui/cli add button dialog dock" />
-        <p>Files are written to <code className="font-mono text-foreground">components/kinetic/</code> and any npm dependencies are installed for you.</p>
+        <p>
+          Files are written to <code className="font-mono text-foreground">components/kinetic/</code> (or <code className="font-mono text-foreground">src/components/kinetic/</code>{" "}
+          when your app has a <code className="font-mono text-foreground">src</code> folder) and any npm dependencies are installed for you. The CLI finds your global
+          CSS file in Next.js, Vite and React Router projects.
+        </p>
         <p>
           Later, <code className="font-mono text-foreground">npx @kineticui/cli diff</code> shows what changed upstream and{" "}
           <code className="font-mono text-foreground">npx @kineticui/cli update</code> merges fixes in without losing your edits.{" "}
@@ -76,6 +89,14 @@ export default function Page() {
         <Alert tone="info" title="Using shadcn/ui already?">
           The registry is shadcn-compatible: <code className="font-mono">npx shadcn add https://your-site/r/dock.json</code>.
         </Alert>
+
+        <H2 id="frameworks">Frameworks</H2>
+        <p>
+          Kinetic isn&apos;t tied to Next.js. Components are plain React with Radix and Motion, the packages are standard ES modules that also load in Node
+          for server rendering, and the <code className="font-mono text-foreground">&quot;use client&quot;</code> lines only matter to frameworks with React Server
+          Components; everywhere else they&apos;re ignored. You need React 18 or 19 and Tailwind CSS v4.
+        </p>
+        <FrameworkGuide />
 
         <H2 id="theming">Theming</H2>
         <p>

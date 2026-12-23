@@ -108,7 +108,7 @@ const c = {
 };
 
 const HELP = `
-${c.lime("◆ kinetic")} ${c.dim("— motion-first components for Next.js + Tailwind v4")}
+${c.lime("◆ kinetic")} ${c.dim("— motion-first React components for Tailwind v4")}
 
 ${c.bold("Usage")}
   npx @kineticui/cli init                Set up tokens and kinetic.json

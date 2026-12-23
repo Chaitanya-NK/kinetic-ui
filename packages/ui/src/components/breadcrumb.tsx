@@ -1,5 +1,4 @@
 import * as React from "react";
-import { cn } from "@kineticui/core";
 import { ChevronRightIcon } from "@kineticui/icons";
 
 export type BreadcrumbItem = { label: React.ReactNode; href?: string };

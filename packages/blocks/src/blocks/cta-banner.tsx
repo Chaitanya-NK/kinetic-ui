@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Button } from "@kineticui/ui";
 import { BorderBeam, GridBackground, Magnetic } from "@kineticui/motion";
 import { ArrowRightIcon } from "@kineticui/icons";

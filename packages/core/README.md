@@ -44,7 +44,7 @@ import { KineticEmotionProvider } from "@kineticui/core/emotion";
 </ThemeProvider>
 ```
 
-See https://kinetic-ui.chaitanya-nk.com/docs/emotion for the Next.js App Router setup.
+See https://kinetic-ui.chaitanya-nk.com/docs/emotion for setup, including the Next.js App Router.
 
 Docs: https://kinetic-ui.chaitanya-nk.com
 

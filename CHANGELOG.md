@@ -2,6 +2,19 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`) share one version number.
 
+## [Unreleased]
+
+### Changed
+- Much smaller bundles: `@kineticui/ui`, `@kineticui/motion` and `@kineticui/blocks` now ship one ES module per component instead of a single file, so bundlers keep only what you import. Importing `Button` alone goes from 133 KB to 11 KB gzipped; a typical form from 143 KB to 91 KB; a dashboard from 144 KB to 97 KB. Exports are unchanged.
+- `@kineticui/icons`: each icon is now its own tree-shakeable constant, so one icon costs 0.5 KB instead of the whole 16 KB set. `iconPaths`, `iconNames` and `Icon` are unchanged and only cost their size when used.
+- Docs and package descriptions no longer imply Kinetic is Next.js-only. A new Frameworks section shows setup for Next.js, Vite, React Router, Astro and TanStack Start.
+
+### Fixed
+- Unused imports in 22 component files broke TypeScript in strict projects (such as Vite's starter) after `kinetic add`. The packages now typecheck with `noUnusedLocals` and `noUnusedParameters`.
+
+### Added
+- CI checks: bundle-size budgets for typical imports (`npm run size`), and loading every package in plain Node ESM with a server render (`npm run check:esm`).
+
 ## [0.5.0] - 2026-12-23
 
 ### Added

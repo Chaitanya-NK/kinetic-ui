@@ -1,7 +1,7 @@
 {
   "name": "kinetic-ui-monorepo",
   "private": true,
-  "description": "Kinetic UI — motion-first React components. npm packages + copy-paste registry from one source.",
+  "description": "Kinetic UI \u2014 motion-first React components. npm packages + copy-paste registry from one source.",
   "license": "MIT",
   "workspaces": [
     "packages/core",
@@ -26,7 +26,9 @@
     "test:visual": "playwright test --project=visual",
     "test:unit": "npm test -w @kineticui/cli && node --test packages/ui/test/*.test.mjs",
     "figma": "node figma/build.mjs",
-    "test:figma": "node figma/build.mjs && node figma/test/smoke.mjs"
+    "test:figma": "node figma/build.mjs && node figma/test/smoke.mjs",
+    "size": "node scripts/check-size.mjs",
+    "check:esm": "node scripts/check-node-esm.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",

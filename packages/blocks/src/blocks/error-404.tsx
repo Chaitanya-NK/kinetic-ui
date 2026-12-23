@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion, useMotionValue, useSpring, useTransform } from "motion/react";
 import { Button, SearchInput } from "@kineticui/ui";
 import { ArrowRightIcon, HomeIcon } from "@kineticui/icons";

@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Button, Input, Select, ThemeSwitch, toast } from "@kineticui/ui";
 
 const columns = [

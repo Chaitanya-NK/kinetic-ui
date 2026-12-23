@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { Avatar } from "@kineticui/ui";
 import { Marquee } from "@kineticui/motion";
 import { StarIcon } from "@kineticui/icons";

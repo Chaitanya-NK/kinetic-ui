@@ -34,7 +34,7 @@ const byCat = (list) => {
 
 const intro = `# Kinetic UI
 
-> Motion-first, accessible React components for Next.js and Tailwind CSS v4, built on Radix and motion/react. ${comps.length} components and ${blocks.length} blocks, shipped as npm packages (@kineticui/ui, @kineticui/motion, @kineticui/blocks) and as copy-paste source through a shadcn-compatible registry.
+> Motion-first, accessible React components for Tailwind CSS v4, built on Radix and motion/react. Works with Next.js, Vite, React Router, Astro and any React 18/19 app. ${comps.length} components and ${blocks.length} blocks, shipped as npm packages (@kineticui/ui, @kineticui/motion, @kineticui/blocks) and as copy-paste source through a shadcn-compatible registry.
 
 Install a component's source: \`npx @kineticui/cli add <name>\` (or \`npx shadcn@latest add ${site}/r/<name>.json\`).
 Import from npm: \`npm i @kineticui/ui @kineticui/core @kineticui/motion @kineticui/icons\`, then add \`@import "@kineticui/core/styles.css";\` after \`@import "tailwindcss";\` in your global CSS.

@@ -1,6 +1,6 @@
 # @kineticui/ui
 
-164 motion-first, accessible React components for Next.js and Tailwind CSS v4.
+Motion-first, accessible React components for Tailwind CSS v4. Works in any React 18 or 19 app: Next.js, Vite, React Router, Astro and more.
 
 ```bash
 npm i @kineticui/ui @kineticui/core @kineticui/icons

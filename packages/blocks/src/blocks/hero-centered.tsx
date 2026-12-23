@@ -1,6 +1,5 @@
 "use client";
 
-import * as React from "react";
 import { motion } from "motion/react";
 import { AvatarStack, Button, CopyButton } from "@kineticui/ui";
 import { GridBackground, Magnetic, RotatingWords } from "@kineticui/motion";
@@ -21,7 +20,7 @@ export function HeroCentered({
   announcement = "Kinetic 2.0 · 120 components",
   title = "Interfaces that feel",
   rotating = ["alive", "fast", "effortless", "yours"],
-  description = "Motion-first React components for Next.js and Tailwind. Install from npm or copy the source with one command.",
+  description = "Motion-first React components for Tailwind CSS. Install from npm or copy the source with one command.",
   command = "npx @kineticui/cli init",
 }: HeroCenteredProps) {
   return (

@@ -30,7 +30,8 @@ export function StatsBand({ counts }: { counts: { components: number; blocks: nu
     [counts.icons, "icons", "Original 24 px strokes on one grid"],
     [counts.themes, "themes", "Plus a live editor that exports CSS"],
   ] as const;
-  const stack = ["React 19", "Next.js 16", "Tailwind CSS v4", "Radix", "Motion", "TypeScript"];
+  const stack = ["React 19", "Tailwind CSS v4", "Radix", "Motion", "TypeScript"];
+  const frameworks = ["Next.js", "Vite", "React Router", "Astro", "TanStack Start"];
   return (
     <section className="border-b border-border bg-surface/40">
       <div className="mx-auto grid max-w-7xl grid-cols-2 gap-px bg-border lg:grid-cols-5 [&>*:last-child]:col-span-2 lg:[&>*:last-child]:col-span-1">
@@ -42,9 +43,17 @@ export function StatsBand({ counts }: { counts: { components: number; blocks: nu
           </div>
         ))}
       </div>
-      <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-4 py-5 font-mono text-xs text-subtle">
-        <span className="text-muted">Built with</span>
-        {stack.map((s) => <span key={s}>{s}</span>)}
+      <div className="mx-auto flex max-w-7xl flex-col items-center justify-center gap-x-10 gap-y-3 px-4 py-5 font-mono text-xs text-subtle lg:flex-row">
+        <div className="flex flex-wrap items-center justify-center gap-x-6 gap-y-2">
+          <span className="text-muted">Built with</span>
+          {stack.map((s) => <span key={s}>{s}</span>)}
+        </div>
+        <span aria-hidden className="hidden h-4 w-px bg-border lg:block" />
+        <Link href="/docs#frameworks" className="group flex flex-wrap items-center justify-center gap-x-6 gap-y-2 hover:text-foreground">
+          <span className="text-muted">Works with</span>
+          {frameworks.map((f) => <span key={f}>{f}</span>)}
+          <ArrowRightIcon size={12} className="transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
       </div>
     </section>
   );
