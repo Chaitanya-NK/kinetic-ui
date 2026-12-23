@@ -2,7 +2,7 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`) share one version number.
 
-## [Unreleased]
+## [0.5.0] - 2026-12-23
 
 ### Added
 - `DataTable` columns can be resized (drag the edge, or arrow keys on the handle; double-click resets), reordered (drag a header), pinned left or right (sticky while scrolling sideways, with `lockPin` for columns that must stay put) and hidden. New `columnMenu` adds a ⋯ menu per header for sorting, pinning, moving and hiding, so every drag action also works from the keyboard. Column layout can be controlled (`columnState`, `onColumnStateChange`) or saved in localStorage with `storageKey`. Column options: `minWidth`, `maxWidth`, `resizable`, `reorderable`, `pin`, `lockPin`, `hidden`, `hideable`, `label`.
