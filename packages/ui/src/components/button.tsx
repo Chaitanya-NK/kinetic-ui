@@ -63,3 +63,22 @@ export const Button = React.forwardRef<HTMLButtonElement, ButtonProps>(
   },
 );
 Button.displayName = "Button";
+
+export type CloseButtonProps = React.ButtonHTMLAttributes<HTMLButtonElement> & { size?: "sm" | "md" | "lg" };
+const closeSizes = { sm: "size-7 [&_svg]:size-3.5", md: "size-8 [&_svg]:size-4", lg: "size-10 [&_svg]:size-5" } as const;
+
+/** The × button for dialogs, banners, toasts and tags. Named "Close" unless you give it a label. */
+export const CloseButton = React.forwardRef<HTMLButtonElement, CloseButtonProps>(({ size = "md", className, "aria-label": label = "Close", ...props }, ref) => (
+  <button
+    ref={ref}
+    type="button"
+    aria-label={label}
+    className={cn("inline-grid shrink-0 place-items-center rounded-lg text-subtle outline-none transition-colors hover:bg-surface-raised hover:text-foreground focus-visible:ring-2 focus-visible:ring-ring active:scale-95 disabled:pointer-events-none disabled:opacity-40", closeSizes[size], className)}
+    {...props}
+  >
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+      <path d="M18 6L6 18M6 6l12 12" />
+    </svg>
+  </button>
+));
+CloseButton.displayName = "CloseButton";

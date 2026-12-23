@@ -24,6 +24,12 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
 - `ColorPickerPopover`: a colour swatch button that opens the `ColorPicker` in a popover, as a drop-in for `<input type="color">`.
 - `DatePicker`: `id` and `aria-label` props.
 
+- Layout primitives: `Container`, `Stack`, `Group`, `SimpleGrid` (responsive columns or minimum child width), `Center`, `AspectRatio` and `Spacer`, on one spacing scale.
+- Typography: `Title` (h1–h6, with `size` to restyle without breaking the outline), `Text`, `Anchor`, `Code`, `Mark`, `Highlight`, `Blockquote`, `List`/`ListItem`, and `Typography` to style plain HTML from Markdown or a CMS.
+- `Table`: a styled static table (striped, hover, borders, sticky header, density, `data` shortcut). DataTable remains the interactive one.
+- `FocusTrap` and `VisuallyHidden` (with a focusable mode for skip links).
+- `Separator` takes a `label` (for example "or"), and `CloseButton` joins Button.
+
 ### Changed
 - No native form controls are left anywhere in the library, blocks, templates or docs. Everything now uses Kinetic components:
   - `FilterBuilder`: the field, operator, value and AND/OR menus are Kinetic `Select`s, and date values use `DatePicker`. Number values are a text field with a numeric keyboard instead of a native number spinner.

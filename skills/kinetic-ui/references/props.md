@@ -11,6 +11,10 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `asChild?`: `boolean` = false. Render as the child element (e.g. a Next.js <Link>).
 - `loading?`: `boolean` = false. Shows a spinner and disables the button.
 
+**CloseButton** (also accepts ButtonHTMLAttributes, HTMLAttributes)
+
+- `size?`: `"sm" | "md" | "lg"` = "md"
+
 ## badge
 
 **Badge** (also accepts HTMLAttributes)
@@ -164,6 +168,8 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 **Separator** (also accepts HTMLAttributes)
 
 - `orientation?`: `"horizontal" | "vertical"` = "horizontal"
+- `label?`: `ReactNode`. Text in the line, e.g. "or". Horizontal only.
+- `labelPosition?`: `"center" | "start" | "end"` = "center"
 
 ## avatar
 

@@ -1,6 +1,6 @@
 # Kinetic UI components (v0.4.0)
 
-215 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
+220 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
 ## ai
 
@@ -76,6 +76,7 @@
 - **sortable-list**: Drag-to-reorder list with spring layout, lifted shadows and full keyboard reordering with live announcements. `import { SortableList, SortableHandle, SortableEmpty } from "@kineticui/ui"`
 - **split-compare**: Two resizable panes with a draggable divider and synced scroll. `import { SplitCompare } from "@kineticui/ui"`
 - **stat-card**: KPI tile with value, trend delta and optional sparkline. `import { StatCard } from "@kineticui/ui"`
+- **table**: A styled static table: striped, hover, borders, sticky header, density, and a data shortcut. `import { Table, TableHead, TableBody, TableFoot, TableRow, TableHeader, … } from "@kineticui/ui"`
 - **timeline**: Vertical activity feed with tones, icons and rich content. `import { Timeline } from "@kineticui/ui"`
 - **tree-view**: File-tree hierarchy with full keyboard navigation. `import { TreeView } from "@kineticui/ui"`
 - **treemap**: Squarified treemap with hover focus and click-to-zoom drilldown with breadcrumbs. `import { Treemap } from "@kineticui/ui"`
@@ -176,11 +177,15 @@
 - **avatar**: Avatar with status and ring, plus a fan-out AvatarStack. `import { Avatar, AvatarStack } from "@kineticui/ui"`
 - **badge**: Eight tones with optional pulsing dot, plus keyboard keys. `import { Badge, Kbd } from "@kineticui/ui"`
 - **button-group**: Join buttons, inputs and menus into one control: split buttons, steppers and prefixed fields. `import { ButtonGroup, ButtonGroupText } from "@kineticui/ui"`
-- **button**: Seven variants, five sizes, loading state and press spring. `import { Button } from "@kineticui/ui"`
+- **button**: Seven variants, five sizes, loading state and press spring. `import { Button, CloseButton } from "@kineticui/ui"`
 - **card**: Card with header, title, description and footer, plus Separator. `import { Card, CardHeader, CardTitle, CardDescription, CardFooter, Separator } from "@kineticui/ui"`
 - **collapsible**: A single show/hide section with spring height and a rotating chevron. `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@kineticui/ui"`
 - **copy-button**: Copy to clipboard with an animated check confirmation. `import { CopyButton } from "@kineticui/ui"`
+- **focus-trap**: Keeps Tab inside a custom panel while it's open, then returns focus where it was. `import { FocusTrap } from "@kineticui/ui"`
+- **layout**: Container, Stack, Group, SimpleGrid, Center, AspectRatio and Spacer on one spacing scale. `import { Container, Stack, Group, SimpleGrid, Center, AspectRatio, … } from "@kineticui/ui"`
 - **theme-switch**: Animated sun/moon toggle or Light/Dark/System segmented control. `import { ThemeSwitch } from "@kineticui/ui"`
+- **typography**: Title, Text, Anchor, Code, Mark, Highlight, Blockquote and List, plus a wrapper that styles plain HTML from Markdown or a CMS. `import { Title, Text, Anchor, Code, Mark, Highlight, … } from "@kineticui/ui"`
+- **visually-hidden**: Text for screen readers only, with a focusable mode for skip links. `import { VisuallyHidden } from "@kineticui/ui"`
 
 ## layout
 

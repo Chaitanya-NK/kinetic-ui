@@ -29,17 +29,28 @@ export function CardFooter({ className, ...props }: React.HTMLAttributes<HTMLDiv
 export function Separator({
   className,
   orientation = "horizontal",
+  label,
+  labelPosition = "center",
   ...props
-}: React.HTMLAttributes<HTMLDivElement> & { orientation?: "horizontal" | "vertical" }) {
+}: React.HTMLAttributes<HTMLDivElement> & {
+  orientation?: "horizontal" | "vertical";
+  /** Text in the line, e.g. "or". Horizontal only. */
+  label?: React.ReactNode;
+  labelPosition?: "start" | "center" | "end";
+}) {
+  if (label && orientation === "horizontal")
+    return (
+      <div role="separator" aria-orientation="horizontal" className={cn("flex w-full items-center gap-3 text-xs text-subtle", className)} {...props}>
+        <span className={cn("h-px bg-border", labelPosition === "start" ? "w-4" : "flex-1")} />
+        <span className="shrink-0">{label}</span>
+        <span className={cn("h-px bg-border", labelPosition === "end" ? "w-4" : "flex-1")} />
+      </div>
+    );
   return (
     <div
       role="separator"
       aria-orientation={orientation}
-      className={cn(
-        "shrink-0 bg-border",
-        orientation === "horizontal" ? "h-px w-full" : "h-full w-px",
-        className,
-      )}
+      className={cn("shrink-0 bg-border", orientation === "horizontal" ? "h-px w-full" : "h-full w-px", className)}
       {...props}
     />
   );

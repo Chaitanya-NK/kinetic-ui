@@ -1574,5 +1574,30 @@
     "category": "data",
     "description": "A flow diagram where values split and merge across stages. Hover a node or band to trace its path.",
     "height": 480
+  },
+  "layout": {
+    "title": "Layout",
+    "category": "foundations",
+    "description": "Container, Stack, Group, SimpleGrid, Center, AspectRatio and Spacer on one spacing scale."
+  },
+  "typography": {
+    "title": "Typography",
+    "category": "foundations",
+    "description": "Title, Text, Anchor, Code, Mark, Highlight, Blockquote and List, plus a wrapper that styles plain HTML from Markdown or a CMS."
+  },
+  "table": {
+    "title": "Table",
+    "category": "data",
+    "description": "A styled static table: striped, hover, borders, sticky header, density, and a data shortcut."
+  },
+  "focus-trap": {
+    "title": "Focus Trap",
+    "category": "foundations",
+    "description": "Keeps Tab inside a custom panel while it's open, then returns focus where it was."
+  },
+  "visually-hidden": {
+    "title": "Visually Hidden",
+    "category": "foundations",
+    "description": "Text for screen readers only, with a focusable mode for skip links."
   }
 }

@@ -119,6 +119,7 @@ import { chart2Demos } from "./charts2";
 import { signature2Demos } from "./signature2";
 import { playfulDemos } from "./playful";
 import { appsDemos } from "./apps";
+import { essentialDemos } from "./essentials";
 
 const team = [
   { alt: "Maya Kapoor", color: "#7C8CFF" },
@@ -211,6 +212,7 @@ function OtpDemo() {
 }
 
 export const demos: Record<string, () => React.ReactNode> = {
+  ...essentialDemos,
   ...formDemos,
   ...navigationDemos,
   ...dataDemos,
