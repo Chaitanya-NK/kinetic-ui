@@ -2,7 +2,7 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`) share one version number.
 
-## [Unreleased]
+## [0.5.1] - 2026-12-23
 
 ### Changed
 - Much smaller bundles: `@kineticui/ui`, `@kineticui/motion` and `@kineticui/blocks` now ship one ES module per component instead of a single file, so bundlers keep only what you import. Importing `Button` alone goes from 133 KB to 11 KB gzipped; a typical form from 143 KB to 91 KB; a dashboard from 144 KB to 97 KB. Exports are unchanged.
