@@ -2,8 +2,9 @@ import { templates } from "@/lib/templates";
 import { iconNames } from "@kineticui/icons";
 import { HomeShowcase } from "@/components/home-showcase";
 import { Hero } from "@/components/home/hero";
-import { BlocksMarquee, CategoryTiles, FinalCta, IconsStrip, StatsBand, TemplatesShowcase, ThemesShowcase, TwoWays, Workflow, type BlockCard, type CategoryTile } from "@/components/home/sections";
-import { blocks, byCategory, entries } from "@/lib/site";
+import { themePresets } from "@kineticui/core";
+import { BlocksMarquee, CategoryTiles, ReleaseHighlights, FinalCta, IconsStrip, StatsBand, TemplatesShowcase, ThemesShowcase, TwoWays, Workflow, type BlockCard, type CategoryTile } from "@/components/home/sections";
+import { blocks, byCategory, entries, site } from "@/lib/site";
 import { thumb } from "@/lib/thumbs";
 
 const featuredIcons = [
@@ -21,8 +22,11 @@ const featuredBlocks = [
   "product-listing", "email-builder", "blog-index", "weather-widget", "music-player", "team-roles", "checkout-page", "order-tracking", "github-graph", "inbox-screen",
 ];
 
+/** Guide pages checked by the a11y suite alongside every demo (see docsPages in tests/e2e/pages.ts). */
+const guidePages = 11;
+
 export default function Home() {
-  const counts = { components: entries.length, blocks: blocks.length, icons: iconNames.length, themes: 6, templates: templates.length };
+  const counts = { components: entries.length, blocks: blocks.length, icons: iconNames.length, themes: Object.keys(themePresets).length, templates: templates.length };
 
   const cards: BlockCard[] = [...featuredBlocks, ...blocks.map((b) => b.name).filter((n) => !featuredBlocks.includes(n))]
     .map((n) => blocks.find((b) => b.name === n))
@@ -45,6 +49,7 @@ export default function Home() {
     <>
       <Hero counts={counts} />
       <StatsBand counts={counts} />
+      <ReleaseHighlights version={site.version} />
       <HomeShowcase />
       <BlocksMarquee rows={rows} total={counts.blocks} />
       <TemplatesShowcase
@@ -53,7 +58,7 @@ export default function Home() {
       <ThemesShowcase />
       <TwoWays />
       {/* Docs pages + every demo, block and template, as checked by the a11y suite. */}
-      <Workflow counts={{ icons: counts.icons, pages: 10 + counts.components + counts.blocks + counts.templates }} />
+      <Workflow counts={{ icons: counts.icons, pages: guidePages + counts.components + counts.blocks + counts.templates }} />
       <IconsStrip names={featuredIcons} total={counts.icons} />
       <CategoryTiles tiles={tiles} />
       <FinalCta components={counts.components} />

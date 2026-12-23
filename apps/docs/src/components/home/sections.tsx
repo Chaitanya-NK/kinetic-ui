@@ -50,6 +50,93 @@ export function StatsBand({ counts }: { counts: { components: number; blocks: nu
   );
 }
 
+type Highlight = { icon: IconName; title: string; body: string; links: [string, string][]; span?: boolean; wide?: boolean };
+
+const highlights: Highlight[] = [
+  {
+    icon: "columns",
+    title: "A data grid you can rearrange",
+    body: "Resize, reorder, pin and hide DataTable columns, pick them in a column chooser, and keep the layout in localStorage. Infinite scroll and ready-made link, image, date and history cells.",
+    links: [["Data Table", "/components/data-table"], ["Column Chooser", "/components/column-chooser"], ["Data Cells", "/components/data-cells"]],
+    span: true,
+  },
+  {
+    icon: "calendar",
+    title: "Dates that stay relative",
+    body: "Pick \"Last week\" or type now-1d/d. Plus a date-time picker in one popover.",
+    links: [["Relative Date Range", "/components/relative-date-range"], ["Date Time Picker", "/components/date-time-picker"]],
+  },
+  {
+    icon: "layers",
+    title: "31 new essentials",
+    body: "Layout and typography primitives, Cascader, Mask Input, JSON Input, Chip, Toolbar, Floating Window and more.",
+    links: [["Layout", "/components/layout"], ["Cascader", "/components/cascader"], ["Mask Input", "/components/mask-input"]],
+  },
+  {
+    icon: "palette",
+    title: "Saffron theme",
+    body: "White cards on cool grey with a confident orange. Every text colour passes 4.5:1.",
+    links: [["Try it", "/themes"]],
+  },
+  {
+    icon: "code",
+    title: "Emotion theming",
+    body: "A typed Kinetic theme for the css prop and styled, following dark mode live.",
+    links: [["Guide", "/docs/emotion"]],
+  },
+  {
+    icon: "pie-chart",
+    title: "Pie charts, polished overlays",
+    body: "A PieChart with keyboard tooltips. Dialogs no longer jump from the corner, and every native control is now a Kinetic one.",
+    links: [["Charts", "/components/charts"], ["Transfer List", "/components/transfer-list"]],
+    wide: true,
+  },
+];
+
+/** Homepage section: what this release added. */
+export function ReleaseHighlights({ version }: { version: string }) {
+  return (
+    <section className="mx-auto mt-24 max-w-7xl px-4 sm:px-6">
+      <Reveal className="mb-8 flex flex-col gap-3 sm:flex-row sm:items-end sm:justify-between">
+        <div className="flex flex-col gap-3">
+          <Kicker>NEW IN V{version}</Kicker>
+          <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
+            The release that <span className="text-accent">fills the gaps.</span>
+          </h2>
+        </div>
+        <Link href="https://github.com/Chaitanya-NK/kinetic-ui/blob/main/CHANGELOG.md" className="group flex items-center gap-1.5 text-sm text-muted hover:text-foreground">
+          Full changelog <ArrowRightIcon size={14} className="transition-transform group-hover:translate-x-0.5" />
+        </Link>
+      </Reveal>
+      <div className="grid gap-4 md:grid-cols-2 lg:grid-cols-3">
+        {highlights.map((h, i) => (
+          <Reveal key={h.title} delay={i * 0.04} className={h.span ? "md:col-span-2 lg:col-span-1 lg:row-span-2" : h.wide ? "md:col-span-2 lg:col-span-3" : ""}>
+            <article
+              className={`group relative flex h-full flex-col gap-4 overflow-hidden rounded-3xl border border-border bg-surface p-6 transition-colors hover:border-border-strong ${h.span ? "bg-[radial-gradient(120%_80%_at_0%_0%,var(--kn-accent-soft),transparent_60%)] lg:p-8" : ""} ${h.wide ? "lg:flex-row lg:items-center lg:gap-6" : ""}`}
+            >
+              <span className="grid size-11 shrink-0 place-items-center rounded-xl bg-accent-soft text-accent-soft-foreground">
+                <Icon name={h.icon} size={20} aria-hidden />
+              </span>
+              <div className={`flex flex-col gap-2 ${h.wide ? "lg:flex-1" : ""}`}>
+                <h3 className={`font-display font-semibold tracking-tight ${h.span ? "text-2xl lg:text-3xl" : "text-lg"}`}>{h.title}</h3>
+                <p className={`text-muted ${h.span ? "text-base" : "text-sm"}`}>{h.body}</p>
+              </div>
+              <div className={`flex flex-wrap gap-x-4 gap-y-2 pt-2 ${h.wide ? "lg:mt-0 lg:shrink-0 lg:pt-0" : "mt-auto"}`}>
+                {h.links.map(([label, href]) => (
+                  <Link key={href} href={href} className="group/l flex items-center gap-1 text-sm font-medium text-accent">
+                    {label}
+                    <ArrowRightIcon size={13} className="transition-transform group-hover/l:translate-x-0.5" aria-hidden />
+                  </Link>
+                ))}
+              </div>
+            </article>
+          </Reveal>
+        ))}
+      </div>
+    </section>
+  );
+}
+
 export type BlockCard = { name: string; title: string; src: string };
 
 export function BlocksMarquee({ rows, total }: { rows: [BlockCard[], BlockCard[]]; total: number }) {

@@ -44,6 +44,8 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
 - `FocusTrap` and `VisuallyHidden` (with a focusable mode for skip links).
 - `Separator` takes a `label` (for example "or"), and `CloseButton` joins Button.
 
+- Docs site: a "New in" section on the homepage highlighting this release, the themes count read from the presets (now 7), and the Emotion guide linked from the theming docs.
+
 ### Changed
 - No native form controls are left anywhere in the library, blocks, templates or docs. Everything now uses Kinetic components:
   - `FilterBuilder`: the field, operator, value and AND/OR menus are Kinetic `Select`s, and date values use `DatePicker`. Number values are a text field with a numeric keyboard instead of a native number spinner.

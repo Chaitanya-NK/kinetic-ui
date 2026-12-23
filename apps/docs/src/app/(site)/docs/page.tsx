@@ -115,7 +115,9 @@ export function Providers({ children }) {
           <code className="font-mono text-foreground">mono</code>, <code className="font-mono text-foreground">forest</code>,{" "}
           <code className="font-mono text-foreground">ocean</code> and <code className="font-mono text-foreground">saffron</code>. Set <code className="font-mono text-foreground">defaultTheme</code> on the provider or{" "}
           <code className="font-mono text-foreground">data-theme</code> on any element, or build your own in the{" "}
-          <Link href="/themes" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">theme editor</Link>.
+          <Link href="/themes" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">theme editor</Link>. Using
+          Emotion? The same tokens work in the <code className="font-mono text-foreground">css</code> prop: see{" "}
+          <Link href="/docs/emotion" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Emotion theming</Link>.
         </p>
         <CodeBlock
           code={`<ThemeProvider defaultTheme="midnight">…</ThemeProvider>
