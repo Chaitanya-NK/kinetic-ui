@@ -4,6 +4,8 @@ import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { PlusIcon, XIcon } from "@kineticui/icons";
+import { DatePicker } from "./calendar";
+import { Select } from "./select";
 
 export type FilterField =
   | { key: string; label: string; type: "text" }
@@ -54,12 +56,14 @@ export type FilterBuilderProps = {
   className?: string;
 };
 
-const sel = "h-9 rounded-lg border border-border bg-background px-2 text-sm outline-none focus:border-accent";
+const sel = "h-9 rounded-[10px] border border-border bg-background px-2 text-sm outline-none transition-[border-color,box-shadow] placeholder:text-subtle focus:border-accent focus:shadow-[0_0_0_3px_var(--kn-ring)]";
+const isoDay = (d: Date) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 /** Notion-style filter builder: field / operator / value rows joined by AND / OR, with summary chips. */
 export function FilterBuilder({ fields, value, onChange, className }: FilterBuilderProps) {
   const [open, setOpen] = React.useState(true);
   const set = (rules: FilterRule[]) => onChange({ ...value, rules });
+  const setRuleValue = (id: string, v: string) => set(value.rules.map((x) => (x.id === id ? { ...x, value: v } : x)));
   const add = () => {
     const f = fields[0]!;
     set([...value.rules, { id: Math.random().toString(36).slice(2, 8), field: f.key, op: OPS[f.type][0]!.value, value: "" }]);
@@ -104,27 +108,63 @@ export function FilterBuilder({ fields, value, onChange, className }: FilterBuil
                 const f = fields.find((x) => x.key === r.field) ?? fields[0]!;
                 return (
                   <motion.div key={r.id} layout className="flex flex-wrap items-center gap-2">
-                    <span className="w-14 text-right text-xs text-subtle">
+                    <span className="flex w-16 shrink-0 justify-end text-xs text-subtle">
                       {i === 0 ? "Where" : i === 1 ? (
-                        <select value={value.join} onChange={(e) => onChange({ ...value, join: e.target.value as "and" | "or" })} aria-label="Join" className="rounded-md bg-surface-raised px-1 py-0.5 text-xs uppercase outline-none">
-                          <option value="and">and</option>
-                          <option value="or">or</option>
-                        </select>
-                      ) : value.join}
+                        <Select
+                          size="xs"
+                          variant="ghost"
+                          aria-label="Join"
+                          className="w-auto font-mono uppercase"
+                          value={value.join}
+                          onValueChange={(v) => onChange({ ...value, join: v as "and" | "or" })}
+                          options={[{ value: "and", label: "and" }, { value: "or", label: "or" }]}
+                        />
+                      ) : <span className="px-2 font-mono uppercase">{value.join}</span>}
                     </span>
-                    <select className={sel} aria-label="Field" value={r.field} onChange={(e) => { const nf = fields.find((x) => x.key === e.target.value)!; set(value.rules.map((x) => (x.id === r.id ? { ...x, field: nf.key, op: OPS[nf.type][0]!.value, value: "" } : x))); }}>
-                      {fields.map((x) => <option key={x.key} value={x.key}>{x.label}</option>)}
-                    </select>
-                    <select className={sel} aria-label="Operator" value={r.op} onChange={(e) => set(value.rules.map((x) => (x.id === r.id ? { ...x, op: e.target.value } : x)))}>
-                      {OPS[f.type].map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                    </select>
+                    <Select
+                      size="sm"
+                      aria-label="Field"
+                      className="w-auto min-w-32"
+                      value={r.field}
+                      onValueChange={(v) => { const nf = fields.find((x) => x.key === v)!; set(value.rules.map((x) => (x.id === r.id ? { ...x, field: nf.key, op: OPS[nf.type][0]!.value, value: "" } : x))); }}
+                      options={fields.map((x) => ({ value: x.key, label: x.label }))}
+                    />
+                    <Select
+                      size="sm"
+                      aria-label="Operator"
+                      className="w-auto min-w-28"
+                      value={r.op}
+                      onValueChange={(v) => set(value.rules.map((x) => (x.id === r.id ? { ...x, op: v } : x)))}
+                      options={OPS[f.type].map((o) => ({ value: o.value, label: o.label }))}
+                    />
                     {r.op === "empty" ? null : f.type === "select" ? (
-                      <select className={cn(sel, "min-w-32")} aria-label="Value" value={r.value} onChange={(e) => set(value.rules.map((x) => (x.id === r.id ? { ...x, value: e.target.value } : x)))}>
-                        <option value="">Choose…</option>
-                        {f.options.map((o) => <option key={o.value} value={o.value}>{o.label}</option>)}
-                      </select>
+                      <Select
+                        size="sm"
+                        aria-label="Value"
+                        placeholder="Choose…"
+                        className="w-auto min-w-36"
+                        value={r.value || undefined}
+                        onValueChange={(v) => setRuleValue(r.id, v)}
+                        options={f.options.map((o) => ({ value: o.value, label: o.label }))}
+                      />
+                    ) : f.type === "date" ? (
+                      <DatePicker
+                        aria-label="Value"
+                        placeholder="Pick a date"
+                        className="h-9 w-44 rounded-[10px] px-3"
+                        value={r.value ? new Date(`${r.value}T00:00:00`) : undefined}
+                        onValueChange={(d) => setRuleValue(r.id, isoDay(d))}
+                      />
                     ) : (
-                      <input className={cn(sel, "w-40 px-3")} aria-label="Value" type={f.type === "number" ? "number" : f.type === "date" ? "date" : "text"} value={r.value} placeholder="Value" onChange={(e) => set(value.rules.map((x) => (x.id === r.id ? { ...x, value: e.target.value } : x)))} />
+                      <input
+                        className={cn(sel, "w-40 px-3")}
+                        aria-label="Value"
+                        type="text"
+                        inputMode={f.type === "number" ? "decimal" : undefined}
+                        value={r.value}
+                        placeholder={f.type === "number" ? "0" : "Value"}
+                        onChange={(e) => setRuleValue(r.id, f.type === "number" ? e.target.value.replace(/[^\d.,-]/g, "") : e.target.value)}
+                      />
                     )}
                     <button type="button" aria-label="Remove rule" onClick={() => set(value.rules.filter((x) => x.id !== r.id))} className="ml-auto flex size-8 items-center justify-center rounded-lg text-subtle hover:bg-surface-raised hover:text-danger"><XIcon size={14} /></button>
                   </motion.div>

@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn, useControllableState } from "@kineticui/core";
 import { CheckIcon, SearchIcon } from "@kineticui/icons";
+import { Slider } from "./slider";
 
 export type FontOption = { family: string; category: "sans" | "serif" | "mono" | "display" | "handwriting"; stack: string; google?: boolean };
 
@@ -65,7 +66,7 @@ export function FontPicker({ value, defaultValue = "Inter", onValueChange, fonts
             <SearchIcon size={14} className="text-subtle" />
             <input value={q} onChange={(e) => setQ(e.target.value)} placeholder="Search fonts" aria-label="Search fonts" className="flex-1 bg-transparent text-sm outline-none placeholder:text-subtle" />
           </label>
-          <input type="range" min={14} max={40} value={size} onChange={(e) => setSize(Number(e.target.value))} aria-label="Preview size" className="w-24 accent-[var(--kn-accent)]" />
+          <Slider min={14} max={40} value={[size]} onValueChange={([v]) => setSize(v!)} aria-label="Preview size" className="w-24" />
         </div>
         <div className="flex flex-wrap gap-1">
           {(["all", "sans", "serif", "display", "mono", "handwriting"] as const).map((c) => (

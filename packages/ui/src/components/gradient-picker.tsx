@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { CopyIcon, CheckIcon, PlusIcon, TrashIcon } from "@kineticui/icons";
+import { ColorPickerPopover } from "./color-picker";
 
 export type GradientStop = { id: string; color: string; pos: number };
 export type Gradient = { type: "linear" | "radial" | "conic"; angle: number; stops: GradientStop[] };
@@ -114,9 +115,7 @@ export function GradientPicker({ value, defaultValue = presets[0]!, onChange, cl
         ))}
       </div>
       <div className="flex items-center gap-2">
-        <label className="relative size-9 shrink-0 cursor-pointer overflow-hidden rounded-lg border border-border-strong" style={{ background: selected.color }}>
-          <input type="color" value={selected.color} onChange={(e) => updateStop(selected.id, { color: e.target.value })} aria-label="Stop colour" className="absolute inset-0 cursor-pointer opacity-0" />
-        </label>
+        <ColorPickerPopover value={selected.color} onValueChange={(c) => updateStop(selected.id, { color: c })} aria-label="Stop colour" size={36} />
         <input value={selected.color} onChange={(e) => updateStop(selected.id, { color: e.target.value })} aria-label="Hex" className="h-9 w-24 rounded-lg border border-border bg-background px-2 font-mono text-xs uppercase outline-none focus:border-accent" />
         <span className="font-mono text-xs text-subtle">{Math.round(selected.pos)}%</span>
         <button type="button" aria-label="Add stop" onClick={() => { const id = Math.random().toString(36).slice(2, 7); set({ ...g, stops: [...g.stops, { id, color: "#ffffff", pos: 50 }] }); setSel(id); }} className="ml-auto flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-raised hover:text-foreground">

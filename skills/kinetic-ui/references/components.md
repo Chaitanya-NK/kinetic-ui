@@ -135,7 +135,7 @@
 - **card-input**: Card number, expiry and CVC with brand detection and Luhn check. `import { CardInput } from "@kineticui/ui"`
 - **checkbox**: Animated tick, indeterminate state, optional label and description. `import { Checkbox } from "@kineticui/ui"`
 - **code-editor**: Highlighted code editing with line numbers, smart indent and auto-closing pairs. `import { CodeEditor } from "@kineticui/ui"`
-- **color-picker**: Saturation area, hue slider, hex field, eyedropper and swatches. `import { ColorPicker } from "@kineticui/ui"`
+- **color-picker**: Saturation area, hue slider, hex field, eyedropper and swatches. `import { ColorPicker, ColorPickerPopover } from "@kineticui/ui"`
 - **combobox**: Searchable select; set multiple for tag-style multi-select, with create. `import { Combobox } from "@kineticui/ui"`
 - **currency-input**: Formats money as you type per currency and locale, with presets and limits. `import { CurrencyInput } from "@kineticui/ui"`
 - **date-time-picker**: Pick a day and a time in one popover: calendar, time wheels and quick picks like Tomorrow 9 AM. `import { DateTimePicker } from "@kineticui/ui"`

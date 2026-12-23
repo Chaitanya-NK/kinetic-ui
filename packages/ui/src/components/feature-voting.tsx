@@ -4,6 +4,7 @@ import * as React from "react";
 import { motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { ChatIcon } from "@kineticui/icons";
+import { Select } from "./select";
 
 export type FeatureRequest = {
   id: string;
@@ -48,18 +49,20 @@ export function FeatureVoting({ items, onVote, onItemClick, className }: Feature
             </button>
           ))}
         </div>
-        <select
+        <Select
+          size="sm"
+          className="w-auto min-w-36"
           value={filter}
-          onChange={(e) => setFilter(e.target.value as typeof filter)}
+          onValueChange={(v) => setFilter(v as typeof filter)}
           aria-label="Filter by status"
-          className="h-8 rounded-lg border border-border bg-surface px-2 text-xs text-muted outline-none"
-        >
-          <option value="all">All statuses</option>
-          <option value="open">Open</option>
-          <option value="planned">Planned</option>
-          <option value="in-progress">In progress</option>
-          <option value="shipped">Shipped</option>
-        </select>
+          options={[
+            { value: "all", label: "All statuses" },
+            { value: "open", label: "Open" },
+            { value: "planned", label: "Planned" },
+            { value: "in-progress", label: "In progress" },
+            { value: "shipped", label: "Shipped" },
+          ]}
+        />
       </div>
       <ul className="flex flex-col gap-2">
         {list.map((it) => (

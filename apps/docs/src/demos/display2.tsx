@@ -23,12 +23,13 @@ import {
   SkeletonList,
   SkeletonProfile,
   SkeletonTable,
+  Slider,
   SplitCompare,
+  toast,
   TopLoader,
+  topLoader,
   WhatsNew,
   WorldMap,
-  toast,
-  topLoader,
   type Activity,
   type ChecklistTask,
   type ProgressStep,
@@ -211,7 +212,7 @@ function TabsDemo() {
   const [w, setW] = React.useState(100);
   return (
     <div className="flex w-full flex-col gap-4">
-      <input type="range" min={30} max={100} value={w} onChange={(e) => setW(Number(e.target.value))} aria-label="Container width" className="w-48 self-center accent-[var(--kn-accent)]" />
+      <Slider min={30} max={100} value={[w]} onValueChange={([v]) => setW(v!)} aria-label="Container width" className="w-48 self-center" />
       <div style={{ width: `${w}%` }} className="mx-auto rounded-2xl border border-border bg-surface p-2 transition-[width]">
         <OverflowTabs
           tabs={[

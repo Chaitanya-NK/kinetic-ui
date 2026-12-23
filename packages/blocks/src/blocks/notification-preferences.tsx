@@ -5,6 +5,13 @@ import { AnimatePresence, motion } from "motion/react";
 import { Button, Select, Switch, toast } from "@kineticui/ui";
 import { BellIcon, MailIcon, MoonIcon, SmartphoneIcon } from "@kineticui/icons";
 
+/** Half-hour slots, stored as "22:00" and shown as "10:00 PM". */
+const timeSlots = Array.from({ length: 48 }, (_, i) => {
+  const h = Math.floor(i / 2);
+  const m = i % 2 ? "30" : "00";
+  return { value: `${String(h).padStart(2, "0")}:${m}`, label: `${h % 12 || 12}:${m} ${h < 12 ? "AM" : "PM"}` };
+});
+
 const channels = [{ id: "email", label: "Email", icon: MailIcon }, { id: "push", label: "Push", icon: SmartphoneIcon }, { id: "inapp", label: "In-app", icon: BellIcon }] as const;
 type Ch = (typeof channels)[number]["id"];
 const events = [
@@ -70,8 +77,8 @@ export function NotificationPreferences() {
           {quiet ? (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
               <div className="flex flex-wrap items-center gap-2 pl-7 text-sm text-muted">
-                From <input type="time" value={from} onChange={(e) => setFrom(e.target.value)} aria-label="From" className="h-9 rounded-lg border border-border bg-background px-2 text-foreground" />
-                to <input type="time" value={to} onChange={(e) => setTo(e.target.value)} aria-label="To" className="h-9 rounded-lg border border-border bg-background px-2 text-foreground" />
+                From <Select size="sm" className="w-32" aria-label="From" value={from} onValueChange={setFrom} options={timeSlots} />
+                to <Select size="sm" className="w-32" aria-label="To" value={to} onValueChange={setTo} options={timeSlots} />
               </div>
             </motion.div>
           ) : null}

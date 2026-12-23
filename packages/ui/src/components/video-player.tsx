@@ -4,6 +4,7 @@ import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { PauseIcon, PlayIcon } from "@kineticui/icons";
+import { Slider } from "./slider";
 
 export type VideoChapter = { time: number; title: string };
 
@@ -169,20 +170,18 @@ export function VideoPlayer({ src, poster, title, chapters = [], className }: Vi
             <button type="button" aria-label={muted ? "Unmute" : "Mute"} onClick={() => setMuted(!muted)} className="flex size-8 items-center justify-center rounded-md hover:bg-white/10">
               <Icon d={muted || volume === 0 ? "M11 5L6 9H2v6h4l5 4zM22 9l-6 6M16 9l6 6" : "M11 5L6 9H2v6h4l5 4zM15.5 8.5a5 5 0 010 7M19 5a10 10 0 010 14"} />
             </button>
-            <input
-              type="range"
+            <Slider
               min={0}
               max={1}
               step={0.05}
-              value={muted ? 0 : volume}
+              value={[muted ? 0 : volume]}
               aria-label="Volume"
-              onChange={(e) => {
-                const v = Number(e.target.value);
-                setVolume(v);
+              onValueChange={([v]) => {
+                setVolume(v!);
                 setMuted(v === 0);
-                if (video.current) video.current.volume = v;
+                if (video.current) video.current.volume = v!;
               }}
-              className="w-0 accent-[var(--kn-accent)] opacity-0 transition-all group-hover/vol:w-20 group-hover/vol:opacity-100 focus:w-20 focus:opacity-100"
+              className="w-0 overflow-hidden opacity-0 transition-all focus-within:ml-1 focus-within:w-20 focus-within:overflow-visible focus-within:opacity-100 group-hover/vol:ml-1 group-hover/vol:w-20 group-hover/vol:overflow-visible group-hover/vol:opacity-100 [&_[role=slider]]:size-3.5 [&_[role=slider]]:bg-white [&_[role=slider]]:shadow-none [&>span:first-child]:h-1 [&>span:first-child]:bg-white/25"
             />
           </div>
           <span className="ml-1 font-mono text-xs text-white/80">

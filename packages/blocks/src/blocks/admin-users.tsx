@@ -53,9 +53,14 @@ export function AdminUsers() {
                   <td className="p-3"><div className="flex items-center gap-3"><Avatar alt={u.name} color={u.color} size="sm" /><div><div className="font-medium">{u.name}</div><div className="text-xs text-subtle">{u.email}</div></div></div></td>
                   <td className="p-3">
                     {u.role === "Owner" ? <Badge variant="solid" size="sm">Owner</Badge> : (
-                      <select aria-label={`Role for ${u.name}`} value={u.role} onChange={(e) => { setUsers((us) => us.map((x) => (x.id === u.id ? { ...x, role: e.target.value as User["role"] } : x))); toast.success(`${u.name.split(" ")[0]} is now ${e.target.value}`); }} className="h-8 rounded-lg border border-border bg-background px-2 text-sm outline-none focus:border-accent">
-                        {["Admin", "Member", "Viewer"].map((r) => <option key={r}>{r}</option>)}
-                      </select>
+                      <Select
+                        size="sm"
+                        className="w-32"
+                        aria-label={`Role for ${u.name}`}
+                        value={u.role}
+                        onValueChange={(v) => { setUsers((us) => us.map((x) => (x.id === u.id ? { ...x, role: v as User["role"] } : x))); toast.success(`${u.name.split(" ")[0]} is now ${v}`); }}
+                        options={["Admin", "Member", "Viewer"].map((r) => ({ value: r, label: r }))}
+                      />
                     )}
                   </td>
                   <td className="p-3"><Badge variant={statusVariant[u.status]} size="sm" dot>{u.status}</Badge></td>

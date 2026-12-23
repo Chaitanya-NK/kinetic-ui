@@ -20,6 +20,21 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
 
 - Saffron theme (`data-theme="saffron"`): crisp white cards on a cool-grey canvas with a confident orange accent and white button labels. Every text colour meets 4.5:1 on every surface. Presets can now carry hand-tuned `overrides` on top of the tokens derived from their seed, and the theme editor and homepage preview apply them.
 
+- `Select`: `size` (`xs` 28px, `sm` 36px, `md` 44px) and `variant="ghost"` for selects embedded in toolbars, table rows and other controls.
+- `ColorPickerPopover`: a colour swatch button that opens the `ColorPicker` in a popover, as a drop-in for `<input type="color">`.
+- `DatePicker`: `id` and `aria-label` props.
+
+### Changed
+- No native form controls are left anywhere in the library, blocks, templates or docs. Everything now uses Kinetic components:
+  - `FilterBuilder`: the field, operator, value and AND/OR menus are Kinetic `Select`s, and date values use `DatePicker`. Number values are a text field with a numeric keyboard instead of a native number spinner.
+  - `CurrencyInput`, `FeatureVoting` and the Admin Users block use `Select`.
+  - The Notification Preferences block's quiet hours use half-hour `Select`s instead of native time inputs.
+  - `VersionHistory`, `ProgressSteps` and `MarkdownEditor` use `Checkbox`.
+  - `ShareSheet` access options use `RadioGroup` and `RadioCard`.
+  - `ImageCropper`, `FontPicker` and the `VideoPlayer` volume use `Slider`.
+  - `GradientPicker` and the theme editor use `ColorPickerPopover`.
+  - Hidden file inputs behind upload buttons and Rating's screen-reader-only radios stay, because they are invisible and needed for the file picker and accessibility.
+
 ### Fixed
 - `Calendar` no longer causes a hydration mismatch when the server and the visitor disagree on today's date (different time zone or clock). Without an explicit month it now settles on the current month after mount.
 - `Calendar` ranges ending late in the day (such as 23:59) showed the last day with low-contrast text. `aria-selected` moved from the day button to its grid cell, where it's allowed.

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@kineticui/core";
+import { Slider } from "./slider";
 
 export type ImageCropperHandle = {
   /** Renders the visible crop to a data URL. */
@@ -125,7 +126,7 @@ export const ImageCropper = React.forwardRef<ImageCropperHandle, ImageCropperPro
         <svg viewBox="0 0 24 24" className="size-4" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <rect x="6" y="6" width="12" height="12" rx="2" />
         </svg>
-        <input type="range" min={1} max={maxZoom} step={0.01} value={zoom} aria-label="Zoom" onChange={(e) => setZoomClamped(Number(e.target.value))} className="flex-1 accent-[var(--kn-accent)]" />
+        <Slider min={1} max={maxZoom} step={0.01} value={[zoom]} aria-label="Zoom" onValueChange={([v]) => setZoomClamped(v!)} className="flex-1" />
         <svg viewBox="0 0 24 24" className="size-5" fill="none" stroke="currentColor" strokeWidth="2" aria-hidden>
           <rect x="3" y="3" width="18" height="18" rx="3" />
         </svg>

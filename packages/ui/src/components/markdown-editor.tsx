@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn, useControllableState } from "@kineticui/core";
+import { Checkbox } from "./checkbox";
 
 /* Small, safe Markdown → React renderer (no HTML injection). Covers headings, emphasis, code,
    links, lists, task lists, quotes, rules and fenced code. */
@@ -75,7 +76,8 @@ export function Markdown({ children, className }: { children: string; className?
             return task ? (
               <li key={j} className="-ml-6 flex list-none items-center gap-2">
                 <label className="flex items-center gap-2">
-                  <input type="checkbox" readOnly checked={task[1] !== " "} className="accent-[var(--kn-accent)]" />
+                  {/* Preview only: the checkbox mirrors the markdown and can't be toggled here. */}
+                  <Checkbox checked={task[1] !== " "} aria-readonly tabIndex={-1} onClick={(e) => e.preventDefault()} className="pointer-events-none size-4 rounded-[5px]" />
                   <span className={task[1] !== " " ? "text-muted line-through" : ""}>{inline(task[2]!, j)}</span>
                 </label>
               </li>

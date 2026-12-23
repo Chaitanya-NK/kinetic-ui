@@ -58,6 +58,8 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `name?`: `string`
 - `aria-label?`: `string`
 - `id?`: `string`
+- `size?`: `"sm" | "md" | "xs"` = "md". md (44px, default) for forms, sm (36px) for toolbars and table rows, xs (28px) for inline chips.
+- `variant?`: `"default" | "ghost"` = "default". ghost drops the border, for a select embedded in another control.
 
 ## checkbox
 
@@ -119,7 +121,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 **SheetContent** (also accepts HTMLAttributes)
 
-- `side?`: `"right" | "left" | "bottom"` = "right"
+- `side?`: `"right" | "bottom" | "left"` = "right"
 
 ## popover
 
@@ -134,7 +136,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `content`: `ReactNode`
 - `children`: `ReactNode`
 - `shortcut?`: `string`. Keyboard shortcut shown on the right, e.g. "⌘ C".
-- `side?`: `"right" | "left" | "bottom" | "top"` = "top"
+- `side?`: `"top" | "right" | "bottom" | "left"` = "top"
 - `delay?`: `number` = 300
 - `className?`: `string`
 

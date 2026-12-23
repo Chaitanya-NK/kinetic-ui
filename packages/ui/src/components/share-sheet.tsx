@@ -6,6 +6,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { CheckIcon, CopyIcon, MailIcon, XIcon } from "@kineticui/icons";
 import { QrCode } from "./qr-code";
+import { RadioCard, RadioGroup } from "./radio-group";
 import { SocialIcon } from "./social-icons";
 
 export type ShareSheetProps = {
@@ -34,6 +35,7 @@ const targets = (url: string, title: string, text = "") => {
 export function ShareSheet({ url, title, text, trigger, access }: ShareSheetProps) {
   const [copied, setCopied] = React.useState(false);
   const [qr, setQr] = React.useState(false);
+  const accessLabelId = React.useId();
   const canNative = typeof navigator !== "undefined" && "share" in navigator;
 
   return (
@@ -88,16 +90,12 @@ export function ShareSheet({ url, title, text, trigger, access }: ShareSheetProp
           </AnimatePresence>
           {access ? (
             <div className="mt-4 flex flex-col gap-2 border-t border-border pt-4">
-              <span className="text-xs font-medium text-subtle">General access</span>
-              {access.options.map((o) => (
-                <label key={o.value} className={cn("flex cursor-pointer items-center gap-3 rounded-xl border p-3 text-sm transition-colors", access.value === o.value ? "border-accent bg-accent-soft/40" : "border-border hover:border-border-strong")}>
-                  <input type="radio" name="kn-share-access" checked={access.value === o.value} onChange={() => access.onChange(o.value)} className="accent-[var(--kn-accent)]" />
-                  <span className="flex flex-col">
-                    <span className="font-medium">{o.label}</span>
-                    {o.description ? <span className="text-xs text-subtle">{o.description}</span> : null}
-                  </span>
-                </label>
-              ))}
+              <span id={accessLabelId} className="text-xs font-medium text-subtle">General access</span>
+              <RadioGroup aria-labelledby={accessLabelId} value={access.value} onValueChange={access.onChange}>
+                {access.options.map((o) => (
+                  <RadioCard key={o.value} value={o.value} title={o.label} description={o.description} className="rounded-xl p-3" />
+                ))}
+              </RadioGroup>
             </div>
           ) : null}
         </DialogPrimitive.Content>

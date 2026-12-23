@@ -2,16 +2,17 @@
 
 import * as React from "react";
 import {
+  applyFilters,
   BulkActionBar,
   Button,
+  Checkbox,
   CommentThread,
   FilterBuilder,
   PasskeyLogin,
   ProfileHoverCard,
   ShareSheet,
-  UploadQueue,
-  applyFilters,
   toast,
+  UploadQueue,
   type FilterField,
   type FilterGroup,
   type ThreadComment,
@@ -79,7 +80,7 @@ function BulkDemo() {
       <div className="flex-1 overflow-auto">
         {rows.map((f) => (
           <label key={f} className="flex cursor-pointer items-center gap-3 border-b border-border px-4 py-2.5 text-sm hover:bg-surface-raised">
-            <input type="checkbox" checked={sel.has(f)} onChange={() => toggle(f)} className="accent-[var(--kn-accent)]" />
+            <Checkbox checked={sel.has(f)} onCheckedChange={() => toggle(f)} className="size-4 rounded-[5px]" />
             {f}
           </label>
         ))}
@@ -108,14 +109,15 @@ const fields: FilterField[] = [
   { key: "status", label: "Status", type: "select", options: [{ value: "active", label: "Active" }, { value: "trial", label: "Trial" }, { value: "churned", label: "Churned" }] },
   { key: "plan", label: "Plan", type: "select", options: [{ value: "free", label: "Free" }, { value: "pro", label: "Pro" }, { value: "team", label: "Team" }] },
   { key: "seats", label: "Seats", type: "number" },
+  { key: "signed", label: "Signed up", type: "date" },
 ];
 const customers = [
-  { name: "Acme Corp", status: "active", plan: "team", seats: 42 },
-  { name: "Globex", status: "trial", plan: "pro", seats: 5 },
-  { name: "Initech", status: "active", plan: "pro", seats: 12 },
-  { name: "Umbrella", status: "churned", plan: "team", seats: 30 },
-  { name: "Hooli", status: "active", plan: "free", seats: 1 },
-  { name: "Stark Industries", status: "active", plan: "pro", seats: 8 },
+  { name: "Acme Corp", status: "active", plan: "team", seats: 42, signed: "2025-11-04" },
+  { name: "Globex", status: "trial", plan: "pro", seats: 5, signed: "2026-05-28" },
+  { name: "Initech", status: "active", plan: "pro", seats: 12, signed: "2026-02-17" },
+  { name: "Umbrella", status: "churned", plan: "team", seats: 30, signed: "2025-08-09" },
+  { name: "Hooli", status: "active", plan: "free", seats: 1, signed: "2026-06-02" },
+  { name: "Stark Industries", status: "active", plan: "pro", seats: 8, signed: "2026-03-21" },
 ];
 
 function FilterDemo() {
@@ -127,7 +129,7 @@ function FilterDemo() {
       <div className="overflow-hidden rounded-xl border border-border text-sm">
         {rows.length ? rows.map((r) => (
           <div key={r.name} className="flex justify-between border-b border-border px-4 py-2 last:border-0">
-            <span>{r.name}</span><span className="font-mono text-xs text-subtle">{r.status} · {r.plan} · {r.seats} seats</span>
+            <span>{r.name}</span><span className="font-mono text-xs text-subtle">{r.status} · {r.plan} · {r.seats} seats · {r.signed}</span>
           </div>
         )) : <div className="px-4 py-6 text-center text-subtle">No customers match.</div>}
       </div>

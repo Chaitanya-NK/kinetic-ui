@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@kineticui/core";
+import { Select } from "./select";
 
 export type Currency = { code: string; locale: string; label?: string };
 
@@ -99,19 +100,19 @@ export function CurrencyInput({
           className="h-full min-w-0 flex-1 bg-transparent font-display text-2xl font-semibold tabular-nums outline-none placeholder:text-subtle"
         />
         {selectable ? (
-          <select
+          <Select
+            size="sm"
+            variant="ghost"
+            className="mr-2 h-10 w-auto shrink-0 font-mono"
+            contentClassName="font-mono"
             value={cur.code}
             aria-label="Currency"
-            onChange={(e) => {
-              setCode(e.target.value);
-              onCurrencyChange?.(e.target.value);
+            onValueChange={(v) => {
+              setCode(v);
+              onCurrencyChange?.(v);
             }}
-            className="mr-2 h-10 rounded-lg border-0 bg-surface-raised px-2 font-mono text-sm outline-none"
-          >
-            {currencies.map((c) => (
-              <option key={c.code} value={c.code}>{c.code}</option>
-            ))}
-          </select>
+            options={currencies.map((c) => ({ value: c.code, label: c.code }))}
+          />
         ) : (
           <span className="pr-4 font-mono text-sm text-subtle">{cur.code}</span>
         )}

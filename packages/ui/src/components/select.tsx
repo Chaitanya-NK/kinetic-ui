@@ -30,6 +30,16 @@ export type SelectProps = {
   name?: string;
   "aria-label"?: string;
   id?: string;
+  /** md (44px, default) for forms, sm (36px) for toolbars and table rows, xs (28px) for inline chips. */
+  size?: "xs" | "sm" | "md";
+  /** ghost drops the border, for a select embedded in another control. */
+  variant?: "default" | "ghost";
+};
+
+const triggerSizes = {
+  xs: "h-7 gap-1 rounded-md px-2 text-xs",
+  sm: "h-9 rounded-[10px] px-3 text-sm",
+  md: "h-11 rounded-xl px-3.5 text-sm",
 };
 
 /** Accessible custom select with groups, icons and descriptions. */
@@ -45,6 +55,8 @@ export function Select({
   contentClassName,
   name,
   id,
+  size = "md",
+  variant = "default",
   ...rest
 }: SelectProps) {
   const groups = React.useMemo(() => {
@@ -60,7 +72,9 @@ export function Select({
         aria-label={rest["aria-label"]}
         aria-invalid={invalid || undefined}
         className={cn(
-          "group flex h-11 w-full items-center justify-between gap-2 rounded-xl border border-border bg-background px-3.5 text-left text-sm text-foreground outline-none transition-[border-color,box-shadow]",
+          "group flex w-full items-center justify-between gap-2 border text-left text-foreground outline-none transition-[border-color,box-shadow,background-color]",
+          triggerSizes[size],
+          variant === "ghost" ? "border-transparent bg-surface-raised hover:bg-surface-overlay" : "border-border bg-background",
           "focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent data-[placeholder]:text-subtle disabled:opacity-50",
           invalid && "border-danger",
           className,
@@ -70,7 +84,7 @@ export function Select({
           <SelectPrimitive.Value placeholder={placeholder} />
         </span>
         <SelectPrimitive.Icon asChild>
-          <ChevronDownIcon size={15} className="shrink-0 text-subtle transition-transform duration-200 group-data-[state=open]:rotate-180" />
+          <ChevronDownIcon size={size === "xs" ? 12 : 15} className="shrink-0 text-subtle transition-transform duration-200 group-data-[state=open]:rotate-180" />
         </SelectPrimitive.Icon>
       </SelectPrimitive.Trigger>
       <SelectPrimitive.Portal>

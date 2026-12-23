@@ -172,18 +172,22 @@ export type DatePickerProps = {
   disabled?: (date: Date) => boolean;
   locale?: string;
   className?: string;
+  id?: string;
+  /** Names the field for screen readers ("Due date: Jun 18, 2026"). Or use a <label htmlFor={id}>. */
+  "aria-label"?: string;
 };
 
 /** Button that opens a Calendar in a popover. */
-export function DatePicker({ value, onValueChange, placeholder = "Pick a date", disabled, locale = "en-US", className }: DatePickerProps) {
+export function DatePicker({ value, onValueChange, placeholder = "Pick a date", disabled, locale = "en-US", className, id, "aria-label": ariaLabel }: DatePickerProps) {
   const [open, setOpen] = React.useState(false);
   const [internal, setInternal] = React.useState<Date | undefined>(value);
   const selected = value ?? internal;
   return (
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
-      <PopoverPrimitive.Trigger className={cn(triggerClass, className)}>
-        <CalendarIcon size={16} className="text-subtle" />
-        <span className={selected ? "" : "text-subtle"}>{selected ? fmt(selected, locale) : placeholder}</span>
+      <PopoverPrimitive.Trigger id={id} className={cn(triggerClass, className)}>
+        <CalendarIcon size={16} className="shrink-0 text-subtle" aria-hidden />
+        {ariaLabel && <span className="sr-only">{ariaLabel}: </span>}
+        <span className={cn("truncate", !selected && "text-subtle")}>{selected ? fmt(selected, locale) : placeholder}</span>
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content align="start" sideOffset={6} className="z-50 rounded-2xl border border-border-strong bg-surface-raised p-4 shadow-overlay data-[state=open]:animate-[kn-pop_0.16s_ease-out]">

@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@kineticui/core";
+import { Checkbox } from "./checkbox";
 
 export type Version = {
   id: string;
@@ -35,8 +36,8 @@ export function VersionHistory({ versions, selected, onSelect, onRestore, onComp
     <div className={cn("flex flex-col overflow-hidden rounded-2xl border border-border bg-surface", className)}>
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <span className="text-sm font-semibold">Version history</span>
-        <label className="ml-auto flex cursor-pointer items-center gap-1.5 text-xs text-muted">
-          <input type="checkbox" checked={onlyNamed} onChange={(e) => setOnlyNamed(e.target.checked)} className="accent-[var(--kn-accent)]" />
+        <label className="ml-auto flex cursor-pointer items-center gap-2 text-xs text-muted">
+          <Checkbox checked={onlyNamed} onCheckedChange={(c) => setOnlyNamed(c === true)} className="size-4 rounded-[5px]" />
           Named only
         </label>
       </div>

@@ -4,6 +4,7 @@ import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { CheckIcon, ChevronDownIcon } from "@kineticui/icons";
+import { Checkbox } from "./checkbox";
 
 export type ProgressStep = {
   id: string;
@@ -73,7 +74,7 @@ export function ProgressSteps({ steps, onToggleTask, className }: ProgressStepsP
                     <div className="mt-3 flex flex-col gap-1 rounded-xl border border-border bg-surface p-2">
                       {s.tasks?.map((t) => (
                         <label key={t.id} className="flex cursor-pointer items-center gap-3 rounded-lg px-2 py-1.5 text-sm hover:bg-surface-raised">
-                          <input type="checkbox" checked={!!t.done} onChange={(e) => onToggleTask?.(s.id, t.id, e.target.checked)} className="size-4 accent-[var(--kn-accent)]" />
+                          <Checkbox checked={!!t.done} onCheckedChange={(c) => onToggleTask?.(s.id, t.id, c === true)} className="size-4 rounded-[5px]" />
                           <span className={cn(t.done && "text-subtle line-through")}>{t.label}</span>
                         </label>
                       ))}

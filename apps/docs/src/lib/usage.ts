@@ -380,4 +380,18 @@ resolveRelativeRange({ from: "now-1M/M", to: "now-1M/M" })  // all of last month
 />`,
     },
   ],
+  "color-picker": [
+    {
+      title: "In a popover",
+      note: "A swatch button that opens the picker: use it wherever you'd reach for <input type=\"color\">.",
+      code: `<ColorPickerPopover value={brand} onValueChange={setBrand} aria-label="Brand colour" showValue />`,
+    },
+  ],
+  select: [
+    {
+      title: "Sizes and ghost",
+      code: `<Select size="sm" options={roles} value={role} onValueChange={setRole} aria-label="Role" />   // 36px, for toolbars and table rows
+<Select size="xs" variant="ghost" options={joins} value={join} onValueChange={setJoin} aria-label="Join" />  // inline chip`,
+    },
+  ],
 };

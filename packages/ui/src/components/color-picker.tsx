@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn, useControllableState, useMounted } from "@kineticui/core";
 
 type HSV = { h: number; s: number; v: number };
@@ -170,5 +171,50 @@ export function ColorPicker({
         ))}
       </div>
     </div>
+  );
+}
+
+export type ColorPickerPopoverProps = ColorPickerProps & {
+  /** Names the swatch button, e.g. "Background colour". */
+  "aria-label"?: string;
+  /** Show the hex value next to the swatch. Default false. */
+  showValue?: boolean;
+  /** Swatch size in px. Default 28. */
+  size?: number;
+  side?: "top" | "right" | "bottom" | "left";
+  align?: "start" | "center" | "end";
+};
+
+/** A colour swatch button that opens the ColorPicker in a popover: a drop-in for <input type="color">. */
+export function ColorPickerPopover({ value, defaultValue = "#C6F432", onValueChange, swatches, className, showValue, size = 28, side = "bottom", align = "start", "aria-label": ariaLabel = "Colour" }: ColorPickerPopoverProps) {
+  const [hex, setHex] = useControllableState({ value, defaultValue, onChange: onValueChange });
+  return (
+    <PopoverPrimitive.Root>
+      <PopoverPrimitive.Trigger
+        className={cn(
+          "inline-flex shrink-0 items-center gap-2 rounded-lg outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95",
+          showValue && "rounded-[10px] border border-border bg-background py-1 pl-1 pr-2.5 hover:border-border-strong",
+          className,
+        )}
+      >
+        <span aria-hidden className="block rounded-md border border-black/10 shadow-[inset_0_0_0_1px_rgb(255_255_255/0.08)]" style={{ width: size, height: size, background: hex }} />
+        <span className={showValue ? "font-mono text-xs uppercase text-muted" : "sr-only"}>
+          {showValue ? hex : `${ariaLabel}: ${hex}`}
+        </span>
+        {showValue && <span className="sr-only">{ariaLabel}</span>}
+      </PopoverPrimitive.Trigger>
+      <PopoverPrimitive.Portal>
+        <PopoverPrimitive.Content
+          side={side}
+          align={align}
+          sideOffset={8}
+          collisionPadding={12}
+          aria-label={ariaLabel}
+          className="z-50 rounded-2xl border border-border-strong bg-surface-raised p-3 shadow-overlay data-[state=open]:animate-[kn-pop_0.16s_ease-out]"
+        >
+          <ColorPicker value={hex} onValueChange={setHex} swatches={swatches} />
+        </PopoverPrimitive.Content>
+      </PopoverPrimitive.Portal>
+    </PopoverPrimitive.Root>
   );
 }

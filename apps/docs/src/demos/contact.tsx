@@ -2,7 +2,11 @@
 
 import * as React from "react";
 import {
+  buildVCard,
   ChatContact,
+  Collapsible,
+  CollapsibleContent,
+  CollapsibleTrigger,
   ComposeForm,
   ContactCard,
   ContactMethods,
@@ -10,9 +14,8 @@ import {
   MacWindow,
   SocialIcon,
   TerminalContact,
-  VCardButton,
-  buildVCard,
   toast,
+  VCardButton,
   type ContactInfo,
 } from "@kineticui/ui";
 import { CalendarIcon, MailIcon } from "@kineticui/icons";
@@ -89,10 +92,12 @@ export const contactDemos: Record<string, () => React.ReactNode> = {
         <VCardButton contact={demoContact} onDownloaded={() => toast.success("maya-kapoor.vcf downloaded")} />
         <VCardButton contact={demoContact} className="border border-border-strong bg-transparent text-foreground">Add to contacts</VCardButton>
       </div>
-      <details className="w-full max-w-md text-xs">
-        <summary className="cursor-pointer text-subtle">Preview the generated .vcf</summary>
-        <pre className="mt-2 overflow-x-auto rounded-xl border border-border bg-surface p-3 font-mono text-muted">{buildVCard(demoContact)}</pre>
-      </details>
+      <Collapsible className="w-full max-w-md text-xs">
+        <CollapsibleTrigger className="text-xs text-subtle">Preview the generated .vcf</CollapsibleTrigger>
+        <CollapsibleContent>
+          <pre className="mt-2 overflow-x-auto rounded-xl border border-border bg-surface p-3 font-mono text-muted">{buildVCard(demoContact)}</pre>
+        </CollapsibleContent>
+      </Collapsible>
     </div>
   ),
   "mac-window": () => (

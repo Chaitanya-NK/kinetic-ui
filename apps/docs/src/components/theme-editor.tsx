@@ -20,6 +20,7 @@ import {
   Button,
   Checkbox,
   CodeBlock,
+  ColorPickerPopover,
   CopyButton,
   Input,
   Progress,
@@ -62,10 +63,8 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
   const [text, setText] = React.useState(value);
   React.useEffect(() => setText(value), [value]);
   return (
-    <label className="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2">
-      <span className="relative size-7 shrink-0 overflow-hidden rounded-lg ring-1 ring-border-strong" style={{ background: value }}>
-        <input type="color" value={value} onChange={(e) => onChange(e.target.value)} aria-label={`${label} colour`} className="absolute inset-0 cursor-pointer opacity-0" />
-      </span>
+    <div className="flex items-center gap-3 rounded-xl border border-border bg-surface px-3 py-2">
+      <ColorPickerPopover value={value} onValueChange={(c) => onChange(c.toLowerCase())} aria-label={`${label} colour`} />
       <span className="flex-1 text-sm">{label}</span>
       <input
         value={text}
@@ -74,7 +73,7 @@ function ColorField({ label, value, onChange }: { label: string; value: string; 
         spellCheck={false}
         className="w-20 bg-transparent text-right font-mono text-xs uppercase text-muted outline-none focus:text-foreground"
       />
-    </label>
+    </div>
   );
 }
 
@@ -252,9 +251,7 @@ export function ThemeEditor() {
                         <span className="font-mono text-[10px] uppercase tracking-widest text-subtle">{g.label}</span>
                         {g.keys.map((k) => (
                           <div key={k} className="flex items-center gap-2.5">
-                            <span className="relative size-6 shrink-0 overflow-hidden rounded-md ring-1 ring-border-strong" style={{ background: tokens[k] }}>
-                              <input type="color" value={isHex(tokens[k]) ? tokens[k] : "#000000"} onChange={(e) => setToken(k, e.target.value)} aria-label={`--kn-${k}`} className="absolute inset-0 cursor-pointer opacity-0" />
-                            </span>
+                            <ColorPickerPopover value={isHex(tokens[k]) ? tokens[k] : "#000000"} onValueChange={(c) => setToken(k, c.toLowerCase())} aria-label={`--kn-${k}`} size={24} side="right" />
                             <span className="flex-1 font-mono text-xs">{k}</span>
                             {state.overrides[k] ? (
                               <button type="button" aria-label={`Reset ${k}`} onClick={() => resetToken(k)} className="text-warning hover:text-foreground"><RotateCcwIcon size={12} /></button>
