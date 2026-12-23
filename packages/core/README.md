@@ -21,7 +21,7 @@ export function Providers({ children }: { children: React.ReactNode }) {
 }
 ```
 
-**Theme presets:** `midnight`, `sunset`, `paper`, `mono`, `forest`, `ocean`. Use `<ThemeProvider defaultTheme="midnight">` or `data-theme="paper"` on any element.
+**Theme presets:** `midnight`, `sunset`, `paper`, `mono`, `forest`, `ocean`, `saffron`. Use `<ThemeProvider defaultTheme="midnight">` or `data-theme="paper"` on any element.
 
 **Your own theme:**
 

@@ -4,7 +4,7 @@ import { themePresets } from "./themes";
 export type ThemeMode = "dark" | "light" | "system";
 export type ThemeAccent = "lime" | "blue" | "orange" | "rose" | "mint";
 /** A full preset from styles.css (overrides mode colours and accent), or "default". */
-export type ThemeName = "default" | "midnight" | "sunset" | "paper" | "mono" | "forest" | "ocean";
+export type ThemeName = "default" | "midnight" | "sunset" | "paper" | "mono" | "forest" | "ocean" | "saffron";
 
 type ThemeContextValue = {
   mode: ThemeMode;

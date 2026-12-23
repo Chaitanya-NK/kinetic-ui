@@ -16,7 +16,7 @@ Both channels are built from the same files in `packages/`, so they never drift 
 
 | Package | What's inside |
 |---|---|
-| [`@kineticui/core`](packages/core) | Design tokens (`styles.css`), six theme presets, `createTheme()`, `cn()`, hooks, `ThemeProvider` (`@kineticui/core/theme`) |
+| [`@kineticui/core`](packages/core) | Design tokens (`styles.css`), seven theme presets, `createTheme()`, `cn()`, hooks, `ThemeProvider` (`@kineticui/core/theme`) |
 | [`@kineticui/ui`](packages/ui) | 170 component files: forms (plus a React Hook Form layer at `@kineticui/ui/form`), editors, navigation, overlays, data display (virtualised tables, 12 chart types, Kanban, Gantt, maps), AI (Vercel AI SDK chat, artifacts, web preview), collaboration, social, media, mobile, contact |
 | [`@kineticui/motion`](packages/motion) | 24 effects: Globe, Animated Beam, device mockups, Aurora, Particles, Scroll Showcase, Spotlight Card, Marquee, Text Scramble, Confetti… |
 | [`@kineticui/blocks`](packages/blocks) | 78 ready-made blocks: app screens (auth, dashboard, billing, admin, API keys), marketing pages (heroes, pricing, blog, docs, careers, case study), commerce screens and personal-site widgets |

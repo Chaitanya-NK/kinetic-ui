@@ -95,19 +95,50 @@ export function createTheme(seed: ThemeSeed): ThemeTokens {
   };
 }
 
-export type ThemePreset = "midnight" | "sunset" | "paper" | "mono" | "forest" | "ocean";
+export type ThemePreset = "midnight" | "sunset" | "paper" | "mono" | "forest" | "ocean" | "saffron";
 
-export const themePresets: Record<ThemePreset, { label: string; description: string; seed: ThemeSeed }> = {
+export type ThemePresetDef = {
+  label: string;
+  description: string;
+  seed: ThemeSeed;
+  /** Hand-tuned tokens applied on top of the ones derived from the seed. */
+  overrides?: Partial<ThemeTokens>;
+};
+
+export const themePresets: Record<ThemePreset, ThemePresetDef> = {
   midnight: { label: "Midnight", description: "Deep navy with periwinkle accents.", seed: { mode: "dark", background: "#070b16", foreground: "#e6ebff", accent: "#7c9cff" } },
   sunset: { label: "Sunset", description: "Warm charcoal and coral.", seed: { mode: "dark", background: "#140c0a", foreground: "#fbeee6", accent: "#ff8a5b" } },
   paper: { label: "Paper", description: "Warm off-white, ink and terracotta.", seed: { mode: "light", background: "#f6f1e7", foreground: "#2a2520", accent: "#b4532a" } },
   mono: { label: "Mono", description: "Pure greyscale, white accent.", seed: { mode: "dark", background: "#0a0a0a", foreground: "#fafafa", accent: "#fafafa" } },
   forest: { label: "Forest", description: "Moss dark with fresh green.", seed: { mode: "dark", background: "#08110c", foreground: "#e7f3ea", accent: "#5fd38d" } },
   ocean: { label: "Ocean", description: "Airy light with deep teal.", seed: { mode: "light", background: "#f3f8fb", foreground: "#0f2530", accent: "#0e7490" } },
+  saffron: {
+    label: "Saffron",
+    description: "Crisp white cards on cool grey, with a confident orange.",
+    // The orange is as bright as it can be while still reading as text (4.5:1 on white and on the
+    // grey surfaces), and it carries white labels on buttons.
+    seed: { mode: "light", background: "#f4f5f7", foreground: "#1c1f23", accent: "#bb4700", success: "#2f6b0a", warning: "#8a5d00", danger: "#c8102e", info: "#006eb4" },
+    overrides: {
+      surface: "#ffffff",
+      "surface-raised": "#eef0f3",
+      "surface-overlay": "#ffffff",
+      border: "#dfe2e6",
+      "border-strong": "#c7ccd2",
+      muted: "#53585f",
+      subtle: "#686d75",
+      "accent-soft": "#fdeee3",
+      "success-soft": "#e8f3e2",
+      "warning-soft": "#fcf1dc",
+      "danger-soft": "#fde7ea",
+      "info-soft": "#e3f1fb",
+      "accent-soft-foreground": "#9a3a00",
+      shadow: "0 1px 2px rgb(16 24 40 / 0.06), 0 12px 28px rgb(16 24 40 / 0.08)",
+    },
+  },
 };
 
 /** Tokens for a preset. */
-export const presetTokens = (p: ThemePreset): ThemeTokens => createTheme(themePresets[p].seed);
+export const presetTokens = (p: ThemePreset): ThemeTokens => ({ ...createTheme(themePresets[p].seed), ...themePresets[p].overrides });
 
 /** Serialise tokens as CSS custom properties under a selector, ready to paste into globals.css. */
 export function themeToCss(tokens: ThemeTokens, selector = ":root", colorScheme?: "dark" | "light"): string {

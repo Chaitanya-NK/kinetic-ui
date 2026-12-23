@@ -112,8 +112,8 @@ export function Providers({ children }) {
         <p>
           Full themes change every surface, not just the accent: <code className="font-mono text-foreground">midnight</code>,{" "}
           <code className="font-mono text-foreground">sunset</code>, <code className="font-mono text-foreground">paper</code>,{" "}
-          <code className="font-mono text-foreground">mono</code>, <code className="font-mono text-foreground">forest</code> and{" "}
-          <code className="font-mono text-foreground">ocean</code>. Set <code className="font-mono text-foreground">defaultTheme</code> on the provider or{" "}
+          <code className="font-mono text-foreground">mono</code>, <code className="font-mono text-foreground">forest</code>,{" "}
+          <code className="font-mono text-foreground">ocean</code> and <code className="font-mono text-foreground">saffron</code>. Set <code className="font-mono text-foreground">defaultTheme</code> on the provider or{" "}
           <code className="font-mono text-foreground">data-theme</code> on any element, or build your own in the{" "}
           <Link href="/themes" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">theme editor</Link>.
         </p>

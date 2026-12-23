@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ kicker: "Theme editor", title: "Make it yours.", description: "Six presets, three seed colours, live contrast checks and CSS export.", accentWord: "yours." });
+  return ogImage({ kicker: "Theme editor", title: "Make it yours.", description: "Seven presets, three seed colours, live contrast checks and CSS export.", accentWord: "yours." });
 }

@@ -83,7 +83,7 @@ Every colour comes from \`--kn-*\` CSS variables exposed as Tailwind colours, so
 | Focus | \`focus-visible:ring-2 focus-visible:ring-ring\` |
 | Elevation | \`shadow-overlay\` for floating layers |
 
-Full list in \`references/tokens.md\`. Theme with \`<ThemeProvider>\` from \`@kineticui/core/theme\` (modes, accents \`lime | blue | orange | rose | mint\`, themes \`midnight | sunset | paper | mono | forest | ocean\`) or \`data-theme\` / \`data-accent\` on any element.
+Full list in \`references/tokens.md\`. Theme with \`<ThemeProvider>\` from \`@kineticui/core/theme\` (modes, accents \`lime | blue | orange | rose | mint\`, themes \`midnight | sunset | paper | mono | forest | ocean | saffron\`) or \`data-theme\` / \`data-accent\` on any element.
 
 Typography: \`font-display\` (Space Grotesk; install \`@fontsource-variable/space-grotesk\` and import it once, otherwise it falls back to the system font) for headings with \`tracking-tight\`, the default sans (Inter) for body, \`font-mono\` (JetBrains Mono) for code, kbd and small uppercase eyebrows (\`font-mono text-xs uppercase tracking-widest text-accent\`). Corners are generous: \`rounded-xl\` for controls, \`rounded-2xl\` for cards. Merge classes with \`cn()\` from \`@kineticui/core\`.
 
@@ -218,7 +218,7 @@ const tokens = [
   "",
   "- Light mode: the `light` class on `<html>` (ThemeProvider handles it).",
   "- Accents: `data-accent=\"lime | blue | orange | rose | mint\"`.",
-  "- Full themes: `data-theme=\"midnight | sunset | paper | mono | forest | ocean\"`, on `<html>` or any section.",
+  "- Full themes: `data-theme=\"midnight | sunset | paper | mono | forest | ocean | saffron\"`, on `<html>` or any section.",
   "- Custom: `createTheme({ mode, background, foreground, accent })` and `themeToCss()` from `@kineticui/core`, or the editor at " + site + "/themes.",
   "",
 ].join("\n");

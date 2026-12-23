@@ -18,6 +18,8 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
 
 - Emotion theming: `@kineticui/core/emotion` exports `KineticEmotionProvider`, a typed `kineticTheme` (colours, fonts, sizes, radii, spacing, shadows, easings, media queries) for the `css` prop and `styled`, `createKineticTheme()` to extend it, `useKineticTheme()` and `kn()`. Colours are CSS variables, so dark/light mode, accents and named themes apply to Emotion styles with no re-render. `@emotion/react` is an optional peer dependency. New "Emotion theming" docs page, including an App Router style registry.
 
+- Saffron theme (`data-theme="saffron"`): crisp white cards on a cool-grey canvas with a confident orange accent and white button labels. Every text colour meets 4.5:1 on every surface. Presets can now carry hand-tuned `overrides` on top of the tokens derived from their seed, and the theme editor and homepage preview apply them.
+
 ### Fixed
 - `Calendar` no longer causes a hydration mismatch when the server and the visitor disagree on today's date (different time zone or clock). Without an explicit month it now settles on the current month after mount.
 - `Calendar` ranges ending late in the day (such as 23:59) showed the last day with low-contrast text. `aria-selected` moved from the day button to its grid cell, where it's allowed.

@@ -267,6 +267,34 @@
   --kn-shadow: 0 16px 32px rgb(0 0 0 / 0.08);
   color-scheme: light;
 }
+
+/* Saffron: Crisp white cards on cool grey, with a confident orange. */
+[data-theme="saffron"] {
+  --kn-background: #f4f5f7;
+  --kn-surface: #ffffff;
+  --kn-surface-raised: #eef0f3;
+  --kn-surface-overlay: #ffffff;
+  --kn-border: #dfe2e6;
+  --kn-border-strong: #c7ccd2;
+  --kn-foreground: #1c1f23;
+  --kn-muted: #53585f;
+  --kn-subtle: #686d75;
+  --kn-accent: #bb4700;
+  --kn-accent-foreground: #ffffff;
+  --kn-accent-soft: #fdeee3;
+  --kn-accent-soft-foreground: #9a3a00;
+  --kn-success: #2f6b0a;
+  --kn-success-soft: #e8f3e2;
+  --kn-warning: #8a5d00;
+  --kn-warning-soft: #fcf1dc;
+  --kn-danger: #c8102e;
+  --kn-danger-soft: #fde7ea;
+  --kn-info: #006eb4;
+  --kn-info-soft: #e3f1fb;
+  --kn-ring: rgb(187 71 0 / 0.3);
+  --kn-shadow: 0 1px 2px rgb(16 24 40 / 0.06), 0 12px 28px rgb(16 24 40 / 0.08);
+  color-scheme: light;
+}
 /* @end theme presets */
 
 @theme inline {

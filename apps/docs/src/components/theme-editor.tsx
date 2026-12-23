@@ -35,9 +35,9 @@ const defaults: Record<"default-dark" | "default-light", { label: string; seed: 
   "default-light": { label: "Kinetic Light", seed: { mode: "light", background: "#fafaf9", foreground: "#18181b", accent: "#4d7c0f" } },
 };
 type PresetId = keyof typeof defaults | ThemePreset;
-const allPresets: { id: PresetId; label: string; seed: ThemeSeed }[] = [
+const allPresets: { id: PresetId; label: string; seed: ThemeSeed; overrides?: Partial<ThemeTokens> }[] = [
   ...Object.entries(defaults).map(([id, v]) => ({ id: id as PresetId, ...v })),
-  ...Object.entries(themePresets).map(([id, v]) => ({ id: id as PresetId, label: v.label, seed: v.seed })),
+  ...Object.entries(themePresets).map(([id, v]) => ({ id: id as PresetId, label: v.label, seed: v.seed, overrides: v.overrides })),
 ];
 const isHex = (v: string) => /^#[0-9a-f]{6}$/i.test(v);
 const groups: { label: string; keys: ThemeTokenName[] }[] = [
@@ -200,7 +200,7 @@ export function ThemeEditor() {
               type="button"
               whileTap={{ scale: 0.96 }}
               aria-pressed={active}
-              onClick={() => setState({ preset: p.id, seed: p.seed, overrides: {} })}
+              onClick={() => setState({ preset: p.id, seed: p.seed, overrides: { ...p.overrides } })}
               className={`relative flex w-36 shrink-0 flex-col gap-2 rounded-2xl border p-2 text-left transition-colors ${active ? "border-accent" : "border-border hover:border-border-strong"}`}
             >
               <span className="flex h-16 flex-col justify-between rounded-xl p-2" style={{ background: t.background, border: `1px solid ${t.border}` }}>

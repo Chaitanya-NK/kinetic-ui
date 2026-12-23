@@ -58,5 +58,5 @@ Colours are CSS variables that switch with light mode, accents and themes. Use t
 
 - Light mode: the `light` class on `<html>` (ThemeProvider handles it).
 - Accents: `data-accent="lime | blue | orange | rose | mint"`.
-- Full themes: `data-theme="midnight | sunset | paper | mono | forest | ocean"`, on `<html>` or any section.
+- Full themes: `data-theme="midnight | sunset | paper | mono | forest | ocean | saffron"`, on `<html>` or any section.
 - Custom: `createTheme({ mode, background, foreground, accent })` and `themeToCss()` from `@kineticui/core`, or the editor at https://kinetic-ui.chaitanya-nk.com/themes.

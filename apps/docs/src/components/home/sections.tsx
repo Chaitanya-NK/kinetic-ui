@@ -3,7 +3,7 @@
 import * as React from "react";
 import Link from "next/link";
 import { AnimatePresence, motion } from "motion/react";
-import { createTheme, themePresets, type ThemePreset, type ThemeSeed } from "@kineticui/core";
+import { createTheme, presetTokens, themePresets, type ThemePreset, type ThemeSeed } from "@kineticui/core";
 import { Button } from "@kineticui/ui";
 import { BorderBeam, Marquee, NumberTicker } from "@kineticui/motion";
 import { ArrowRightIcon, CheckIcon, Icon, type IconName } from "@kineticui/icons";
@@ -85,7 +85,7 @@ export function BlocksMarquee({ rows, total }: { rows: [BlockCard[], BlockCard[]
   );
 }
 
-const presetOrder: ThemePreset[] = ["midnight", "sunset", "paper", "forest", "ocean", "mono"];
+const presetOrder: ThemePreset[] = ["midnight", "sunset", "paper", "saffron", "forest", "ocean", "mono"];
 const kineticDark: ThemeSeed = { mode: "dark", background: "#0a0a0b", foreground: "#f4f4f5", accent: "#c6f432" };
 
 export type TemplateCard = { name: string; title: string; description: string; src: string | null; pages: number };
@@ -143,14 +143,14 @@ export function ThemesShowcase() {
     return () => clearInterval(t);
   }, [auto]);
   const seed = id === "kinetic" ? kineticDark : themePresets[id].seed;
-  const tokens = React.useMemo(() => createTheme(seed), [seed]);
+  const tokens = React.useMemo(() => (id === "kinetic" ? createTheme(seed) : presetTokens(id)), [id, seed]);
   const pick = (p: ThemePreset | "kinetic") => { setAuto(false); setId(p); };
 
   return (
     <section className="mx-auto mt-28 grid max-w-7xl items-center gap-10 px-4 sm:px-6 lg:grid-cols-[0.8fr_1.2fr]">
       <Reveal className="flex flex-col gap-5">
         <Kicker>THEMING</Kicker>
-        <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Six themes. One editor. <span className="text-accent">Zero config.</span></h2>
+        <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">Seven themes. One editor. <span className="text-accent">Zero config.</span></h2>
         <p className="text-muted">Every component reads the same CSS variables, so one attribute restyles everything. Start from a preset or three colours; the editor derives the rest, checks contrast and exports CSS.</p>
         <div className="flex flex-wrap gap-2">
           {(["kinetic", ...presetOrder] as const).map((p) => {

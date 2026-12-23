@@ -244,7 +244,7 @@ import { Toaster } from "@kineticui/ui";
 <ThemeProvider defaultMode="dark" defaultAccent="lime">{children}<Toaster /></ThemeProvider>
 \`\`\`
 
-4. Accent presets: lime, blue, orange, rose, mint. Full themes: midnight, sunset, paper, mono, forest, ocean (\`defaultTheme\` on the provider, or \`data-theme\` on any element). Override tokens in CSS (\`--kn-accent\`, \`--kn-accent-foreground\`…) or generate one with createTheme / themeToCss from @kineticui/core, or the editor at ${site}/themes.
+4. Accent presets: lime, blue, orange, rose, mint. Full themes: midnight, sunset, paper, mono, forest, ocean, saffron (\`defaultTheme\` on the provider, or \`data-theme\` on any element). Override tokens in CSS (\`--kn-accent\`, \`--kn-accent-foreground\`…) or generate one with createTheme / themeToCss from @kineticui/core, or the editor at ${site}/themes.
 
 5. Fonts used by the defaults: Space Grotesk (display), Inter (body), JetBrains Mono (code).
 

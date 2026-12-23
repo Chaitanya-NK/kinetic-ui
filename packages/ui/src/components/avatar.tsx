@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Avatar as AvatarPrimitive } from "radix-ui";
-import { cn } from "@kineticui/core";
+import { cn, contrast } from "@kineticui/core";
 
 const sizes = { sm: "size-8 text-[11px]", md: "size-11 text-sm", lg: "size-14 text-base", xl: "size-20 text-xl" };
 const statusColors = { online: "bg-success", away: "bg-warning", busy: "bg-danger", offline: "bg-subtle" };
@@ -30,6 +30,12 @@ function initials(name = "") {
     .join("");
 }
 
+/** Readable initials on a fixed colour: near-black or white, whichever contrasts more. */
+function inkFor(color?: string) {
+  if (!color || !/^#([0-9a-f]{3}|[0-9a-f]{6})$/i.test(color)) return undefined;
+  return contrast(color, "#0a0a0b") >= contrast(color, "#ffffff") ? "#0a0a0b" : "#ffffff";
+}
+
 export function Avatar({ src, alt = "", fallback, size = "md", status, ring, color, className }: AvatarProps) {
   return (
     <span className={cn("relative inline-flex shrink-0", ring && "rounded-full p-[3px] ring-2 ring-accent", className)}>
@@ -38,7 +44,7 @@ export function Avatar({ src, alt = "", fallback, size = "md", status, ring, col
         <AvatarPrimitive.Fallback
           delayMs={src ? 400 : 0}
           className="flex size-full items-center justify-center font-semibold text-background"
-          style={{ background: color ?? "var(--kn-info)" }}
+          style={{ background: color ?? "var(--kn-info)", color: inkFor(color) }}
           role={alt ? "img" : undefined}
           aria-label={alt || undefined}
         >
