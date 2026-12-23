@@ -35,6 +35,12 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
   - `Cascader`: nested options in side-by-side columns with full keyboard support.
   - `FileInput` and `FileButton`.
   - `ColorInput` (a hex field with a picker), `ColorWheel` and `AngleSlider`.
+- Display:
+  - `DataList`, `NumberFormatter` with `formatNumber` (currency, percent, compact, units, Indian grouping, signed and coloured changes), and `Image` (loading shimmer, fallback, ratio, caption).
+  - `Indicator`, `Persona`, `Spoiler`, `ThemeIcon`, `ColorSwatch` and `OverflowList`.
+- Overlays and utilities:
+  - `Affix`, `FloatingWindow` (drag or arrow keys, kept inside the viewport, minimisable) and `LoadingOverlay`.
+  - `Scroller`, `Toolbar` (WAI-ARIA roving focus), `Burger`, and `DownloadTrigger` with `downloadFile`.
 - `FocusTrap` and `VisuallyHidden` (with a focusable mode for skip links).
 - `Separator` takes a `label` (for example "or"), and `CloseButton` joins Button.
 

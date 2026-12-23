@@ -7,6 +7,19 @@ export type A11yNote = { primitive?: string; keys?: [string, string][]; note?: s
 const radix = (primitive: string, keys: [string, string][], note?: string): A11yNote => ({ primitive, keys, note });
 
 export const a11y: Record<string, A11yNote> = {
+  "data-list": { note: "A description list (dl, dt, dd), so each value is read with its label." },
+  image: { note: "Images need alt text; the fallback keeps the same name as an img role, so a broken image still says what it was." },
+  indicator: { note: "The dot is decorative. Pass srLabel (for example \"3 unread\") so the count is announced with the control." },
+  spoiler: { note: "The toggle uses aria-expanded and aria-controls. Hidden text stays in the page for find-in-page and screen readers." },
+  "theme-icon": { note: "Decorative by default (aria-hidden). Give it an aria-label if the icon carries meaning on its own." },
+  "color-swatch": { note: "As a button it's named after the colour (or label) and uses aria-pressed for the selected state." },
+  "overflow-list": { note: "The +N button is named \"Show N more\" and opens the hidden items in a popover." },
+  burger: { keys: [["Enter / Space", "Toggle the menu"]], note: "Sets aria-expanded and switches its name between Open menu and Close menu." },
+  affix: { note: "While hidden (before the scroll threshold) it's inert and hidden from screen readers." },
+  "floating-window": { keys: [["Arrow keys", "Move the window (title bar focused)"], ["Shift + arrows", "Move faster"], ["Esc", "Close"]], note: "A non-modal dialog named by its title; the title bar explains its keyboard controls." },
+  "loading-overlay": { note: "The region gets aria-busy, the spinner announces its label, and content underneath is inert so it can't be clicked or focused." },
+  scroller: { keys: [["Tab", "Focus the scroll area"], ["Left / Right", "Scroll"]], note: "The area is a labelled, focusable region; the arrow buttons are labelled and drop out of the tab order when there's nothing more to show." },
+  toolbar: { keys: [["Tab", "Enter or leave the toolbar"], ["Left / Right", "Move between controls"], ["Home / End", "First / last control"]], note: "Follows the WAI-ARIA toolbar pattern via Radix: one Tab stop with roving focus." },
   chip: { keys: [["Space / Enter", "Switch a chip on or off"], ["Arrow keys", "Single-choice groups: move to and pick the next chip"]], note: "Chips are checkboxes, or radios inside a single-choice group, so their state is announced. Single-choice groups use roving focus like a radio group." },
   toggle: { keys: [["Space / Enter", "Press or release"]], note: "A button with aria-pressed. Give icon-only toggles an aria-label." },
   fieldset: { note: "A real fieldset and legend, so screen readers announce the group name before each field. The description is linked with aria-describedby." },

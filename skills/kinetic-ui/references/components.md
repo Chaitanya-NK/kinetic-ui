@@ -1,6 +1,6 @@
 # Kinetic UI components (v0.4.0)
 
-230 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
+246 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
 ## ai
 
@@ -53,8 +53,10 @@
 - **code-block**: File tabs, line numbers, highlighted lines and copy, with a tiny built-in highlighter. `import { CodeBlock } from "@kineticui/ui"`
 - **column-chooser**: A Columns button that opens a transfer list in a dialog to pick and order table columns, saved to localStorage. `import { ColumnChooser } from "@kineticui/ui"`
 - **data-cells**: Ready-made table cells: link, image with preview, popup, date, change history, status badge and tags. `import {  } from "@kineticui/ui"`
+- **data-list**: Label and value pairs, side by side or stacked, for summaries and details. `import { DataList } from "@kineticui/ui"`
 - **data-table**: Sortable, searchable table with row selection, bulk actions, pages or infinite scroll, and columns you can resize, reorder, pin and hide. `import { DataTable } from "@kineticui/ui"`
 - **diff-viewer**: Unified and split code diff with +/- stats. `import { DiffViewer } from "@kineticui/ui"`
+- **download-trigger**: Download CSV, JSON, text or a Blob the page generates, from any button. `import { DownloadTrigger } from "@kineticui/ui"`
 - **file-preview**: Previews images, PDF, video, audio, code and CSV with download. `import { FilePreview } from "@kineticui/ui"`
 - **filter-builder**: Field / operator / value rules joined by AND or OR, with chips and applyFilters(). `import { FilterBuilder } from "@kineticui/ui"`
 - **gantt**: Project timeline with progress, milestones and a today marker. `import { Gantt } from "@kineticui/ui"`
@@ -68,6 +70,7 @@
 - **log-viewer**: Terminal-style log stream with level filters, search and follow. `import { LogViewer } from "@kineticui/ui"`
 - **month-calendar**: Month grid with event chips, multi-day events, +N more and today ring. `import { MonthCalendar } from "@kineticui/ui"`
 - **node-editor**: A node-graph editor: drag nodes, wire outputs to inputs with bezier cables, pan, zoom, minimap and live run states. Great for AI and automation workflows. `import { NodeEditor } from "@kineticui/ui"`
+- **number-formatter**: Currency, percent, compact, units, Indian grouping and signed changes, via Intl. `import { NumberFormatter } from "@kineticui/ui"`
 - **org-chart**: Collapsible organisation tree with connectors and team counts. `import { OrgChart } from "@kineticui/ui"`
 - **progress-steps**: Milestones with nested sub-tasks and per-step progress. `import { ProgressSteps } from "@kineticui/ui"`
 - **radar-chart**: Spider chart for comparing series across dimensions, with springy polygons and legend highlighting. `import { RadarChart } from "@kineticui/ui"`
@@ -119,6 +122,8 @@
 - **announcement-banner**: Top-of-page banner with tag, link and remembered dismissal. `import { AnnouncementBanner } from "@kineticui/ui"`
 - **cookie-consent**: Cookie banner as a corner card, bottom bar or modal, with per-category preferences. `import { CookieConsent } from "@kineticui/ui"`
 - **countdown**: Live countdown with rolling digits for launches and sales. `import { Countdown } from "@kineticui/ui"`
+- **indicator**: A dot or count pinned to the corner of an avatar, icon or button, with a live pulse. `import { Indicator } from "@kineticui/ui"`
+- **loading-overlay**: Covers a region with a spinner while it loads and blocks interaction underneath. `import { LoadingOverlay } from "@kineticui/ui"`
 - **onboarding-checklist**: Get-started tasks with progress ring, CTAs and a reward state. `import { OnboardingChecklist } from "@kineticui/ui"`
 - **progress**: Linear, striped, indeterminate, ring and shimmer Skeleton. `import { Progress, ProgressRing, Skeleton } from "@kineticui/ui"`
 - **rating-summary**: Average with partial stars, clickable distribution and aspect scores. `import { RatingSummary } from "@kineticui/ui"`
@@ -190,17 +195,22 @@
 - **button**: Seven variants, five sizes, loading state and press spring. `import { Button, CloseButton } from "@kineticui/ui"`
 - **card**: Card with header, title, description and footer, plus Separator. `import { Card, CardHeader, CardTitle, CardDescription, CardFooter, Separator } from "@kineticui/ui"`
 - **collapsible**: A single show/hide section with spring height and a rotating chevron. `import { Collapsible, CollapsibleTrigger, CollapsibleContent } from "@kineticui/ui"`
+- **color-swatch**: A colour chip, or a selectable swatch button with a contrasting tick. `import { ColorSwatch } from "@kineticui/ui"`
 - **copy-button**: Copy to clipboard with an animated check confirmation. `import { CopyButton } from "@kineticui/ui"`
 - **focus-trap**: Keeps Tab inside a custom panel while it's open, then returns focus where it was. `import { FocusTrap } from "@kineticui/ui"`
 - **layout**: Container, Stack, Group, SimpleGrid, Center, AspectRatio and Spacer on one spacing scale. `import { Container, Stack, Group, SimpleGrid, Center, AspectRatio, … } from "@kineticui/ui"`
+- **theme-icon**: An icon in a coloured tile: soft, solid, outline or gradient. `import { ThemeIcon } from "@kineticui/ui"`
 - **theme-switch**: Animated sun/moon toggle or Light/Dark/System segmented control. `import { ThemeSwitch } from "@kineticui/ui"`
 - **typography**: Title, Text, Anchor, Code, Mark, Highlight, Blockquote and List, plus a wrapper that styles plain HTML from Markdown or a CMS. `import { Title, Text, Anchor, Code, Mark, Highlight, … } from "@kineticui/ui"`
 - **visually-hidden**: Text for screen readers only, with a focusable mode for skip links. `import { VisuallyHidden } from "@kineticui/ui"`
 
 ## layout
 
+- **overflow-list**: Shows as many items as fit on one line, then +N with the rest in a popover. `import { OverflowList } from "@kineticui/ui"`
 - **resizable**: Nested resizable panel groups with collapsible panes, keyboard resizing, double-click reset and saved layouts. `import { ResizablePanelGroup, ResizablePanel, ResizableHandle } from "@kineticui/ui"`
 - **scroll-area**: Slim custom scrollbars that grow on hover, with edge fades that appear only where content continues. `import { ScrollArea, ScrollBar } from "@kineticui/ui"`
+- **scroller**: A horizontal row with arrow buttons and edge fades that appear only when there's more. `import { Scroller } from "@kineticui/ui"`
+- **spoiler**: Long content cut to a height with a fade and Show more; no button if it already fits. `import { Spoiler } from "@kineticui/ui"`
 
 ## marketing
 
@@ -213,6 +223,7 @@
 - **audio-recorder**: Voice notes with live waveform, pause, playback and download. `import { AudioRecorder } from "@kineticui/ui"`
 - **avatar-uploader**: Click or drop to upload with a progress ring. `import { AvatarUploader } from "@kineticui/ui"`
 - **image-cropper**: Pan-and-zoom cropper with round mask and export. `import { ImageCropper } from "@kineticui/ui"`
+- **image**: An image with a loading shimmer, a fallback on error, a fixed ratio and a caption. `import { Image } from "@kineticui/ui"`
 - **masonry**: Ordered masonry grid with fade-in on scroll. `import { Masonry } from "@kineticui/ui"`
 - **qr-code**: Dependency-free QR encoder with dots style and centre logo. `import { QrCode } from "@kineticui/ui"`
 - **video-player**: Custom controls, chapters, buffer bar, PiP and fullscreen. `import { VideoPlayer } from "@kineticui/ui"`
@@ -229,6 +240,7 @@
 - **back-to-top**: Floating scroll-to-top button with a reading-progress ring. `import { BackToTop } from "@kineticui/ui"`
 - **bottom-tab-bar**: Mobile tab bar with a sliding active pill and badges. `import { BottomTabBar } from "@kineticui/ui"`
 - **breadcrumb**: Slash or chevron breadcrumbs that collapse long paths. `import { Breadcrumb } from "@kineticui/ui"`
+- **burger**: The menu button whose lines morph into an x, with aria-expanded. `import { Burger } from "@kineticui/ui"`
 - **command-bar**: Floating tool dock with sliding indicator and single-key shortcuts. `import { CommandBar } from "@kineticui/ui"`
 - **mega-menu**: Website navigation with large multi-column dropdown panels. `import { MegaMenu } from "@kineticui/ui"`
 - **menubar**: Desktop-style application menus with submenus, shortcuts, checkbox and radio items. `import { Menubar, MenubarMenu, MenubarGroup, MenubarSub, MenubarRadioGroup, MenubarTrigger, … } from "@kineticui/ui"`
@@ -243,13 +255,16 @@
 - **stepper**: Numbered steps with a filling connector. `import { Stepper } from "@kineticui/ui"`
 - **table-of-contents**: On-this-page list that highlights the section you're reading. `import { TableOfContents } from "@kineticui/ui"`
 - **tabs**: Tabs with a gliding indicator, and a SegmentedControl. `import { Tabs, TabsList, TabsTrigger, TabsContent, SegmentedControl } from "@kineticui/ui"`
+- **toolbar**: A row of buttons and toggles that's one Tab stop, navigated with arrow keys. `import { Toolbar, ToolbarButton, ToolbarLink, ToolbarSeparator, ToolbarToggleGroup, ToolbarToggleItem } from "@kineticui/ui"`
 
 ## overlay
 
+- **affix**: Pins content to a corner of the viewport, optionally after scrolling. `import { Affix } from "@kineticui/ui"`
 - **alert-dialog**: Blocking confirmation with tones, async confirm and type-to-confirm. `import { ConfirmDialog } from "@kineticui/ui"`
 - **context-menu**: Right-click menu with shortcuts, submenus and destructive items. `import { ContextMenu, ContextMenuTrigger, ContextMenuSub, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, … } from "@kineticui/ui"`
 - **dialog**: Modal dialog that springs in, plus Sheet (side and bottom drawers). `import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogFooter, … } from "@kineticui/ui"`
 - **dropdown-menu**: Menus with shortcuts, checkbox and radio items, and submenus. `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuSub, DropdownMenuRadioGroup, DropdownMenuContent, … } from "@kineticui/ui"`
+- **floating-window**: A draggable, minimisable panel kept inside the viewport; moves with arrow keys too. `import { FloatingWindow } from "@kineticui/ui"`
 - **hover-card**: Rich preview card on hover or focus, with intent delay. `import { HoverCard } from "@kineticui/ui"`
 - **lightbox**: Image grid with full-screen viewer, swipe, keys and thumbnails. `import { Lightbox } from "@kineticui/ui"`
 - **popover**: Anchored floating panel with optional arrow. `import { Popover, PopoverTrigger, PopoverClose, PopoverContent } from "@kineticui/ui"`
@@ -279,6 +294,7 @@
 - **feature-voting**: Upvotable roadmap requests with sort and status filter. `import { FeatureVoting } from "@kineticui/ui"`
 - **mood-picker**: Five drawn faces that animate and colour in when picked. `import { MoodPicker } from "@kineticui/ui"`
 - **nps**: 0–10 Net Promoter Score with follow-up and thank-you state. `import { NpsSurvey } from "@kineticui/ui"`
+- **persona**: A person at a glance: avatar, name, subtitle, status and an action. `import { Persona } from "@kineticui/ui"`
 - **profile-hover-card**: Hover a name for cover, bio, stats, mutuals and a Follow button. `import { ProfileHoverCard } from "@kineticui/ui"`
 - **reviews**: Rating summary with distribution filter and review cards. `import { Reviews } from "@kineticui/ui"`
 - **share-sheet**: Copy link, QR code, social targets, native share and access settings. `import { ShareSheet } from "@kineticui/ui"`

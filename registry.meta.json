@@ -1649,5 +1649,85 @@
     "title": "Angle Slider",
     "category": "forms",
     "description": "A dial for picking an angle, for gradients, rotation and direction."
+  },
+  "data-list": {
+    "title": "Data List",
+    "category": "data",
+    "description": "Label and value pairs, side by side or stacked, for summaries and details."
+  },
+  "number-formatter": {
+    "title": "Number Formatter",
+    "category": "data",
+    "description": "Currency, percent, compact, units, Indian grouping and signed changes, via Intl."
+  },
+  "image": {
+    "title": "Image",
+    "category": "media",
+    "description": "An image with a loading shimmer, a fallback on error, a fixed ratio and a caption."
+  },
+  "indicator": {
+    "title": "Indicator",
+    "category": "feedback",
+    "description": "A dot or count pinned to the corner of an avatar, icon or button, with a live pulse."
+  },
+  "persona": {
+    "title": "Persona",
+    "category": "social",
+    "description": "A person at a glance: avatar, name, subtitle, status and an action."
+  },
+  "spoiler": {
+    "title": "Spoiler",
+    "category": "layout",
+    "description": "Long content cut to a height with a fade and Show more; no button if it already fits."
+  },
+  "theme-icon": {
+    "title": "Theme Icon",
+    "category": "foundations",
+    "description": "An icon in a coloured tile: soft, solid, outline or gradient."
+  },
+  "color-swatch": {
+    "title": "Color Swatch",
+    "category": "foundations",
+    "description": "A colour chip, or a selectable swatch button with a contrasting tick."
+  },
+  "overflow-list": {
+    "title": "Overflow List",
+    "category": "layout",
+    "description": "Shows as many items as fit on one line, then +N with the rest in a popover."
+  },
+  "burger": {
+    "title": "Burger",
+    "category": "navigation",
+    "description": "The menu button whose lines morph into an x, with aria-expanded."
+  },
+  "download-trigger": {
+    "title": "Download Trigger",
+    "category": "data",
+    "description": "Download CSV, JSON, text or a Blob the page generates, from any button."
+  },
+  "affix": {
+    "title": "Affix",
+    "category": "overlay",
+    "description": "Pins content to a corner of the viewport, optionally after scrolling."
+  },
+  "floating-window": {
+    "title": "Floating Window",
+    "category": "overlay",
+    "description": "A draggable, minimisable panel kept inside the viewport; moves with arrow keys too."
+  },
+  "loading-overlay": {
+    "title": "Loading Overlay",
+    "category": "feedback",
+    "description": "Covers a region with a spinner while it loads and blocks interaction underneath."
+  },
+  "scroller": {
+    "title": "Scroller",
+    "category": "layout",
+    "description": "A horizontal row with arrow buttons and edge fades that appear only when there's more."
+  },
+  "toolbar": {
+    "title": "Toolbar",
+    "category": "navigation",
+    "description": "A row of buttons and toggles that's one Tab stop, navigated with arrow keys."
   }
 }
