@@ -360,8 +360,10 @@
 @keyframes kn-draw { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
 @keyframes kn-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kn-pop { from { opacity: 0; transform: translateY(4px) scale(0.96); } to { opacity: 1; transform: none; } }
-@keyframes kn-dialog-in { from { opacity: 0; transform: translate(-50%, -46%) scale(0.96); } to { opacity: 1; transform: translate(-50%, -50%) scale(1); } }
-@keyframes kn-dialog-out { from { opacity: 1; transform: translate(-50%, -50%) scale(1); } to { opacity: 0; transform: translate(-50%, -48%) scale(0.97); } }
+/* Dialogs are centred with Tailwind's -translate-x/y-1/2, which uses the `translate` property. These
+   keyframes animate `transform` only (it composes with `translate`), so the centring is never doubled. */
+@keyframes kn-dialog-in { from { opacity: 0; transform: translateY(8px) scale(0.96); } to { opacity: 1; transform: none; } }
+@keyframes kn-dialog-out { from { opacity: 1; transform: none; } to { opacity: 0; transform: translateY(4px) scale(0.97); } }
 @keyframes kn-slide-left { from { transform: translateX(100%); } to { transform: none; } }
 @keyframes kn-slide-right { from { transform: translateX(-100%); } to { transform: none; } }
 @keyframes kn-slide-up { from { transform: translateY(100%); } to { transform: none; } }

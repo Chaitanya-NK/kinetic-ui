@@ -36,6 +36,8 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
   - Hidden file inputs behind upload buttons and Rating's screen-reader-only radios stay, because they are invisible and needed for the file picker and accessibility.
 
 ### Fixed
+- `Dialog`, `AlertDialog`, `WhatsNew` and everything built on them (like `ColumnChooser`) no longer appear in the top-left corner while they open and close. The animation used `transform: translate(-50%, -50%)` on top of Tailwind v4's `-translate-1/2` classes (the `translate` property), so the centring was applied twice until the animation ended. The keyframes now only scale and nudge.
+- `Tour`: steps placed above, to the left of their target, or centred no longer start off-position. Motion's `y` animation was replacing the inline `transform` that placed them, so they now use the `translate` property.
 - `Masonry`: items no longer vanish when the column count changes after the first layout, and with reduced motion they appear immediately instead of fading in. An inline `columns` prop no longer reconnects the resize observer on every render.
 - `Calendar` no longer causes a hydration mismatch when the server and the visitor disagree on today's date (different time zone or clock). Without an explicit month it now settles on the current month after mount.
 - `Calendar` ranges ending late in the day (such as 23:59) showed the last day with low-contrast text. `aria-selected` moved from the day button to its grid cell, where it's allowed.

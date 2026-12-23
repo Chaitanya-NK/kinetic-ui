@@ -80,11 +80,13 @@ export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
     ? placement === "bottom"
       ? { top: rect.top + rect.height + 12, left: rect.left }
       : placement === "top"
-        ? { top: rect.top - 12, left: rect.left, transform: "translateY(-100%)" }
+        ? { top: rect.top - 12, left: rect.left, translate: "0 -100%" }
         : placement === "right"
           ? { top: rect.top, left: rect.left + rect.width + 12 }
-          : { top: rect.top, left: rect.left - 12, transform: "translateX(-100%)" }
-    : { top: "50%", left: "50%", transform: "translate(-50%,-50%)" };
+          : { top: rect.top, left: rect.left - 12, translate: "-100% 0" }
+    : { top: "50%", left: "50%", translate: "-50% -50%" };
+  // Offsets use the CSS `translate` property: motion animates `y` through `transform`, which would
+  // otherwise replace these and throw the card off its anchor while it animates in.
 
   return createPortal(
     <div className="fixed inset-0 z-[70]" role="dialog" aria-modal="true" aria-label={step.title}>
