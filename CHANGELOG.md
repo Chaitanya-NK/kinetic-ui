@@ -27,6 +27,14 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
 - Layout primitives: `Container`, `Stack`, `Group`, `SimpleGrid` (responsive columns or minimum child width), `Center`, `AspectRatio` and `Spacer`, on one spacing scale.
 - Typography: `Title` (h1–h6, with `size` to restyle without breaking the outline), `Text`, `Anchor`, `Code`, `Mark`, `Highlight`, `Blockquote`, `List`/`ListItem`, and `Typography` to style plain HTML from Markdown or a CMS.
 - `Table`: a styled static table (striped, hover, borders, sticky header, density, `data` shortcut). DataTable remains the interactive one.
+- Inputs:
+  - `Chip` and `ChipGroup` (single choice like radios, or multiple), and `Toggle` (a single pressed/unpressed button).
+  - `Fieldset`.
+  - `MaskInput`, with `applyMask` and ready-made `masks` for phone, card, expiry, date, time, PIN and PAN. A backslash escapes literal characters.
+  - `JsonInput`: validates as you type, formats on blur, Tab indents.
+  - `Cascader`: nested options in side-by-side columns with full keyboard support.
+  - `FileInput` and `FileButton`.
+  - `ColorInput` (a hex field with a picker), `ColorWheel` and `AngleSlider`.
 - `FocusTrap` and `VisuallyHidden` (with a focusable mode for skip links).
 - `Separator` takes a `label` (for example "or"), and `CloseButton` joins Button.
 

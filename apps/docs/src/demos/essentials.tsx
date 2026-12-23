@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import {
+  AngleSlider,
   Anchor,
   AspectRatio,
   Badge,
@@ -32,6 +33,20 @@ import {
   Title,
   Typography,
   VisuallyHidden,
+  Cascader,
+  Chip,
+  ChipGroup,
+  ColorInput,
+  ColorWheel,
+  Fieldset,
+  FileButton,
+  FileInput,
+  JsonInput,
+  MaskInput,
+  Switch,
+  Toggle,
+  masks,
+  type CascaderOption,
 } from "@kineticui/ui";
 
 const Box = ({ children, className = "" }: { children: React.ReactNode; className?: string }) => (
@@ -241,10 +256,240 @@ function VisuallyHiddenDemo() {
   );
 }
 
+
+function ChipDemo() {
+  const [plan, setPlan] = React.useState(["pro"]);
+  const [tags, setTags] = React.useState(["design", "react"]);
+  return (
+    <Stack gap="lg" className="w-full max-w-lg">
+      <Stack gap="xs">
+        <Label>Single choice</Label>
+        <ChipGroup aria-label="Plan" value={plan} onValueChange={setPlan} allowDeselect={false}>
+          {["free", "pro", "team", "enterprise"].map((p) => (
+            <Chip key={p} value={p} className="capitalize">{p}</Chip>
+          ))}
+        </ChipGroup>
+      </Stack>
+      <Stack gap="xs">
+        <Label>Multiple · filled</Label>
+        <ChipGroup aria-label="Topics" multiple value={tags} onValueChange={setTags}>
+          {["design", "react", "motion", "a11y", "typescript", "testing"].map((t) => (
+            <Chip key={t} value={t} variant="filled" size="sm">{t}</Chip>
+          ))}
+        </ChipGroup>
+        <Text size="xs" tone="subtle">{tags.length ? `Following ${tags.join(", ")}` : "No topics yet"}</Text>
+      </Stack>
+      <Stack gap="xs">
+        <Label>Toggle</Label>
+        <Group gap="xs">
+          <Toggle aria-label="Bold" defaultPressed><span className="font-bold">B</span></Toggle>
+          <Toggle aria-label="Italic"><span className="italic">I</span></Toggle>
+          <Toggle aria-label="Underline"><span className="underline">U</span></Toggle>
+          <Toggle variant="outline" size="sm" className="ml-2">Show grid</Toggle>
+        </Group>
+      </Stack>
+    </Stack>
+  );
+}
+
+function FieldsetDemo() {
+  const [off, setOff] = React.useState(false);
+  return (
+    <Stack gap="md" className="w-full max-w-md">
+      <Group justify="between">
+        <Text size="sm" tone="muted">Disable the group</Text>
+        <Switch checked={off} onCheckedChange={setOff} aria-label="Disable the fieldset" />
+      </Group>
+      <Fieldset legend="Billing contact" description="Invoices and receipts go here." disabled={off}>
+        <Input aria-label="Full name" defaultValue="Maya Kapoor" />
+        <Input aria-label="Email" defaultValue="maya@kinetic.dev" />
+        <MaskInput aria-label="Phone" mask={masks.phoneIN} defaultValue="9876543210" />
+      </Fieldset>
+      <Fieldset legend="Preferences" variant="filled">
+        <Group justify="between"><Text size="sm">Product updates</Text><Switch defaultChecked aria-label="Product updates" /></Group>
+      </Fieldset>
+    </Stack>
+  );
+}
+
+function MaskDemo() {
+  const [raw, setRaw] = React.useState("");
+  return (
+    <SimpleGrid cols={{ base: 1, sm: 2 }} spacing="md" className="w-full max-w-2xl">
+      {([
+        ["Phone (India)", masks.phoneIN],
+        ["Card number", masks.card],
+        ["Expiry", masks.expiry],
+        ["Date", masks.date],
+        ["PAN", masks.pan],
+        ["Time", masks.time],
+      ] as const).map(([label, mask]) => (
+        <label key={label} className="flex flex-col gap-1.5 text-sm">
+          <span className="text-muted">{label}</span>
+          <MaskInput mask={mask} uppercase={mask === masks.pan} onValueChange={label === "Card number" ? (_, r) => setRaw(r) : undefined} />
+        </label>
+      ))}
+      <Text size="xs" tone="subtle" className="sm:col-span-2">Card raw value: <Code>{raw || "—"}</Code></Text>
+    </SimpleGrid>
+  );
+}
+
+function JsonDemo() {
+  const [parsed, setParsed] = React.useState<unknown>(null);
+  return (
+    <Stack gap="sm" className="w-full max-w-xl">
+      <label htmlFor="json-config" className="text-sm font-medium">Webhook payload</label>
+      <JsonInput id="json-config" defaultValue={'{"event":"invoice.paid","amount":1240,"customer":{"name":"Maya Kapoor","email":"maya@kinetic.dev"}}'} onParsed={setParsed} />
+      <Text size="xs" tone="subtle">Parsed keys: {parsed && typeof parsed === "object" ? Object.keys(parsed as object).join(", ") : "—"}</Text>
+    </Stack>
+  );
+}
+
+const places: CascaderOption[] = [
+  { value: "in", label: "India", children: [
+    { value: "ka", label: "Karnataka", children: [{ value: "blr", label: "Bengaluru" }, { value: "mys", label: "Mysuru" }] },
+    { value: "mh", label: "Maharashtra", children: [{ value: "bom", label: "Mumbai" }, { value: "pnq", label: "Pune" }] },
+    { value: "tg", label: "Telangana", children: [{ value: "hyd", label: "Hyderabad" }] },
+  ] },
+  { value: "de", label: "Germany", children: [
+    { value: "be", label: "Berlin", children: [{ value: "ber", label: "Berlin" }] },
+    { value: "by", label: "Bavaria", children: [{ value: "muc", label: "Munich" }, { value: "nue", label: "Nuremberg" }] },
+  ] },
+  { value: "us", label: "United States", children: [
+    { value: "ca", label: "California", children: [{ value: "sf", label: "San Francisco" }, { value: "la", label: "Los Angeles" }] },
+    { value: "ny", label: "New York", children: [{ value: "nyc", label: "New York City" }] },
+  ] },
+  { value: "jp", label: "Japan", disabled: true },
+];
+
+function CascaderDemo() {
+  const [path, setPath] = React.useState(["in", "ka", "blr"]);
+  return (
+    <Stack gap="md" className="w-full max-w-sm">
+      <label className="flex flex-col gap-1.5 text-sm">
+        <span className="text-muted">Office location</span>
+        <Cascader aria-label="Office location" options={places} value={path} onValueChange={setPath} />
+      </label>
+      <label className="flex flex-col gap-1.5 text-sm">
+        <span className="text-muted">Region (parents selectable)</span>
+        <Cascader aria-label="Region" options={places} changeOnSelect size="sm" placeholder="Any region" />
+      </label>
+      <Text size="xs" tone="subtle">Value: <Code>{JSON.stringify(path)}</Code></Text>
+    </Stack>
+  );
+}
+
+function FileInputDemo() {
+  const [files, setFiles] = React.useState<File[]>([]);
+  const [avatar, setAvatar] = React.useState<string | null>(null);
+  return (
+    <Stack gap="lg" className="w-full max-w-md">
+      <label className="flex flex-col gap-1.5 text-sm">
+        <span className="text-muted">Resume (PDF, up to 5 MB)</span>
+        <FileInput aria-label="Resume" accept=".pdf" maxSize={5 * 1024 * 1024} value={files} onValueChange={setFiles} placeholder="Choose a PDF" />
+      </label>
+      <Group gap="md">
+        <span className="grid size-14 place-items-center overflow-hidden rounded-full border border-border bg-surface-raised text-sm font-semibold text-muted">
+          {avatar ? <img src={avatar} alt="" className="size-full object-cover" /> : "MK"}
+        </span>
+        <FileButton accept="image/*" onFiles={(f) => f[0] && setAvatar(URL.createObjectURL(f[0]))}>
+          {({ open }) => <Button variant="outline" size="sm" onClick={open}>Upload photo</Button>}
+        </FileButton>
+      </Group>
+    </Stack>
+  );
+}
+
+function ColorInputDemo() {
+  const [brand, setBrand] = React.useState("#C6F432");
+  const [angle, setAngle] = React.useState(135);
+  return (
+    <div className="grid w-full max-w-3xl items-start gap-8 md:grid-cols-3">
+      <Stack gap="sm">
+        <Label>ColorInput</Label>
+        <ColorInput aria-label="Brand colour" value={brand} onValueChange={setBrand} />
+        <div className="h-16 rounded-xl border border-border" style={{ background: `linear-gradient(${angle}deg, ${brand}, transparent)` }} />
+      </Stack>
+      <Stack gap="sm" align="center">
+        <Label>ColorWheel</Label>
+        <ColorWheel value={brand} onValueChange={setBrand} size={168} aria-label="Brand colour wheel" />
+      </Stack>
+      <Stack gap="sm" align="center">
+        <Label>AngleSlider</Label>
+        <AngleSlider value={angle} onValueChange={setAngle} marks={45} step={5} size={112} aria-label="Gradient angle" />
+        <Text size="xs" tone="subtle">Gradient angle</Text>
+      </Stack>
+    </div>
+  );
+}
+
+function ToggleDemo() {
+  const [grid, setGrid] = React.useState(true);
+  return (
+    <Stack gap="md" align="center">
+      <Group gap="xs" className="rounded-xl border border-border bg-surface p-1.5" role="toolbar" aria-label="Formatting">
+        <Toggle aria-label="Bold" defaultPressed><span className="font-bold">B</span></Toggle>
+        <Toggle aria-label="Italic"><span className="font-serif italic">I</span></Toggle>
+        <Toggle aria-label="Underline"><span className="underline">U</span></Toggle>
+        <Toggle aria-label="Strikethrough"><span className="line-through">S</span></Toggle>
+      </Group>
+      <Group gap="sm">
+        <Toggle variant="outline" size="sm" pressed={grid} onPressedChange={setGrid}>Show grid</Toggle>
+        <Toggle variant="outline" size="sm">Snap to guides</Toggle>
+      </Group>
+      <Text size="xs" tone="subtle">Grid is {grid ? "on" : "off"}</Text>
+    </Stack>
+  );
+}
+
+function ColorWheelDemo() {
+  const [c, setC] = React.useState("#7C8CFF");
+  const [b, setB] = React.useState(1);
+  return (
+    <Group gap="xl" align="center" justify="center">
+      <ColorWheel value={c} onValueChange={setC} brightness={b} aria-label="Accent colour" />
+      <Stack gap="sm" className="w-44">
+        <div className="h-20 rounded-2xl border border-border" style={{ background: c }} />
+        <Code>{c}</Code>
+        <Text size="xs" tone="muted">Brightness {Math.round(b * 100)}%</Text>
+        <Group gap="xs">
+          {[1, 0.8, 0.6].map((v) => (
+            <Chip key={v} size="sm" checked={b === v} onCheckedChange={() => setB(v)}>{Math.round(v * 100)}%</Chip>
+          ))}
+        </Group>
+      </Stack>
+    </Group>
+  );
+}
+
+function AngleDemo() {
+  const [a, setA] = React.useState(135);
+  return (
+    <Group gap="xl" align="center" justify="center">
+      <AngleSlider value={a} onValueChange={setA} marks={45} size={128} aria-label="Gradient angle" />
+      <div className="h-32 w-56 rounded-2xl border border-border" style={{ background: `linear-gradient(${a}deg, var(--kn-accent), #7C8CFF 55%, transparent)` }} />
+      <Stack gap="xs">
+        <AngleSlider defaultValue={90} step={15} size={64} showValue={false} aria-label="Shadow direction" />
+        <Text size="xs" tone="subtle">Step 15°, no label</Text>
+      </Stack>
+    </Group>
+  );
+}
+
 export const essentialDemos: Record<string, () => React.ReactNode> = {
   layout: () => <LayoutDemo />,
   typography: () => <TypographyDemo />,
   table: () => <TableDemo />,
   "focus-trap": () => <FocusTrapDemo />,
   "visually-hidden": () => <VisuallyHiddenDemo />,
+  chip: () => <ChipDemo />,
+  toggle: () => <ToggleDemo />,
+  fieldset: () => <FieldsetDemo />,
+  "mask-input": () => <MaskDemo />,
+  "json-input": () => <JsonDemo />,
+  cascader: () => <CascaderDemo />,
+  "file-input": () => <FileInputDemo />,
+  "color-input": () => <ColorInputDemo />,
+  "color-wheel": () => <ColorWheelDemo />,
+  "angle-slider": () => <AngleDemo />,
 };

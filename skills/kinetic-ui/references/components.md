@@ -1,6 +1,6 @@
 # Kinetic UI components (v0.4.0)
 
-220 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
+230 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
 ## ai
 
@@ -131,22 +131,31 @@
 ## forms
 
 - **address-autocomplete**: Pluggable geocoder search with keyboard nav, highlights and current location. `import { AddressAutocomplete } from "@kineticui/ui"`
+- **angle-slider**: A dial for picking an angle, for gradients, rotation and direction. `import { AngleSlider } from "@kineticui/ui"`
 - **autocomplete**: Suggestions list with highlighted matches, sync or async data. `import { Autocomplete } from "@kineticui/ui"`
 - **calendar**: Calendar, DatePicker and DateRangePicker with presets. No date library. `import { Calendar, DatePicker, DateRangePicker } from "@kineticui/ui"`
 - **card-input**: Card number, expiry and CVC with brand detection and Luhn check. `import { CardInput } from "@kineticui/ui"`
+- **cascader**: Pick from nested options, like country, state and city, in side-by-side columns. `import { Cascader } from "@kineticui/ui"`
 - **checkbox**: Animated tick, indeterminate state, optional label and description. `import { Checkbox } from "@kineticui/ui"`
+- **chip**: Pills you switch on and off, alone or in a group that picks one or many. `import { Chip, ChipGroup } from "@kineticui/ui"`
 - **code-editor**: Highlighted code editing with line numbers, smart indent and auto-closing pairs. `import { CodeEditor } from "@kineticui/ui"`
+- **color-input**: A hex field with a swatch that opens the colour picker. `import { ColorInput } from "@kineticui/ui"`
 - **color-picker**: Saturation area, hue slider, hex field, eyedropper and swatches. `import { ColorPicker, ColorPickerPopover } from "@kineticui/ui"`
+- **color-wheel**: Pick hue and saturation on a wheel, by pointer or arrow keys. `import { ColorWheel } from "@kineticui/ui"`
 - **combobox**: Searchable select; set multiple for tag-style multi-select, with create. `import { Combobox } from "@kineticui/ui"`
 - **currency-input**: Formats money as you type per currency and locale, with presets and limits. `import { CurrencyInput } from "@kineticui/ui"`
 - **date-time-picker**: Pick a day and a time in one popover: calendar, time wheels and quick picks like Tomorrow 9 AM. `import { DateTimePicker } from "@kineticui/ui"`
 - **emoji-picker**: Searchable emoji picker with recents, plus Slack-style reaction chips. `import { EmojiPicker, ReactionBar } from "@kineticui/ui"`
+- **fieldset**: Groups related fields under a legend; disabling it disables everything inside. `import { Fieldset } from "@kineticui/ui"`
 - **file-dropzone**: Drag-and-drop uploads with validation, plus FileItem progress rows. `import { FileDropzone, FileItem } from "@kineticui/ui"`
+- **file-input**: A form field showing the chosen files, plus FileButton to open the picker from any button. `import { FileButton, FileInput } from "@kineticui/ui"`
 - **font-picker**: Font chooser with categories, live preview text and optional Google Fonts loading. `import { FontPicker } from "@kineticui/ui"`
 - **gradient-picker**: Draggable stops, linear/radial/conic, angle dial, presets and copy CSS. `import { GradientPicker } from "@kineticui/ui"`
 - **inline-edit**: Click text to edit in place. Enter saves, Escape cancels. `import { InlineEdit } from "@kineticui/ui"`
 - **input**: Input, Textarea, Label and Field with leading/trailing slots and states. `import { Input, Textarea, Label, Field } from "@kineticui/ui"`
+- **json-input**: A JSON field that validates as you type, formats on blur and indents with Tab. `import { JsonInput } from "@kineticui/ui"`
 - **markdown-editor**: Markdown with toolbar, shortcuts and a safe live preview (split or tabs). Exports <Markdown>. `import { Markdown, MarkdownEditor } from "@kineticui/ui"`
+- **mask-input**: Formats as you type: phone numbers, cards, dates and IDs, with ready-made masks. `import { MaskInput } from "@kineticui/ui"`
 - **mention-input**: Textarea where @ opens a people picker. `import { MentionInput } from "@kineticui/ui"`
 - **number-input**: −/+ stepper with arrow-key support and clamping. `import { NumberInput } from "@kineticui/ui"`
 - **otp-input**: One-time-code boxes with auto-advance and paste. `import { OtpInput } from "@kineticui/ui"`
@@ -166,6 +175,7 @@
 - **time-picker**: Scroll-wheel hours, minutes and AM/PM. `import { TimePicker } from "@kineticui/ui"`
 - **time-range-slider**: Dual-thumb time picker with busy blocks, ticks and duration. `import { TimeRangeSlider } from "@kineticui/ui"`
 - **toggle-group**: Pressable button group, single or multiple. `import { ToggleGroup, ToggleGroupItem } from "@kineticui/ui"`
+- **toggle**: A single on/off button, like Bold in a toolbar. `import { Toggle } from "@kineticui/ui"`
 - **transfer-list**: Two lists side by side: move items across, filter, and drag the chosen ones into order. Fully keyboard-operable. `import { TransferList } from "@kineticui/ui"`
 - **tree-select**: Hierarchical picker with search highlighting, tri-state parent checkboxes and animated chips. `import { TreeSelect } from "@kineticui/ui"`
 - **upload-queue**: Upload queue with concurrency, progress, speed, pause/resume, retry and totals. `import { UploadQueue } from "@kineticui/ui"`

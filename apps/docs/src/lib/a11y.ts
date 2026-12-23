@@ -7,6 +7,16 @@ export type A11yNote = { primitive?: string; keys?: [string, string][]; note?: s
 const radix = (primitive: string, keys: [string, string][], note?: string): A11yNote => ({ primitive, keys, note });
 
 export const a11y: Record<string, A11yNote> = {
+  chip: { keys: [["Space / Enter", "Switch a chip on or off"], ["Arrow keys", "Single-choice groups: move to and pick the next chip"]], note: "Chips are checkboxes, or radios inside a single-choice group, so their state is announced. Single-choice groups use roving focus like a radio group." },
+  toggle: { keys: [["Space / Enter", "Press or release"]], note: "A button with aria-pressed. Give icon-only toggles an aria-label." },
+  fieldset: { note: "A real fieldset and legend, so screen readers announce the group name before each field. The description is linked with aria-describedby." },
+  "mask-input": { note: "Placeholders show the expected format, numeric masks bring up the number keypad on phones, and the raw value is available separately from the formatted one." },
+  "json-input": { keys: [["Tab", "Indent"], ["Esc then Tab", "Leave the field"]], note: "Validation messages are announced in a polite live region, and invalid input sets aria-invalid." },
+  cascader: { keys: [["Up / Down", "Move within a column"], ["Right", "Open the next column"], ["Left", "Back to the previous column"], ["Enter / Space", "Pick"], ["Esc", "Close"]], note: "Each column is a listbox, and the options on the current path are marked selected." },
+  "file-input": { note: "The field is a button that opens the system file picker and announces the chosen file names. Clearing has its own labelled button." },
+  "color-input": { note: "The hex field is a labelled text input and invalid values set aria-invalid. The swatch is a button that names the current colour." },
+  "color-wheel": { keys: [["Left / Right", "Change the hue"], ["Up / Down", "Change the saturation"], ["Shift", "Bigger steps"]], note: "A slider whose value text reads the hex colour, hue and saturation." },
+  "angle-slider": { keys: [["Arrow keys", "Change by one step"], ["Page Up / Down", "Change by 15°"], ["Home", "Back to 0°"]], note: "A slider from 0 to 359 with the angle as its value text." },
   "focus-trap": { keys: [["Tab / Shift + Tab", "Cycle through the controls inside the trap"]], note: "Focus moves into the trap when it activates and returns to the element that had it when it deactivates. Focus that escapes (for example by clicking outside) is pulled back in." },
   "visually-hidden": { note: "Uses the standard sr-only technique, so text stays in the accessibility tree. With focusable, it becomes visible on focus, which is what skip links need." },
   table: { note: "Header cells use th with scope=col, and the caption describes the table. With maxHeight the scroll area is a focusable, labelled region so keyboard users can scroll it." },

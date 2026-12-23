@@ -1599,5 +1599,55 @@
     "title": "Visually Hidden",
     "category": "foundations",
     "description": "Text for screen readers only, with a focusable mode for skip links."
+  },
+  "chip": {
+    "title": "Chip",
+    "category": "forms",
+    "description": "Pills you switch on and off, alone or in a group that picks one or many."
+  },
+  "toggle": {
+    "title": "Toggle",
+    "category": "forms",
+    "description": "A single on/off button, like Bold in a toolbar."
+  },
+  "fieldset": {
+    "title": "Fieldset",
+    "category": "forms",
+    "description": "Groups related fields under a legend; disabling it disables everything inside."
+  },
+  "mask-input": {
+    "title": "Mask Input",
+    "category": "forms",
+    "description": "Formats as you type: phone numbers, cards, dates and IDs, with ready-made masks."
+  },
+  "json-input": {
+    "title": "JSON Input",
+    "category": "forms",
+    "description": "A JSON field that validates as you type, formats on blur and indents with Tab."
+  },
+  "cascader": {
+    "title": "Cascader",
+    "category": "forms",
+    "description": "Pick from nested options, like country, state and city, in side-by-side columns."
+  },
+  "file-input": {
+    "title": "File Input",
+    "category": "forms",
+    "description": "A form field showing the chosen files, plus FileButton to open the picker from any button."
+  },
+  "color-input": {
+    "title": "Color Input",
+    "category": "forms",
+    "description": "A hex field with a swatch that opens the colour picker."
+  },
+  "color-wheel": {
+    "title": "Color Wheel",
+    "category": "forms",
+    "description": "Pick hue and saturation on a wheel, by pointer or arrow keys."
+  },
+  "angle-slider": {
+    "title": "Angle Slider",
+    "category": "forms",
+    "description": "A dial for picking an angle, for gradients, rotation and direction."
   }
 }
