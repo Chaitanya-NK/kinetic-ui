@@ -36,6 +36,7 @@ All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`
   - Hidden file inputs behind upload buttons and Rating's screen-reader-only radios stay, because they are invisible and needed for the file picker and accessibility.
 
 ### Fixed
+- `Masonry`: items no longer vanish when the column count changes after the first layout, and with reduced motion they appear immediately instead of fading in. An inline `columns` prop no longer reconnects the resize observer on every render.
 - `Calendar` no longer causes a hydration mismatch when the server and the visitor disagree on today's date (different time zone or clock). Without an explicit month it now settles on the current month after mount.
 - `Calendar` ranges ending late in the day (such as 23:59) showed the last day with low-contrast text. `aria-selected` moved from the day button to its grid cell, where it's allowed.
 
