@@ -28,12 +28,17 @@
     "figma": "node figma/build.mjs",
     "test:figma": "node figma/build.mjs && node figma/test/smoke.mjs",
     "size": "node scripts/check-size.mjs",
-    "check:esm": "node scripts/check-node-esm.mjs"
+    "check:esm": "node scripts/check-node-esm.mjs",
+    "check:icons": "node scripts/check-icon-originality.mjs",
+    "icons": "python3 scripts/icons/build.py"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
     "@figma/plugin-typings": "^1.142.0",
+    "@iconify-json/lucide": "^1.2.169",
+    "@iconify-json/tabler": "^1.2.54",
     "@playwright/test": "^1.63.0",
+    "@resvg/resvg-js": "^2.6.2",
     "esbuild": "^0.27.7",
     "tsup": "^8.5.0",
     "typescript": "~5.9.3"
