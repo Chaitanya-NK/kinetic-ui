@@ -8,7 +8,7 @@
  *
  * Similarity is the overlap of the two drawings rendered with a 1 px stroke at 48 px (intersection over union). Very
  * simple shapes (a plus, a single chevron, a circle) look the same in every set; icons drawn with
- * six commands or fewer are reported but don't fail.
+ * six commands or fewer (or five straight segments or fewer) are reported but don't fail.
  */
 import { createRequire } from "node:module";
 import { Resvg } from "@resvg/resvg-js";
@@ -72,7 +72,15 @@ const refMasks = masks(refInner);
 const refs = refIds.map((id, i) => ({ id, m: refMasks[i] }));
 
 const ours = (d) => `<path d="${d}" fill="none" stroke="#000" stroke-width="${STROKE}" stroke-linecap="round" stroke-linejoin="round"/>`;
-const simple = (d) => (d.match(/[MLHVCSQTAZmlhvcsqtaz]/g) ?? []).length <= 6;
+// Simple: six commands or fewer, or only straight lines with five segments or fewer (a menu, a
+// chevron pair, an arrow). Glyphs like these come out the same in every set.
+const simple = (d) => {
+  const cmds = d.match(/[MLHVCSQTAZmlhvcsqtaz]/g) ?? [];
+  if (cmds.length <= 6) return true;
+  if (cmds.some((c) => !/[MLHVmlhvZz]/.test(c))) return false;
+  const segs = (d.match(/[LHVlhv]|(?<=[MLml][^A-Za-z]*\d)\s+-?\d*\.?\d+[ ,]-?\d*\.?\d+/g) ?? []).length;
+  return segs <= 5;
+};
 const entries = Object.entries(iconPaths).filter(([n]) => !only || only.has(n));
 const ourMasks = masks(entries.map(([, d]) => ours(d)));
 

@@ -45,6 +45,12 @@ CATEGORIES = [
     ("shapes", "Shapes"),
     ("layout", "Layout"),
     ("design", "Design"),
+    ("household", "Household"),
+    ("food", "Food & drink"),
+    ("health", "Health"),
+    ("education", "Education & science"),
+    ("sports", "Sports & games"),
+    ("tools", "Tools"),
     ("objects", "Objects"),
 ]
 
