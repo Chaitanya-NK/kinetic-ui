@@ -13,12 +13,18 @@ export type IconComponent = React.ForwardRefExoticComponent<
   IconProps & React.RefAttributes<SVGSVGElement>
 >;
 
-/** Render one 24×24 path as an icon. Shared by every icon component and <Icon name>. */
+/** A badge drawn over a base icon, with a circle cut out of the base behind it. */
+export type IconBadge = { d: string; cx: number; cy: number; r: number };
+
+/** Render one 24×24 path (plus an optional badge) as an icon. Shared by every icon component and <Icon name>. */
 export function renderIcon(
   d: string,
   { size = 24, strokeWidth = 2, title, color = "currentColor", ...props }: IconProps,
   ref?: React.Ref<SVGSVGElement>,
+  badge?: IconBadge,
 ) {
+  // The mask id depends only on the circle, so every icon with the same badge corner shares it.
+  const mask = badge ? `kn-cut-${badge.cx}-${badge.cy}-${badge.r}`.replace(/\./g, "_") : undefined;
   return (
     <svg
       ref={ref}
@@ -37,14 +43,25 @@ export function renderIcon(
       {...props}
     >
       {title ? <title>{title}</title> : null}
-      <path d={d} />
+      {badge ? (
+        <>
+          <mask id={mask} maskUnits="userSpaceOnUse" x="0" y="0" width="24" height="24">
+            <rect width="24" height="24" fill="#fff" />
+            <circle cx={badge.cx} cy={badge.cy} r={badge.r} fill="#000" />
+          </mask>
+          <path d={d} mask={`url(#${mask})`} />
+          <path d={badge.d} />
+        </>
+      ) : (
+        <path d={d} />
+      )}
     </svg>
   );
 }
 
-/** Build an icon component from a single 24×24 path string. */
-export function createIcon(name: string, d: string): IconComponent {
-  const Icon = React.forwardRef<SVGSVGElement, IconProps>((props, ref) => renderIcon(d, props, ref));
+/** Build an icon component from a 24×24 path string, optionally with a badge. */
+export function createIcon(name: string, d: string, badge?: IconBadge): IconComponent {
+  const Icon = React.forwardRef<SVGSVGElement, IconProps>((props, ref) => renderIcon(d, props, ref, badge));
   Icon.displayName = name;
   return Icon;
 }

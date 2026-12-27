@@ -18,7 +18,7 @@ function H2({ id, children }: { id: string; children: React.ReactNode }) {
 const contents = [
   ["Variables", "Every colour token in a Kinetic UI collection with Dark and Light modes, plus radius and spacing. Same names and values as the CSS."],
   ["Styles", "13 text styles across Space Grotesk, Inter and JetBrains Mono, and the overlay shadow."],
-  ["Icons", "All 348 icons from @kineticui/icons as components, ready to swap into any instance."],
+  ["Icons", "All 906 drawn icons from @kineticui/icons as components, ready to swap into any instance."],
   ["Components", "Button, Badge, Field, Checkbox, Radio, Switch, Select, Tabs, Segmented control, Avatar, Alert, Toast, Tooltip, Progress, Kbd, Card, Dialog and Dynamic Island, as variant sets."],
 ];
 

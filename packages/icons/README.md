@@ -1,6 +1,6 @@
 # @kineticui/icons
 
-348 original 24 px stroke icons as tree-shakable React components.
+2,081 original 24 px stroke icons as tree-shakable React components: 906 drawn on one grid, plus variants that add a badge (plus, check, lock, clock, star…) to a drawn icon, like `FolderLockIcon` or `UserClockIcon`.
 
 ```bash
 npm i @kineticui/icons

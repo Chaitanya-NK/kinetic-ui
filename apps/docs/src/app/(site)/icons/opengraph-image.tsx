@@ -5,5 +5,5 @@ export const size = ogSize;
 export const contentType = ogContentType;
 
 export default function Image() {
-  return ogImage({ kicker: "Icons", title: "348 original icons.", description: "24 px stroke icons drawn on one grid. Tree-shakable React components.", accentWord: "original" });
+  return ogImage({ kicker: "Icons", title: "2,000+ original icons.", description: "24 px stroke icons drawn on one grid. Tree-shakable React components.", accentWord: "original" });
 }

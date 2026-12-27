@@ -68,7 +68,7 @@ export async function ogImage(input: { kicker: string; title: string; descriptio
         </div>
 
         <div style={{ display: "flex", gap: 36, marginTop: 44, fontFamily: "JetBrains Mono", fontSize: 22, color: "#8a8a93" }}>
-          {[[entries.length, "components"], [blocks.length, "blocks"], [iconNames.length, "icons"], [6, "themes"]].map(([n, l]) => (
+          {[[entries.length, "components"], [blocks.length, "blocks"], [iconNames.length, "icons"], [7, "themes"]].map(([n, l]) => (
             <div key={l as string} style={{ display: "flex", gap: 10 }}>
               <span style={{ color: "#f4f4f5" }}>{n}</span>
               {l}

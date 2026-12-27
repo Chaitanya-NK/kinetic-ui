@@ -82,8 +82,22 @@ def main():
                 sys.exit(f"{cat}/{name}: path data looks wrong: {d[:60]!r}")
             icons[name], cat_of[name] = d, cat
 
+    spec = importlib.util.spec_from_file_location("defs_variants", os.path.join(HERE, "defs", "_variants.py"))
+    vmod = importlib.util.module_from_spec(spec)
+    spec.loader.exec_module(vmod)
+    badges, variants = vmod.BADGES, {}
+    for base in vmod.BASES:
+        if base not in icons:
+            sys.exit(f"_variants.py: base icon {base!r} doesn't exist")
+        for b in badges:
+            name = f"{base}-{b}"
+            if name in icons:
+                continue  # a hand-drawn icon with this name wins
+            variants[name] = (base, b)
+            cat_of[name] = cat_of[base]
+
     if "--dump" in sys.argv:
-        json.dump({"icons": icons, "categories": cat_of}, sys.stdout)
+        json.dump({"icons": icons, "categories": cat_of, "variants": variants, "badges": {k: v[0] for k, v in badges.items()}}, sys.stdout)
         return
 
     const = lambda k: "P_" + k.upper().replace("-", "_")
@@ -95,21 +109,34 @@ def main():
     paths += ["", "/** Every icon's path data, keyed by kebab-case name. */", "export const iconPaths = {"]
     paths += [f"  {json.dumps(k)}: {const(k)}," for k in icons]
     paths += ["} as const;", ""]
+    bconst = lambda k: "B_" + k.upper().replace("-", "_")
+    paths += ["/** Badges for icon variants: path data and the circle cut out of the base icon behind it. */"]
+    for k, (d, (cx, cy, r)) in badges.items():
+        paths.append(f"export const {bconst(k)} = {{ d: {json.dumps(d)}, cx: {cx}, cy: {cy}, r: {r} }};")
+    paths += ["", "/** Badge per name. */", "export const iconBadges = {"]
+    paths += [f"  {json.dumps(k)}: {bconst(k)}," for k in badges]
+    paths += ["} as const;", "", "/** Every variant: [base icon, badge]. */", "export const iconVariants = {"]
+    paths += [f"  {json.dumps(k)}: [{json.dumps(b)}, {json.dumps(g)}]," for k, (b, g) in variants.items()]
+    paths += ["} as const;", "", "/** Every icon name, drawn icons first, then variants. */", "export const iconNameList = ["]
+    paths += [f"  {json.dumps(k)}," for k in list(icons) + list(variants)]
+    paths += ["] as const;", ""]
     open(os.path.join(SRC, "paths.ts"), "w").write("\n".join(paths))
 
     comps = [head, 'import { createIcon } from "./create-icon";', 'import * as P from "./paths";', ""]
     comps += [f'export const {pascal(k)} = /* @__PURE__ */ createIcon("{pascal(k)}", P.{const(k)});' for k in icons]
+    comps += ["", "// Variants: a base icon with a badge."]
+    comps += [f'export const {pascal(k)} = /* @__PURE__ */ createIcon("{pascal(k)}", P.{const(b)}, P.{bconst(g)});' for k, (b, g) in variants.items()]
     open(os.path.join(SRC, "icons.ts"), "w").write("\n".join(comps) + "\n")
 
     meta = [head, "/** Icon categories in gallery order. */", "export const iconCategoryList = ["]
     meta += [f"  {{ id: {json.dumps(c)}, label: {json.dumps(l)} }}," for c, l in CATEGORIES]
     meta += ["] as const;", "", "/** Each icon's category id. */", "export const iconCategories: Record<string, (typeof iconCategoryList)[number][\"id\"]> = {"]
-    meta += [f"  {json.dumps(k)}: {json.dumps(cat_of[k])}," for k in icons]
+    meta += [f"  {json.dumps(k)}: {json.dumps(cat_of[k])}," for k in list(icons) + list(variants)]
     meta += ["};", ""]
     open(os.path.join(SRC, "meta.ts"), "w").write("\n".join(meta))
 
     counts = {c: sum(1 for v in cat_of.values() if v == c) for c, _ in CATEGORIES}
-    print(f"{len(icons)} icons → packages/icons/src/{{paths,icons,meta}}.ts")
+    print(f"{len(icons)} drawn icons + {len(variants)} variants = {len(icons) + len(variants)} → packages/icons/src/{{paths,icons,meta}}.ts")
     print("  " + "  ".join(f"{c} {n}" for c, n in counts.items()))
 
 

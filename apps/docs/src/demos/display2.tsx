@@ -200,7 +200,7 @@ function WhatsNewDemo() {
         slides={[
           { title: "Editors are here", body: "Rich text, Markdown and a code editor with smart indentation.", media: media("#2a3a12", "Editors") },
           { title: "World map", body: "A dotted world map with markers and animated arcs. No tiles, no keys.", media: media("#1d2a4a", "World map") },
-          { title: "348 icons", body: "Every icon drawn on the same grid, with a searchable gallery.", media: media("#3a1230", "Icons"), tag: "Design" },
+          { title: "2,000+ icons", body: "Every icon drawn on the same grid, with a searchable gallery.", media: media("#3a1230", "Icons"), tag: "Design" },
         ]}
         cta={{ label: "Start exploring", onClick: () => toast.success("Enjoy 2.5!") }}
       />

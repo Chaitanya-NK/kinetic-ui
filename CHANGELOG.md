@@ -2,6 +2,20 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`) share one version number.
 
+## [0.6.0] - 2026-12-27
+
+### Added
+- 2,081 Kinetic icons, up from 348: 906 drawn icons (558 new) across 27 categories, including new household, food and drink, health, education and science, sports and games, and tools sets, plus 1,175 variants that add a badge (plus, minus, x, check, alert, clock, lock, search, star, heart, up, down, cog, notification dot) to a drawn icon, such as `FolderLockIcon` or `UserClockIcon`. The badge sits in a circle cut out of the icon, so the two never collide. Each icon is still its own tree-shakeable component; one costs about 0.5 KB.
+- `iconCategories`, `iconCategoryList`, `iconVariants` and `iconBadges` exports, and `<Icon name>` renders variants too. `<Icon name>` no longer uses a hook, so it works in server components.
+- `@kineticui/icons/iconify`: `<Icon icon="tabler:rocket" />` renders any of the 200,000+ open-source icons on Iconify, and `<BrandIcon name="github" />` any of 3,700+ Simple Icons brand logos. Requests are batched per set and cached; `addCollection`, `addIcon` and `loadIcons` register data up front for server rendering and offline use, and `IconifyProvider` points at a self-hosted API. 1.8 KB gzipped.
+- CLI: `kinetic icons add tabler:rocket simple-icons:github` copies icons into `components/kinetic/icons` as React components, with an index and a `LICENSES.md` naming each set's licence; `kinetic icons search <word>` (with `--set`) and `kinetic icons list`. Installed `@iconify-json/<set>` packages are read before the network.
+- Docs: an icon gallery with categories, a variants toggle and paged rendering, and a new "Every icon, every brand" page with live Iconify search, a set comparison and a brand wall.
+- CI: `npm run check:icons` renders every Kinetic icon against the ~9,400 Lucide and Tabler drawings and fails on a near copy, and generated icon sources must match their drawings.
+
+### Changed
+- Every icon is drawn by us. An audit found that 176 of the previous 348 icons closely matched Lucide (a few, Tabler), so they are redrawn in a Kinetic house style: softer 3.5-radius frames, slightly smaller rings, a file with a scooped corner, a rounded-tab folder. Icon names and components are unchanged, but those icons look different. Versions up to 0.5.1 included those Lucide-derived drawings without Lucide's ISC notice.
+- Icons are now defined in `scripts/icons/defs/` (one file per category) and generated with `npm run icons`.
+
 ## [0.5.1] - 2026-12-23
 
 ### Changed

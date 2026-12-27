@@ -20,7 +20,7 @@ Both channels are built from the same files in `packages/`, so they never drift 
 | [`@kineticui/ui`](packages/ui) | 170 component files: forms (plus a React Hook Form layer at `@kineticui/ui/form`), editors, navigation, overlays, data display (virtualised tables, 12 chart types, Kanban, Gantt, maps), AI (Vercel AI SDK chat, artifacts, web preview), collaboration, social, media, mobile, contact |
 | [`@kineticui/motion`](packages/motion) | 24 effects: Globe, Animated Beam, device mockups, Aurora, Particles, Scroll Showcase, Spotlight Card, Marquee, Text Scramble, Confetti… |
 | [`@kineticui/blocks`](packages/blocks) | 78 ready-made blocks: app screens (auth, dashboard, billing, admin, API keys), marketing pages (heroes, pricing, blog, docs, careers, case study), commerce screens and personal-site widgets |
-| [`@kineticui/icons`](packages/icons) | 348 original 24 px stroke icons as React components, plus `<Icon name>` and `iconNames` |
+| [`@kineticui/icons`](packages/icons) | 2,081 original 24 px stroke icons (906 drawn, plus variants with badges) as tree-shakable React components, `<Icon name>`, and `<Icon icon="tabler:rocket">` for any Iconify icon or brand logo |
 | [`@kineticui/cli`](packages/cli) | `kinetic init`, `kinetic add <name>` (components, blocks and templates), `kinetic list` |
 | [`@kineticui/mcp`](packages/mcp) | MCP server so Claude, Cursor and VS Code can search and install components (also hosted at `/mcp`) |
 
