@@ -16,6 +16,8 @@ export function ComponentsSidebar({ active }: { active?: string }) {
           <Link href="/docs/emotion" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Emotion theming</Link>
           <Link href="/docs/ai" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">AI tools &amp; MCP</Link>
           <Link href="/docs/figma" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Figma kit</Link>
+          <Link href="/icons" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Kinetic icons</Link>
+          <Link href="/docs/iconify" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Every icon &amp; brand</Link>
         </div>
         {byCategory().map((cat) => (
           <div key={cat.id} className="flex flex-col gap-0.5">

@@ -58,6 +58,7 @@ export function SiteHeader() {
     { id: "figma", label: "Figma kit", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/figma") },
     { id: "updating", label: "Updating components", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/updating") },
     { id: "emotion", label: "Emotion theming", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/emotion") },
+    { id: "iconify", label: "Every icon & brand logo", group: "Pages", keywords: ["iconify", "brands", "logos", "tabler", "lucide"], icon: <BoltIcon />, onSelect: () => router.push("/docs/iconify") },
     ...blocks.map((e) => ({
       id: `block-${e.name}`,
       label: e.title,

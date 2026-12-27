@@ -9,6 +9,8 @@ npx @kineticui/cli list                 # show everything available
 npx @kineticui/cli diff                 # what changed upstream since you added things
 npx @kineticui/cli update               # merge upstream fixes in, keeping your edits
 npx @kineticui/cli skill                # teach Claude Code and Cursor the library's conventions
+npx @kineticui/cli icons add tabler:rocket simple-icons:github   # copy any Iconify icon or brand logo in
+npx @kineticui/cli icons search invoice # find icons across 150+ open-source sets
 ```
 
 `add` and `update` keep a copy of each file as installed in `.kinetic/`. That's the common ancestor for a three-way merge, so `update` keeps your edits and only stops for lines both of you changed (marked git-style). Commit the `.kinetic` folder.

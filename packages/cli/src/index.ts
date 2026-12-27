@@ -5,6 +5,7 @@ import { dirname, join, relative, resolve, sep } from "node:path";
 import { spawnSync } from "node:child_process";
 import { createInterface } from "node:readline/promises";
 import { merge3, unifiedDiff } from "./merge";
+import { DEFAULT_ICON_API, iconsAdd, iconsList, iconsSearch } from "./icons";
 
 /**
  * Default registry. Change this after you deploy the docs site (or set
@@ -117,6 +118,9 @@ ${c.bold("Usage")}
   npx @kineticui/cli diff [name...]      See what changed upstream since you added a component
   npx @kineticui/cli update [name...]    Pull upstream fixes in, keeping your own edits
   npx @kineticui/cli skill               Teach Claude Code and Cursor the Kinetic UI conventions
+  npx @kineticui/cli icons add <set:name...>   Copy any Iconify icon or brand logo into your project
+  npx @kineticui/cli icons search <word>       Find icons across 150+ open-source sets
+  npx @kineticui/cli icons list                Show the icons you've added
 
 ${c.bold("Options")}
   --registry <url|dir>   Registry base URL or local folder
@@ -125,6 +129,8 @@ ${c.bold("Options")}
   --force                update: replace files you edited when there's no record to merge from
   --summary              diff: list changed files without printing the diff
   --claude, --cursor     skill: install for just one tool (default: both)
+  --set <prefix>         icons search: only search one set, for example tabler
+  --api <url>            icons: Iconify API to use (default https://api.iconify.design)
   --dry-run              Show what would happen without writing
   --no-install           Skip installing npm dependencies
   -y, --yes              Accept defaults without prompting
@@ -136,6 +142,7 @@ ${c.bold("Examples")}
   npx @kineticui/cli add saas-landing --overwrite   ${c.dim("# replaces app/page.tsx")}
   npx @kineticui/cli diff                           ${c.dim("# everything you've installed")}
   npx @kineticui/cli update button dock
+  npx @kineticui/cli icons add tabler:rocket simple-icons:github
 `;
 
 function readConfig(cwd: string): Config | null {
@@ -520,7 +527,28 @@ type Flags = {
   summary: boolean;
   claude: boolean;
   cursor: boolean;
+  api?: string;
+  set?: string;
 };
+
+async function icons(cwd: string, args: string[], flags: Flags) {
+  const [sub, ...rest] = args;
+  const config = readConfig(cwd);
+  const dir = flags.dir ?? config?.componentsDir ?? (existsSync(join(cwd, "src")) ? "src/components/kinetic" : "components/kinetic");
+  const api = flags.api ?? DEFAULT_ICON_API;
+  if (sub === "add") {
+    console.log(`\n${c.lime("◆")} Adding ${rest.length} icon${rest.length === 1 ? "" : "s"}`);
+    await iconsAdd(cwd, rest, { dir, api, dryRun: flags.dryRun, overwrite: flags.overwrite });
+  } else if (sub === "search" || sub === "find") {
+    await iconsSearch(rest.join(" "), { api, prefix: flags.set });
+  } else if (sub === "list" || sub === "ls") {
+    iconsList(cwd, { dir });
+  } else {
+    console.log(`Usage: npx @kineticui/cli icons add <set:name...> | search <word> | list`);
+    process.exitCode = sub ? 1 : 0;
+  }
+  console.log();
+}
 
 async function main() {
   const { values, positionals } = parseArgs({
@@ -536,6 +564,8 @@ async function main() {
       summary: { type: "boolean", default: false },
       claude: { type: "boolean", default: false },
       cursor: { type: "boolean", default: false },
+      api: { type: "string" },
+      set: { type: "string" },
       help: { type: "boolean", short: "h", default: false },
     },
   });
@@ -555,6 +585,8 @@ async function main() {
     summary: values.summary,
     claude: values.claude,
     cursor: values.cursor,
+    api: values.api,
+    set: values.set,
   };
   const cwd = process.cwd();
   if (command === "init") await init(cwd, flags);
@@ -563,6 +595,7 @@ async function main() {
   else if (command === "diff") await diff(cwd, rest, flags);
   else if (command === "update" || command === "upgrade") await update(cwd, rest, flags);
   else if (command === "skill") await skill(cwd, flags);
+  else if (command === "icons") await icons(cwd, rest, flags);
   else {
     console.log(`${c.red("✕")} Unknown command "${command}"`);
     console.log(HELP);
