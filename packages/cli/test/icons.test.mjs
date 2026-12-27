@@ -96,3 +96,12 @@ test("icons add writes components, an index and licences from the API", async ()
   assert.deepEqual(found, ["demo:rocket", "other:rocket-2"]);
   s.close();
 });
+
+test("brand: and brand-color: names resolve through the catalog", async () => {
+  const { resolveBrand } = await import("../dist/icons.js");
+  assert.deepEqual(parseName("brand:aws-s3"), { prefix: "simple-icons", name: "amazons3" });
+  assert.deepEqual(parseName("brand-color:aws-s3"), { prefix: "logos", name: "aws-s3" });
+  assert.deepEqual(parseName("brand:github"), { prefix: "simple-icons", name: "github" });
+  assert.equal(resolveBrand("linode", false), "logos:linode"); // colour-only brand
+  assert.equal(resolveBrand("not-catalogued", false), "simple-icons:notcatalogued");
+});

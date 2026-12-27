@@ -11,7 +11,7 @@
 import * as React from "react";
 import { renderToString } from "react-dom/server";
 
-const entries = ["@kineticui/core", "@kineticui/core/theme", "@kineticui/core/emotion", "@kineticui/icons", "@kineticui/icons/iconify", "@kineticui/motion", "@kineticui/ui", "@kineticui/ui/form", "@kineticui/blocks"];
+const entries = ["@kineticui/core", "@kineticui/core/theme", "@kineticui/core/emotion", "@kineticui/icons", "@kineticui/icons/iconify", "@kineticui/icons/brands", "@kineticui/motion", "@kineticui/ui", "@kineticui/ui/form", "@kineticui/blocks"];
 
 const mods = {};
 for (const e of entries) {

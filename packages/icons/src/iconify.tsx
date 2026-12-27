@@ -1,5 +1,9 @@
 import * as React from "react";
 
+import { brandIds } from "./brands";
+
+export { brandCatalog, brandCategoryList } from "./brands";
+
 /**
  * <Icon icon="tabler:rocket" /> renders any of the 200,000+ open-source icons on Iconify
  * (https://iconify.design): Tabler, Lucide, Material Symbols, Font Awesome Free, Simple Icons
@@ -162,7 +166,7 @@ export function loadIcons(names: string[], api: string = DEFAULT_API): Promise<v
   });
 }
 
-const IconifyContext = React.createContext<{ api: string }>({ api: DEFAULT_API });
+const IconifyContext = /* @__PURE__ */ React.createContext<{ api: string }>({ api: DEFAULT_API });
 
 /** Point <Icon> at your own Iconify API server (self-hosted, or behind your CDN). */
 export function IconifyProvider({ api = DEFAULT_API, children }: { api?: string; children: React.ReactNode }) {
@@ -206,7 +210,7 @@ export type IconifyIconProps = Omit<React.SVGProps<SVGSVGElement>, "ref" | "chil
 };
 
 /** Any Iconify icon as an inline SVG that takes the text colour. */
-export const Icon = React.forwardRef<SVGSVGElement, IconifyIconProps>(function Icon(
+export const Icon = /* @__PURE__ */ React.forwardRef<SVGSVGElement, IconifyIconProps>(function Icon(
   { icon, size = 24, title, flip, fallback, color, style, ...props },
   ref,
 ) {
@@ -256,17 +260,40 @@ export const Icon = React.forwardRef<SVGSVGElement, IconifyIconProps>(function I
   );
 });
 
+const PREFIX: Record<string, string> = { si: "simple-icons", lg: "logos", dv: "devicon" };
+const expand = (id: string) => (id ? id.replace(/^(si|lg|dv):/, (_, p: string) => `${PREFIX[p]}:`) : "");
+
+/**
+ * The Iconify id for a brand. Catalogued brands (AWS, Google Cloud and Azure services, Atlassian,
+ * GitHub, Slack and 400+ more) map to their one-colour Simple Icons logo and full-colour SVG Logos
+ * logo. Anything else is looked up by slug: simple-icons:<slug> for mono, logos:<slug> for colour.
+ * A full "set:name" id is passed through.
+ */
+export function resolveBrandIcon(name: string, variant: "mono" | "color" = "mono"): string {
+  if (name.includes(":")) return name;
+  const slug = name.toLowerCase().trim();
+  const guess = `simple-icons:${slug.replace(/-/g, "")}`;
+  const entry = brandIds[slug];
+  if (entry === undefined) return variant === "color" ? `logos:${slug}` : guess;
+  const [m = "", c = ""] = entry.split("|");
+  const mono = m === "-" ? "" : m ? expand(m) : guess;
+  const color = expand(c);
+  return variant === "color" ? color || mono : mono || color;
+}
+
 export type BrandIconProps = Omit<IconifyIconProps, "icon"> & {
-  /** Brand slug from Simple Icons, for example "github", "slack", "stripe" or "figma". */
+  /** Brand slug, for example "github", "aws-s3", "microsoft-teams", "google-cloud-run" or "slack". Or a full Iconify id. */
   name: string;
+  /** "mono" (default) takes the text colour; "color" shows the brand's own colours where a colour logo exists. */
+  variant?: "mono" | "color";
 };
 
 /**
- * A brand logo from Simple Icons (https://simpleicons.org, CC0). Logos are trademarks of their
- * owners: follow each brand's guidelines when you use them.
+ * A brand logo: one-colour from Simple Icons (CC0), full-colour from SVG Logos (CC0). Logos are
+ * trademarks of their owners: use them to refer to the brand and follow its guidelines.
  */
-export const BrandIcon = React.forwardRef<SVGSVGElement, BrandIconProps>(function BrandIcon({ name, title, ...props }, ref) {
-  return <Icon ref={ref} icon={`simple-icons:${name.toLowerCase()}`} title={title} {...props} />;
+export const BrandIcon = /* @__PURE__ */ React.forwardRef<SVGSVGElement, BrandIconProps>(function BrandIcon({ name, variant = "mono", ...props }, ref) {
+  return <Icon ref={ref} icon={resolveBrandIcon(name, variant)} {...props} />;
 });
 
 /** Alias for <Icon>, for files that also use the Kinetic `Icon` from "@kineticui/icons". */

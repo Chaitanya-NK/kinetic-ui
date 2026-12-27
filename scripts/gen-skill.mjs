@@ -102,7 +102,7 @@ Typography: \`font-display\` (Space Grotesk; install \`@fontsource-variable/spac
 - **Forms**: \`Form\`, \`FormField\`, \`FormSubmit\` from \`@kineticui/ui/form\` with react-hook-form (and zod via \`@hookform/resolvers\`).
 - **Feedback**: render \`<Toaster />\` once, then \`toast("Saved")\`, \`toast.success(...)\`, \`toast.error(...)\`, \`toast.loading(...)\`.
 - **Overlays**: \`Dialog\`, \`DialogTrigger\`, \`DialogContent size="sm | md | lg | xl"\`, \`DialogHeader\`, \`DialogTitle\`. Every overlay needs a title, visible or \`sr-only\`.
-- **Icons**: \`@kineticui/icons\` (\`<ArrowRightIcon size={16} />\`). Never use emoji as icons. For an icon Kinetic doesn't have, or a brand logo, run \`npx @kineticui/cli icons add tabler:<name>\` or \`simple-icons:<brand>\` (find names with \`icons search <word>\`), or render \`<Icon icon="tabler:rocket" />\` / \`<BrandIcon name="github" />\` from \`@kineticui/icons/iconify\`.
+- **Icons**: \`@kineticui/icons\` (\`<ArrowRightIcon size={16} />\`). Never use emoji as icons. For an icon Kinetic doesn't have, or a brand logo, run \`npx @kineticui/cli icons add tabler:<name>\` or \`simple-icons:<brand>\` (find names with \`icons search <word>\`), or render \`<Icon icon="tabler:rocket" />\` / \`<BrandIcon name="github" />\` from \`@kineticui/icons/iconify\`. Brand slugs include AWS, GCP and Azure services (\`aws-s3\`, \`aws-lambda\`, \`google-cloud-run\`, \`azure-functions\`, \`microsoft-teams\`), Atlassian, GitHub, GitLab and Slack; add \`variant="color"\` for brand colours.
 - Client components start with \`"use client"\` when they use state, effects or motion.
 
 ## 6. Accessibility is part of done

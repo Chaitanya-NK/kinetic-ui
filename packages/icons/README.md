@@ -26,6 +26,7 @@ import { Icon, BrandIcon } from "@kineticui/icons/iconify";
 
 <Icon icon="tabler:rocket" />
 <BrandIcon name="github" title="GitHub" />
+<BrandIcon name="aws-s3" variant="color" />   // 439 catalogued brands: AWS, GCP, Azure, Atlassian, Slack…
 ```
 
 Prefer files in your repo? `npx @kineticui/cli icons add tabler:rocket simple-icons:github` copies them

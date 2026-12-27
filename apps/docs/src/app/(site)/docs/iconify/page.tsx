@@ -1,8 +1,9 @@
 import type { Metadata } from "next";
 import { CodeBlock, Command } from "@/components/code-block";
 import { ComponentsSidebar } from "@/components/components-sidebar";
-import { BrandWall, IconifySearch, IconSetsCompare } from "@/components/iconify-showcase";
-import { BRANDS, SETS } from "@/lib/iconify-sets";
+import { BrandGallery, IconifySearch, IconSetsCompare } from "@/components/iconify-showcase";
+import { brandCatalog } from "@kineticui/icons/brands";
+import { SETS } from "@/lib/iconify-sets";
 import { pickIcons } from "@/lib/iconify-subset";
 
 export const metadata: Metadata = {
@@ -23,7 +24,8 @@ const code = (s: string) => <code className="font-mono text-foreground">{s}</cod
 
 export default function IconifyPage() {
   const setIcons = pickIcons(SETS.filter((s) => s.prefix !== "kinetic").flatMap((s) => s.names.map((n) => `${s.prefix}:${n}`)));
-  const brandIcons = pickIcons(BRANDS.map((b) => `simple-icons:${b}`));
+  // Preload the first page of brands (one-colour) so the gallery renders on the server.
+  const brandIcons = pickIcons(brandCatalog.slice(0, 48).map((b) => b.mono ?? b.color!));
 
   return (
     <div className="mx-auto grid max-w-7xl gap-10 px-4 py-10 sm:px-6 lg:grid-cols-[220px_minmax(0,1fr)]">
@@ -91,14 +93,26 @@ await loadIcons(["tabler:rocket", "tabler:bolt"]); // warm the cache before open
 
         <H2 id="brands">Brand logos</H2>
         <p className="max-w-3xl">
-          {code("<BrandIcon>")} renders any of the 3,700+ logos in{" "}
-          <a className="text-accent underline decoration-accent/40 underline-offset-2" href="https://simpleicons.org">Simple Icons</a>, by its slug. The
-          CLI copies them too: {code("icons add simple-icons:stripe")}.
+          {code("<BrandIcon>")} renders {brandCatalog.length} catalogued brands by name, including AWS, Google Cloud and Azure services, Atlassian,
+          GitHub, GitLab, Slack, Microsoft 365 and the big social networks, in one colour (the text colour) or the brand&apos;s own colours. Any other{" "}
+          <a className="text-accent underline decoration-accent/40 underline-offset-2" href="https://simpleicons.org">Simple Icons</a> slug works too,
+          over 3,700 in all.
         </p>
-        <BrandWall collections={brandIcons} />
+        <CodeBlock
+          code={`import { BrandIcon } from "@kineticui/icons/iconify";
+
+<BrandIcon name="aws-s3" />                       // one colour, follows the text
+<BrandIcon name="microsoft-teams" variant="color" />
+<BrandIcon name="google-cloud-run" size={32} />
+
+# or copy them into your project
+npx @kineticui/cli icons add brand:aws-lambda brand-color:jira`}
+        />
+        <BrandGallery collections={brandIcons} />
         <p className="max-w-3xl text-sm">
-          Simple Icons releases the drawings under CC0, but the logos are trademarks of their owners. Use them to refer to the brand, and follow each
-          brand&apos;s guidelines.
+          One-colour logos come from Simple Icons and colour logos from SVG Logos, both CC0; a few Azure logos come from Devicon (MIT). Logos are trademarks
+          of their owners: use them to refer to the brand, and follow each brand&apos;s guidelines. Some brands, such as GitGuardian and CrowdStrike, aren&apos;t
+          in an open logo set yet; register the brand&apos;s official SVG with {code('addIcon("brand:gitguardian", …)')} and render it with {code('<Icon icon="brand:gitguardian" />')}.
         </p>
 
         <H2 id="licences">Licences</H2>

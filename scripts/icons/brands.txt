@@ -1,0 +1,472 @@
+# Curated brand catalog for <BrandIcon>. One brand per line: slug | Title | optional ids
+# ids: mono=simple-icons:<name>, color=logos:<name> (or any set:name). When left out, build-brands.mjs
+# looks the brand up in Simple Icons (mono) and SVG Logos (colour) by common spellings.
+
+[aws] Amazon Web Services
+aws | AWS | mono=simple-icons:amazonwebservices color=logos:aws
+aws-amplify | AWS Amplify
+aws-api-gateway | Amazon API Gateway
+aws-app-mesh | AWS App Mesh
+aws-appflow | Amazon AppFlow
+aws-appsync | AWS AppSync
+aws-athena | Amazon Athena
+aws-aurora | Amazon Aurora
+aws-backup | AWS Backup
+aws-batch | AWS Batch
+aws-bedrock | Amazon Bedrock
+aws-certificate-manager | AWS Certificate Manager
+aws-chime | Amazon Chime | color=logos:amazon-chime
+aws-cloudformation | AWS CloudFormation
+aws-cloudfront | Amazon CloudFront
+aws-cloudsearch | Amazon CloudSearch
+aws-cloudtrail | AWS CloudTrail
+aws-cloudwatch | Amazon CloudWatch
+aws-codebuild | AWS CodeBuild
+aws-codecommit | AWS CodeCommit
+aws-codedeploy | AWS CodeDeploy
+aws-codepipeline | AWS CodePipeline
+aws-codestar | AWS CodeStar
+aws-cognito | Amazon Cognito
+aws-config | AWS Config
+aws-connect | Amazon Connect | color=logos:amazon-connect
+aws-documentdb | Amazon DocumentDB
+aws-dynamodb | Amazon DynamoDB
+aws-ec2 | Amazon EC2
+aws-ecs | Amazon ECS
+aws-eks | Amazon EKS
+aws-elastic-beanstalk | AWS Elastic Beanstalk
+aws-elasticache | Amazon ElastiCache
+aws-elb | Elastic Load Balancing | mono=simple-icons:awselasticloadbalancing
+aws-eventbridge | Amazon EventBridge
+aws-fargate | AWS Fargate
+aws-glacier | Amazon S3 Glacier
+aws-glue | AWS Glue
+aws-iam | AWS IAM
+aws-keyspaces | Amazon Keyspaces
+aws-kinesis | Amazon Kinesis
+aws-kms | AWS KMS
+aws-lake-formation | AWS Lake Formation
+aws-lambda | AWS Lambda
+aws-lightsail | Amazon Lightsail
+aws-mq | Amazon MQ
+aws-msk | Amazon MSK
+aws-neptune | Amazon Neptune
+aws-opensearch | Amazon OpenSearch | color=logos:aws-open-search
+aws-opsworks | AWS OpsWorks
+aws-organizations | AWS Organizations
+aws-quicksight | Amazon QuickSight
+aws-rds | Amazon RDS
+aws-redshift | Amazon Redshift
+aws-route53 | Amazon Route 53
+aws-s3 | Amazon S3
+aws-secrets-manager | AWS Secrets Manager
+aws-ses | Amazon SES | mono=simple-icons:amazonsimpleemailservice
+aws-shield | AWS Shield
+aws-sns | Amazon SNS
+aws-sqs | Amazon SQS
+aws-step-functions | AWS Step Functions
+aws-systems-manager | AWS Systems Manager
+aws-timestream | Amazon Timestream
+aws-vpc | Amazon VPC
+aws-waf | AWS WAF
+aws-xray | AWS X-Ray
+amazon-alexa | Amazon Alexa
+
+[gcp] Google Cloud
+google-cloud | Google Cloud | color=logos:google-cloud
+google-cloud-platform | Google Cloud Platform | mono=simple-icons:googlecloud color=logos:google-cloud-platform
+google-cloud-functions | Cloud Functions
+google-cloud-run | Cloud Run
+google-cloud-storage | Cloud Storage
+google-cloud-spanner | Cloud Spanner
+google-cloud-composer | Cloud Composer
+google-bigquery | BigQuery
+firebase | Firebase
+google-kubernetes-engine | Google Kubernetes Engine | mono=simple-icons:kubernetes color=logos:kubernetes
+looker | Looker
+google-analytics | Google Analytics
+google-tag-manager | Google Tag Manager
+google-ads | Google Ads
+google-workspace | Google Workspace
+google-drive | Google Drive
+google-meet | Google Meet
+gmail | Gmail
+google-gemini | Google Gemini
+colab | Google Colab | mono=simple-icons:googlecolab
+tensorflow | TensorFlow
+
+[azure] Microsoft & Azure
+microsoft | Microsoft
+azure | Microsoft Azure | mono=simple-icons:microsoftazure color=logos:microsoft-azure
+azure-devops | Azure DevOps
+azure-functions | Azure Functions
+azure-pipelines | Azure Pipelines
+azure-artifacts | Azure Artifacts
+azure-data-explorer | Azure Data Explorer
+azure-data-factory | Azure Data Factory | color=devicon:azuredatafactory
+azure-sql-database | Azure SQL Database | color=devicon:azuresqldatabase
+azure-logic-apps | Azure Logic Apps | color=devicon:azurelogicapps
+microsoft-teams | Microsoft Teams
+microsoft-outlook | Microsoft Outlook
+microsoft-word | Microsoft Word
+microsoft-excel | Microsoft Excel
+microsoft-powerpoint | Microsoft PowerPoint
+microsoft-onenote | Microsoft OneNote
+microsoft-onedrive | Microsoft OneDrive
+microsoft-sharepoint | Microsoft SharePoint
+microsoft-exchange | Microsoft Exchange
+microsoft-visio | Microsoft Visio
+microsoft-access | Microsoft Access
+microsoft-office | Microsoft Office
+microsoft-power-bi | Power BI | mono=simple-icons:powerbi color=logos:microsoft-power-bi
+microsoft-sql-server | SQL Server
+microsoft-edge | Microsoft Edge
+microsoft-bing | Bing
+windows | Windows | mono=simple-icons:windows color=logos:microsoft-windows-icon
+visual-studio-code | Visual Studio Code
+visual-studio | Visual Studio
+dotnet | .NET
+microsoft-graph | Microsoft Graph | color=devicon:microsoftgraph
+
+[cloud] Cloud & hosting
+cloudflare | Cloudflare
+vercel | Vercel
+netlify | Netlify
+heroku | Heroku
+render | Render
+fly-io | Fly.io | mono=simple-icons:flydotio
+railway | Railway
+digitalocean | DigitalOcean
+linode | Linode | color=logos:linode
+akamai | Akamai
+vultr | Vultr
+hetzner | Hetzner
+oracle | Oracle
+ibm-cloud | IBM Cloud
+alibaba-cloud | Alibaba Cloud
+openstack | OpenStack
+supabase | Supabase
+appwrite | Appwrite
+
+[devops] DevOps & CI/CD
+github | GitHub
+github-actions | GitHub Actions
+github-copilot | GitHub Copilot
+gitlab | GitLab
+bitbucket | Bitbucket
+git | Git
+jenkins | Jenkins
+circleci | CircleCI
+travis-ci | Travis CI
+teamcity | TeamCity
+buildkite | Buildkite
+argo | Argo
+drone | Drone
+sonarqube | SonarQube
+sonarcloud | SonarCloud
+snyk | Snyk
+dependabot | Dependabot
+renovate | Renovate
+codecov | Codecov
+docker | Docker
+kubernetes | Kubernetes
+helm | Helm
+terraform | Terraform
+ansible | Ansible
+puppet | Puppet
+chef | Chef
+vagrant | Vagrant
+packer | Packer
+consul | Consul
+vault | Vault
+nomad | Nomad
+istio | Istio
+nginx | NGINX
+apache | Apache
+traefik | Traefik Proxy | mono=simple-icons:traefikproxy
+prometheus | Prometheus
+grafana | Grafana
+datadog | Datadog
+new-relic | New Relic
+sentry | Sentry
+splunk | Splunk
+elastic | Elastic
+kibana | Kibana
+pagerduty | PagerDuty
+opsgenie | Opsgenie
+jfrog | JFrog
+harbor | Harbor
+postman | Postman
+insomnia | Insomnia
+
+[work] Work & project management
+atlassian | Atlassian
+jira | Jira
+confluence | Confluence
+trello | Trello
+asana | Asana
+notion | Notion
+linear | Linear
+clickup | ClickUp
+monday | monday.com | color=logos:monday-icon
+basecamp | Basecamp
+airtable | Airtable
+miro | Miro
+figma | Figma
+sketch | Sketch
+framer | Framer
+canva | Canva
+loom | Loom
+calendly | Calendly
+dropbox | Dropbox
+box | Box
+evernote | Evernote
+obsidian | Obsidian
+todoist | Todoist
+zapier | Zapier
+make | Make
+ifttt | IFTTT
+salesforce | Salesforce
+hubspot | HubSpot
+zendesk | Zendesk
+intercom | Intercom
+mailchimp | Mailchimp
+sendgrid | SendGrid
+twilio | Twilio
+docusign | DocuSign
+adobe | Adobe
+adobe-photoshop | Photoshop | mono=simple-icons:adobephotoshop
+adobe-illustrator | Illustrator | mono=simple-icons:adobeillustrator
+
+[chat] Communication
+slack | Slack
+mattermost | Mattermost
+discord | Discord
+telegram | Telegram
+whatsapp | WhatsApp
+signal | Signal
+messenger | Messenger
+zoom | Zoom
+skype | Skype
+webex | Webex
+rocket-chat | Rocket.Chat | mono=simple-icons:rocketdotchat
+element | Element
+matrix | Matrix
+zulip | Zulip
+proton-mail | Proton Mail | mono=simple-icons:protonmail
+thunderbird | Thunderbird
+viber | Viber
+wechat | WeChat
+line | LINE
+
+[social] Social & content
+facebook | Facebook
+instagram | Instagram
+x | X
+threads | Threads
+linkedin | LinkedIn
+youtube | YouTube
+tiktok | TikTok
+snapchat | Snapchat
+pinterest | Pinterest
+reddit | Reddit
+tumblr | Tumblr
+mastodon | Mastodon
+bluesky | Bluesky
+twitch | Twitch
+medium | Medium
+dev-to | DEV | mono=simple-icons:devdotto
+hashnode | Hashnode
+substack | Substack
+dribbble | Dribbble
+behance | Behance
+vimeo | Vimeo
+quora | Quora
+stack-overflow | Stack Overflow
+product-hunt | Product Hunt
+y-combinator | Y Combinator
+meta | Meta
+wordpress | WordPress
+ghost | Ghost
+
+[code] Languages & frameworks
+javascript | JavaScript
+typescript | TypeScript
+python | Python
+java | Java | mono=simple-icons:openjdk color=logos:java
+go | Go
+rust | Rust
+kotlin | Kotlin
+swift | Swift
+ruby | Ruby
+php | PHP
+c | C
+cplusplus | C++
+csharp | C# | mono=simple-icons:dotnet color=devicon:csharp
+dart | Dart
+elixir | Elixir
+scala | Scala
+haskell | Haskell
+r | R
+julia | Julia
+lua | Lua
+perl | Perl
+html5 | HTML5
+css | CSS | mono=simple-icons:css color=logos:css-3
+react | React
+nextjs | Next.js | mono=simple-icons:nextdotjs color=logos:nextjs-icon
+vue | Vue.js | mono=simple-icons:vuedotjs color=logos:vue
+nuxt | Nuxt
+angular | Angular
+svelte | Svelte
+solid | Solid
+astro | Astro
+remix | Remix
+gatsby | Gatsby
+vite | Vite
+webpack | webpack
+babel | Babel
+eslint | ESLint
+prettier | Prettier
+tailwindcss | Tailwind CSS
+sass | Sass
+bootstrap | Bootstrap
+nodejs | Node.js | mono=simple-icons:nodedotjs color=logos:nodejs-icon
+deno | Deno
+bun | Bun
+express | Express
+nestjs | NestJS
+django | Django
+flask | Flask
+fastapi | FastAPI
+rails | Ruby on Rails | mono=simple-icons:rubyonrails color=logos:rails
+laravel | Laravel
+spring | Spring
+flutter | Flutter
+electron | Electron
+tauri | Tauri
+graphql | GraphQL
+apollo | Apollo GraphQL | mono=simple-icons:apollographql
+redux | Redux
+storybook | Storybook
+jest | Jest
+vitest | Vitest
+playwright | Playwright
+cypress | Cypress
+npm | npm
+pnpm | pnpm
+yarn | Yarn
+radix-ui | Radix UI | mono=simple-icons:radixui
+framer-motion | Motion | mono=simple-icons:framer
+
+[data] Databases & data
+postgresql | PostgreSQL
+mysql | MySQL
+mariadb | MariaDB
+mongodb | MongoDB
+redis | Redis
+sqlite | SQLite
+elasticsearch | Elasticsearch
+cassandra | Apache Cassandra | mono=simple-icons:apachecassandra
+couchbase | Couchbase
+neo4j | Neo4j
+planetscale | PlanetScale
+snowflake | Snowflake
+databricks | Databricks
+clickhouse | ClickHouse
+cockroachdb | CockroachDB | mono=simple-icons:cockroachlabs
+prisma | Prisma
+drizzle | Drizzle
+kafka | Apache Kafka | mono=simple-icons:apachekafka color=logos:kafka-icon
+spark | Apache Spark | mono=simple-icons:apachespark
+airflow | Apache Airflow | mono=simple-icons:apacheairflow
+dbt | dbt
+tableau | Tableau
+
+[ai] AI
+openai | OpenAI
+anthropic | Anthropic
+claude | Claude
+hugging-face | Hugging Face | mono=simple-icons:huggingface
+mistral | Mistral AI | mono=simple-icons:mistralai
+perplexity | Perplexity
+ollama | Ollama
+langchain | LangChain
+pytorch | PyTorch
+nvidia | NVIDIA
+jupyter | Jupyter
+kaggle | Kaggle
+replicate | Replicate
+
+[pay] Payments & commerce
+stripe | Stripe
+paypal | PayPal
+visa | Visa
+mastercard | Mastercard
+american-express | American Express
+apple-pay | Apple Pay
+google-pay | Google Pay
+klarna | Klarna
+razorpay | Razorpay
+square | Square
+shopify | Shopify
+woocommerce | WooCommerce
+amazon | Amazon
+ebay | eBay
+etsy | Etsy
+gumroad | Gumroad
+paddle | Paddle
+wise | Wise
+revolut | Revolut
+bitcoin | Bitcoin
+ethereum | Ethereum
+paytm | Paytm
+phonepe | PhonePe
+
+[tech] Platforms & devices
+apple | Apple
+google | Google
+android | Android
+linux | Linux
+ubuntu | Ubuntu
+debian | Debian
+fedora | Fedora
+arch-linux | Arch Linux | mono=simple-icons:archlinux
+macos | macOS
+ios | iOS
+google-chrome | Google Chrome
+firefox | Firefox | mono=simple-icons:firefoxbrowser color=logos:firefox
+safari | Safari
+opera | Opera
+brave | Brave
+samsung | Samsung
+intel | Intel
+amd | AMD
+raspberry-pi | Raspberry Pi
+arduino | Arduino
+
+[media] Media & games
+spotify | Spotify
+apple-music | Apple Music
+youtube-music | YouTube Music
+soundcloud | SoundCloud
+netflix | Netflix
+prime-video | Prime Video
+steam | Steam
+playstation | PlayStation
+xbox | Xbox
+nintendo-switch | Nintendo Switch
+epic-games | Epic Games
+unity | Unity
+unreal-engine | Unreal Engine
+blender | Blender
+
+[security] Identity & security
+auth0 | Auth0
+okta | Okta
+clerk | Clerk
+1password | 1Password
+bitwarden | Bitwarden
+lastpass | LastPass
+lets-encrypt | Let's Encrypt | mono=simple-icons:letsencrypt
+keycloak | Keycloak

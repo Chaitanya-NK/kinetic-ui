@@ -10,6 +10,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { join } from "node:path";
 import { createRequire } from "node:module";
+import { brandIds } from "../../icons/src/brands";
 
 export const DEFAULT_ICON_API = process.env.KINETIC_ICONIFY_API ?? "https://api.iconify.design";
 
@@ -35,7 +36,24 @@ export function componentName(prefix: string, name: string) {
   return /^\d/.test(n) ? `Icon${n}` : n;
 }
 
+const PREFIX: Record<string, string> = { si: "simple-icons", lg: "logos", dv: "devicon" };
+/** "brand:aws-s3" → the brand's one-colour logo id, "brand-color:aws-s3" → its colour logo. Same rules as <BrandIcon>. */
+export function resolveBrand(slug: string, color: boolean): string {
+  const expand = (id: string) => (id ? id.replace(/^(si|lg|dv):/, (_, p: string) => `${PREFIX[p]}:`) : "");
+  const guess = `simple-icons:${slug.replace(/-/g, "")}`;
+  const entry = brandIds[slug];
+  if (entry === undefined) return color ? `logos:${slug}` : guess;
+  const [m = "", c = ""] = entry.split("|");
+  const mono = m === "-" ? "" : m ? expand(m) : guess;
+  return color ? expand(c) || mono : mono || expand(c);
+}
+
 export function parseName(raw: string): { prefix: string; name: string } | null {
+  const b = /^brand(-color)?:([a-z0-9]+(?:-[a-z0-9]+)*)$/.exec(raw.trim().toLowerCase());
+  if (b) {
+    const [p, n] = resolveBrand(b[2]!, !!b[1]).split(":") as [string, string];
+    return { prefix: p, name: n };
+  }
   const m = /^([a-z0-9]+(?:-[a-z0-9]+)*):([a-z0-9]+(?:[-_][a-z0-9]+)*)$/.exec(raw.trim().toLowerCase());
   return m ? { prefix: m[1]!, name: m[2]! } : null;
 }

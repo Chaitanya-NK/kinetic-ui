@@ -2,11 +2,11 @@
 
 import * as React from "react";
 import { Icon as KineticIcon, type IconName } from "@kineticui/icons";
-import { addCollection, BrandIcon, Icon, type IconifyJSON } from "@kineticui/icons/iconify";
+import { addCollection, brandCatalog, brandCategoryList, BrandIcon, Icon, type IconifyJSON } from "@kineticui/icons/iconify";
 import { SearchInput, SegmentedControl, Select, Spinner, toast } from "@kineticui/ui";
 import { cn } from "@kineticui/core";
 import { CodeBlock } from "./code-block";
-import { BRANDS, SETS } from "@/lib/iconify-sets";
+import { SETS } from "@/lib/iconify-sets";
 
 /** Registers the icons the server picked, during the first render, so the page renders without a request. */
 function useCollections(collections: IconifyJSON[]) {
@@ -45,16 +45,50 @@ export function IconSetsCompare({ collections }: { collections: IconifyJSON[] })
   );
 }
 
-export function BrandWall({ collections }: { collections: IconifyJSON[] }) {
+/** Every catalogued brand, filterable, in one colour or the brand's own. The first page is preloaded; the rest load from Iconify. */
+export function BrandGallery({ collections }: { collections: IconifyJSON[] }) {
   useCollections(collections);
+  const [q, setQ] = React.useState("");
+  const [cat, setCat] = React.useState("all");
+  const [variant, setVariant] = React.useState("mono");
+  const [limit, setLimit] = React.useState(48);
+  const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
+  const shown = brandCatalog.filter(
+    (b) => (cat === "all" || b.category === cat) && terms.every((t) => `${b.slug} ${b.title}`.toLowerCase().includes(t)) && (variant === "mono" ? b.mono || b.color : b.color || b.mono),
+  );
+  React.useEffect(() => setLimit(48), [q, cat]);
+  const pick = async (slug: string) => {
+    const text = `<BrandIcon name="${slug}"${variant === "color" ? ' variant="color"' : ""} />`;
+    await navigator.clipboard?.writeText(text).catch(() => {});
+    toast.success(`Copied ${text}`, { duration: 1500 });
+  };
   return (
-    <div className="grid grid-cols-4 gap-2 sm:grid-cols-6 lg:grid-cols-8">
-      {BRANDS.map((b) => (
-        <div key={b} className="group flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-surface text-muted transition-colors hover:border-border-strong hover:text-foreground">
-          <BrandIcon name={b} size={28} className="transition-transform duration-300 group-hover:scale-110" />
-          <span className="font-mono text-[10px] text-subtle">{b}</span>
-        </div>
-      ))}
+    <div className="flex flex-col gap-4">
+      <div className="flex flex-wrap items-center gap-3 rounded-2xl border border-border bg-surface p-3">
+        <SearchInput value={q} onValueChange={setQ} placeholder={`Search ${brandCatalog.length} brands`} className="w-full sm:w-64" aria-label="Search brands" />
+        <Select value={cat} onValueChange={setCat} size="sm" className="w-56" aria-label="Brand category" options={[{ value: "all", label: "All categories" }, ...brandCategoryList.map((c) => ({ value: c.id, label: c.label }))]} />
+        <SegmentedControl className="ml-auto" value={variant} defaultValue="mono" onValueChange={setVariant} options={[{ value: "mono", label: "Mono" }, { value: "color", label: "Colour" }]} aria-label="Logo style" />
+      </div>
+      <div className="grid grid-cols-3 gap-2 sm:grid-cols-5 lg:grid-cols-8">
+        {shown.slice(0, limit).map((b) => (
+          <button
+            key={b.slug}
+            type="button"
+            onClick={() => void pick(b.slug)}
+            title={`${b.title} · <BrandIcon name="${b.slug}" />`}
+            className="group flex aspect-square flex-col items-center justify-center gap-2 rounded-2xl border border-border bg-surface p-2 text-muted transition-colors hover:border-border-strong hover:text-foreground"
+          >
+            <BrandIcon name={b.slug} variant={variant as "mono" | "color"} size={28} className="max-w-[80%] transition-transform duration-300 group-hover:scale-110" />
+            <span className="w-full truncate text-center text-[10px] text-subtle">{b.title}</span>
+          </button>
+        ))}
+        {!shown.length ? <p className="col-span-full py-12 text-center text-sm text-subtle">No brands match “{q}”. Any Simple Icons slug works too: {"<BrandIcon name=\"…\" />"}.</p> : null}
+      </div>
+      {limit < shown.length ? (
+        <button type="button" onClick={() => setLimit((l) => l + 96)} className="mx-auto rounded-full border border-border px-4 py-2 text-sm text-muted hover:border-border-strong hover:text-foreground">
+          Show more ({shown.length - limit} left)
+        </button>
+      ) : null}
     </div>
   );
 }

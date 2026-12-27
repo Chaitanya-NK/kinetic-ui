@@ -143,6 +143,7 @@ ${c.bold("Examples")}
   npx @kineticui/cli diff                           ${c.dim("# everything you've installed")}
   npx @kineticui/cli update button dock
   npx @kineticui/cli icons add tabler:rocket simple-icons:github
+  npx @kineticui/cli icons add brand:aws-s3 brand-color:microsoft-teams
 `;
 
 function readConfig(cwd: string): Config | null {

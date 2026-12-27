@@ -16,7 +16,8 @@ const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 /** [name, code, budget in KB gzip] */
 const cases = [
   ["One icon", `import { SearchIcon } from "@kineticui/icons"; export { SearchIcon };`, 1.5],
-  ["Iconify <Icon> and <BrandIcon>", `export { Icon, BrandIcon } from "@kineticui/icons/iconify";`, 3],
+  ["Iconify <Icon>", `export { Icon } from "@kineticui/icons/iconify";`, 3],
+  ["<BrandIcon> with its 439-brand map", `export { BrandIcon } from "@kineticui/icons/iconify";`, 7],
   ["cn() + ThemeProvider", `import { cn } from "@kineticui/core"; import { ThemeProvider } from "@kineticui/core/theme"; export { cn, ThemeProvider };`, 12],
   ["Button", `import { Button } from "@kineticui/ui"; export { Button };`, 13],
   ["Form: Button, Input, Select, Checkbox, Switch, Dialog, Toast", `export { Button, Input, Select, Checkbox, Switch, Dialog, DialogContent, toast, Toaster } from "@kineticui/ui";`, 105],
