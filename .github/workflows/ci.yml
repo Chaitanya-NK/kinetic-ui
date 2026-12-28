@@ -19,7 +19,7 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -56,7 +56,7 @@ jobs:
     steps:
       - uses: actions/checkout@v4
       # The repo's build scripts need Node 22; the starters are then created and built on each matrix version.
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: 22
           cache: npm
@@ -66,7 +66,7 @@ jobs:
         run: |
           mkdir -p /tmp/packs
           for p in core icons motion ui; do (cd packages/$p && npm pack --pack-destination /tmp/packs); done
-      - uses: actions/setup-node@v4
+      - uses: actions/setup-node@v7
         with:
           node-version: ${{ matrix.node }}
       - name: Create and build the Next.js starter
