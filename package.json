@@ -51,9 +51,9 @@
     "@jridgewell/remapping": "^2.3.5",
     "@playwright/test": "^1.63.0",
     "@resvg/resvg-js": "^2.6.2",
-    "esbuild": "^0.27.7",
+    "esbuild": "^0.28.2",
     "monocart-coverage-reports": "^3.3.3",
-    "tsup": "^8.5.0",
+    "tsup": "^9.0.0",
     "typescript": "~5.9.3"
   },
   "engines": {
