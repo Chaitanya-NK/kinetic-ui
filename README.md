@@ -232,6 +232,10 @@ The workflow refuses to publish if the tag doesn't match the package versions. I
 
 To publish from your machine instead: `npm login && npm run release`.
 
+## Contributing
+
+Fixes, docs, recipes, icons and components are welcome. [CONTRIBUTING.md](CONTRIBUTING.md) covers setup, the rules every component follows, and the checks a pull request needs.
+
 ## License
 
 MIT
