@@ -32,10 +32,19 @@ function Wheel({
 }) {
   const ref = React.useRef<HTMLDivElement>(null);
   const timer = React.useRef<ReturnType<typeof setTimeout>>(undefined);
+  // Where we are scrolling to ourselves. Scroll events on the way there aren't the user's choice.
+  const target = React.useRef<number | null>(null);
+  const mounted = React.useRef(false);
 
   React.useEffect(() => {
     const el = ref.current;
-    if (el && Math.round(el.scrollTop / ROW) !== index) el.scrollTo({ top: index * ROW, behavior: "smooth" });
+    if (!el) return;
+    if (Math.round(el.scrollTop / ROW) !== index) {
+      target.current = Math.min(index * ROW, el.scrollHeight - el.clientHeight);
+      const reduce = typeof window !== "undefined" && window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+      el.scrollTo({ top: index * ROW, behavior: mounted.current && !reduce ? "smooth" : "auto" });
+    }
+    mounted.current = true;
   }, [index]);
 
   return (
@@ -44,9 +53,16 @@ function Wheel({
       role="listbox"
       aria-label={label}
       tabIndex={0}
+      onWheel={() => (target.current = null)}
+      onTouchStart={() => (target.current = null)}
+      onPointerDown={() => (target.current = null)}
       onScroll={(e) => {
         clearTimeout(timer.current);
         const top = e.currentTarget.scrollTop;
+        if (target.current !== null) {
+          if (Math.abs(top - target.current) < 2) target.current = null;
+          return;
+        }
         timer.current = setTimeout(() => {
           const i = Math.max(0, Math.min(items.length - 1, Math.round(top / ROW)));
           if (i !== index) onIndex(i);
