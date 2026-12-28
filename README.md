@@ -1,8 +1,13 @@
 # Kinetic UI
 
+[![npm](https://img.shields.io/npm/v/@kineticui/ui?label=%40kineticui%2Fui&color=C6F432&labelColor=111113)](https://www.npmjs.com/package/@kineticui/ui)
+[![CI](https://github.com/Chaitanya-NK/kinetic-ui/actions/workflows/ci.yml/badge.svg)](https://github.com/Chaitanya-NK/kinetic-ui/actions/workflows/ci.yml)
+[![License: MIT](https://img.shields.io/badge/license-MIT-C6F432?labelColor=111113)](LICENSE)
+[![Docs](https://img.shields.io/badge/docs-kinetic--ui.chaitanya--nk.com-C6F432?labelColor=111113)](https://kinetic-ui.chaitanya-nk.com)
+
 Motion-first, accessible React components for **Tailwind CSS v4**. Works in any React 18 or 19 app: **Next.js**, **Vite**, **React Router**, **Astro** and more.
 
-Every component ships **two ways from one source**:
+Start a new app with `npm create @kineticui/app my-app`, or add Kinetic UI to an existing one. Every component ships **two ways from one source**:
 
 | | npm packages | Copy with the CLI |
 |---|---|---|
