@@ -29,7 +29,7 @@
     "@kineticui/motion": "^0.8.0",
     "@kineticui/ui": "^0.8.0",
     "motion": "^12.23.0",
-    "radix-ui": "^1.4.3"
+    "radix-ui": "^1.9.1"
   },
   "peerDependencies": {
     "react": ">=18",
