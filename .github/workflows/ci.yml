@@ -46,9 +46,10 @@ jobs:
         node: [20, 22]
     steps:
       - uses: actions/checkout@v4
+      # The repo's build scripts need Node 22; the starters are then created and built on each matrix version.
       - uses: actions/setup-node@v4
         with:
-          node-version: ${{ matrix.node }}
+          node-version: 22
           cache: npm
       - run: npm ci
       - run: npm run build:packages
@@ -56,6 +57,9 @@ jobs:
         run: |
           mkdir -p /tmp/packs
           for p in core icons motion ui; do (cd packages/$p && npm pack --pack-destination /tmp/packs); done
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
       - name: Create and build the Next.js starter
         run: |
           cd /tmp && node $GITHUB_WORKSPACE/packages/create-app/dist/index.js next-app --next --yes --local /tmp/packs
