@@ -1,12 +1,13 @@
 version: 2
 updates:
-  # Grouped so dependency updates arrive as one pull request a week, not dozens.
+  # Version updates are off (limit 0): dependencies are upgraded by hand. Security updates still arrive.
   - package-ecosystem: npm
     directory: /
     schedule:
       interval: weekly
       day: monday
-    open-pull-requests-limit: 5
+    # 0 = no routine version-update pull requests; security updates still open as needed.
+    open-pull-requests-limit: 0
     groups:
       dev-tooling:
         dependency-type: development
@@ -22,3 +23,4 @@ updates:
     directory: /
     schedule:
       interval: monthly
+    open-pull-requests-limit: 0
