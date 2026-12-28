@@ -45,7 +45,7 @@
   },
   "devDependencies": {
     "@emotion/react": "^11.14.0",
-    "@types/react": "^19.1.0",
+    "@types/react": "^19.3.4",
     "react": "^19.1.0"
   },
   "repository": {
