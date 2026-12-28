@@ -5,7 +5,7 @@ import { test } from "@playwright/test";
 import { components, prepare, settle } from "./pages";
 
 /**
- * Accessibility audit of every component demo, written to apps/docs/src/generated/a11y-audit.json
+ * Accessibility audit of every component demo, written to apps/docs/src/data/a11y-audit.json
  * for the /docs/accessibility page. Run with `npm run audit:a11y` against a docs build.
  * Per component: axe findings of every impact, interactive elements and how many have a name,
  * keyboard tab stops, and whether a behaviour test (tests/behaviour) covers it.
@@ -89,7 +89,7 @@ for (const name of components.filter((n) => !only || only.includes(n))) {
 }
 
 test.afterAll(() => {
-  const dir = join(process.cwd(), "apps/docs/src/generated");
+  const dir = join(process.cwd(), "apps/docs/src/data");
   const file = join(dir, "a11y-audit.json");
   mkdirSync(dir, { recursive: true });
   // AUDIT_ONLY=a,b re-audits some components and merges them into the existing report.

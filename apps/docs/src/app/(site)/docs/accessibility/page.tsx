@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ComponentsSidebar } from "@/components/components-sidebar";
-import audit from "@/generated/a11y-audit.json";
+import audit from "@/data/a11y-audit.json";
 
 export const metadata: Metadata = {
   title: "Accessibility",

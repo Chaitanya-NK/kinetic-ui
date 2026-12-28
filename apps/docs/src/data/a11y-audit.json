@@ -1,0 +1,3718 @@
+{
+ "generated": "2026-12-28",
+ "results": [
+  {
+   "name": "accordion",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "action-sheet",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "activity-feed",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "address-autocomplete",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "affix",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "agent-plan",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "ai-chat",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "alert",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "alert-dialog",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "angle-slider",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "animated-beam",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "announcement-banner",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 1,
+    "minor": 0,
+    "rules": [
+     "landmark-unique"
+    ]
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "artifact-panel",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 9,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "audio-player",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "audio-recorder",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "aurora-background",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "autocomplete",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "avatar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "avatar-uploader",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "back-to-top",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "backgrounds",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "badge",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "bar-list",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "before-after",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "blur-text",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "border-beam",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "bottom-tab-bar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "breadcrumb",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 1,
+    "minor": 0,
+    "rules": [
+     "landmark-unique"
+    ]
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "bulk-action-bar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 12,
+   "unnamed": [],
+   "tabStops": 12,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "burger",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "button",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 11,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "button-group",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 9,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "calendar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "candlestick-chart",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "card",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "card-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "carousel",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 8,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "cascader",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "changelog",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "charts",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "chat-contact",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": false,
+   "behaviourTested": false
+  },
+  {
+   "name": "chat-message",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 9,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "checkbox",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "chip",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 11,
+   "unnamed": [],
+   "tabStops": 11,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "citations",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "code-block",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "code-editor",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "collapsible",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "color-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "color-picker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 12,
+   "unnamed": [],
+   "tabStops": 12,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "color-swatch",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 9,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "color-wheel",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "column-chooser",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 15,
+   "unnamed": [],
+   "tabStops": 14,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "combobox",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "command-bar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 8,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "command-palette",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "comment-pin",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "comment-thread",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 14,
+   "unnamed": [],
+   "tabStops": 13,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "compose-form",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 10,
+   "unnamed": [],
+   "tabStops": 10,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "confetti",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "contact-methods",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 8,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "contact-widget",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "context-menu",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "context-meter",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "conversation",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "cookie-consent",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "copy-button",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "countdown",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "currency-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "data-cells",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 34,
+   "unnamed": [],
+   "tabStops": 34,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "data-list",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "data-table",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 26,
+   "unnamed": [],
+   "tabStops": 25,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "date-time-picker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "device-mockup",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "dialog",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "diff-viewer",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "dock",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "download-trigger",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "dropdown-menu",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "dynamic-island",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "emoji-picker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 84,
+   "unnamed": [],
+   "tabStops": 40,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "feature-voting",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 11,
+   "unnamed": [],
+   "tabStops": 11,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "fieldset",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "file-dropzone",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "file-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "file-preview",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "filter-builder",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 17,
+   "unnamed": [],
+   "tabStops": 17,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "floating-window",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "focus-trap",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "font-picker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 23,
+   "unnamed": [],
+   "tabStops": 23,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "form",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "gantt",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "gauge",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "globe",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "gradient-picker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 15,
+   "unnamed": [],
+   "tabStops": 14,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "gradient-text",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "gravity-box",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "heatmap",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "holo-card",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "hover-card",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "image",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "image-cropper",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "indicator",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "infinite-scroll",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 8,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": false,
+   "behaviourTested": false
+  },
+  {
+   "name": "inline-edit",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "invoice-preview",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "json-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "json-viewer",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "kanban",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 11,
+   "unnamed": [],
+   "tabStops": 11,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "kinetic-type",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "layout",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "leaderboard",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "lightbox",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "liquid-glass",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "live-cursors",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "loading-overlay",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "locale-provider",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 17,
+   "unnamed": [],
+   "tabStops": 17,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "log-viewer",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "mac-window",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "magnetic",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "markdown-editor",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 21,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "marquee",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "mask-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "masonry",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "mega-menu",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "mention-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "menubar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "message-branch",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "meteors",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "mobile-menu",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "model-selector",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "month-calendar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 13,
+   "unnamed": [],
+   "tabStops": 13,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "mood-picker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "morph-surface",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": false,
+   "behaviourTested": false
+  },
+  {
+   "name": "navbar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "node-editor",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "notification-center",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "nps",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 12,
+   "unnamed": [],
+   "tabStops": 12,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "number-formatter",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "number-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "number-ticker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "onboarding-checklist",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 10,
+   "unnamed": [],
+   "tabStops": 10,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "orbiting-circles",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "org-chart",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 14,
+   "unnamed": [],
+   "tabStops": 14,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "otp-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "overflow-list",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "overflow-tabs",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 10,
+   "unnamed": [],
+   "tabStops": 10,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "page-header",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 8,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "pagination",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "parallax",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "particles",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "passkey-login",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "password-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "persona",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "phone-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": false,
+   "behaviourTested": false
+  },
+  {
+   "name": "popover",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "presence",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "profile-hover-card",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "progress",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "progress-steps",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "prompt-box",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "pull-to-refresh",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "qr-code",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "radar-chart",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "radio-group",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "rating",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "rating-summary",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "receipt-printer",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "relative-date-range",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 8,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "resizable",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "reviews",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 9,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "rich-text-editor",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 12,
+   "unnamed": [],
+   "tabStops": 13,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "rotating-words",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "sankey-chart",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "scatter-chart",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "scroll-area",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "scroll-reveal",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "scroll-showcase",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "scroller",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 14,
+   "unnamed": [],
+   "tabStops": 14,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "search-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "select",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "share-sheet",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "shiny-text",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "shortcut-overlay",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "sidebar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 7,
+   "unnamed": [],
+   "tabStops": 7,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "signature-pad",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "skeletons",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "slider",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "social-icons",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "sortable-list",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "speed-dial",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "spinner",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "split-compare",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": false,
+   "behaviourTested": false
+  },
+  {
+   "name": "spoiler",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "spotlight-card",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "stat-card",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "stepper",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "stories",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": false,
+   "behaviourTested": false
+  },
+  {
+   "name": "swipe-actions",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 16,
+   "unnamed": [],
+   "tabStops": 16,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "swipe-card-stack",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "switch",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "table",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "table-of-contents",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "tabs",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "tag-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "terminal-contact",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 18,
+   "unnamed": [],
+   "tabStops": 9,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "text-scramble",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "theme-icon",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "theme-ripple",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 5,
+   "unnamed": [],
+   "tabStops": 5,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "theme-switch",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "thinking-block",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "ticket",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "tilt-card",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "time-picker",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "time-range-slider",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "timeline",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "toast",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 8,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "toggle",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "toggle-group",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "tool-call",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "toolbar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "tooltip",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "top-loader",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "tour",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "transfer-list",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 12,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "tree-select",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 2,
+   "unnamed": [],
+   "tabStops": 2,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "tree-view",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": true
+  },
+  {
+   "name": "treemap",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 1,
+    "rules": [
+     "aria-allowed-role"
+    ]
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "typewriter",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "typing-indicator",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "typography",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 1,
+    "minor": 0,
+    "rules": [
+     "heading-order"
+    ]
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "ui-sounds",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 11,
+   "unnamed": [],
+   "tabStops": 11,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "upload-queue",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "uptime-bars",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "usage-meter",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "vcard",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 13,
+   "unnamed": [],
+   "tabStops": 13,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "version-history",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 14,
+   "unnamed": [],
+   "tabStops": 14,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "video-player",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 10,
+   "unnamed": [],
+   "tabStops": 10,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "virtual-list",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 6,
+   "unnamed": [],
+   "tabStops": 6,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "visually-hidden",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 4,
+   "unnamed": [],
+   "tabStops": 4,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "voice-input",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "voice-orb",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 3,
+   "unnamed": [],
+   "tabStops": 3,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "web-preview",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 10,
+   "unnamed": [],
+   "tabStops": 8,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "week-calendar",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 88,
+   "unnamed": [],
+   "tabStops": 40,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "whats-new",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 1,
+   "unnamed": [],
+   "tabStops": 1,
+   "focusVisible": true,
+   "behaviourTested": false
+  },
+  {
+   "name": "world-map",
+   "axe": {
+    "critical": 0,
+    "serious": 0,
+    "moderate": 0,
+    "minor": 0,
+    "rules": []
+   },
+   "interactive": 0,
+   "unnamed": [],
+   "tabStops": 0,
+   "focusVisible": true,
+   "behaviourTested": false
+  }
+ ]
+}
