@@ -6,7 +6,8 @@ Thanks for helping. Bug reports, fixes, docs, recipes, icons and new components 
 
 - **Bugs:** open an issue with the component, what you did, what you expected and what happened. A link to a CodeSandbox or a short code sample helps a lot.
 - **Small fixes** (typos, a wrong prop type, a broken link): send a pull request straight away.
-- **New components or bigger changes:** open an issue first so we can agree on the API before you build it. Check the open issues in case it is already planned.
+- **New components or bigger changes:** open an issue first (there's a "New component proposal" form) so we can agree on the API before you build it. Check the [roadmap](https://github.com/Chaitanya-NK/kinetic-ui/wiki/Roadmap) and the open issues in case it is already planned or someone is on it.
+- **Claiming work:** comment on the issue to say you're taking it, and a maintainer will assign it to you. Issues labelled `good first issue` are a good place to start; `help wanted` means we'd welcome a pull request. If an assigned issue has had no activity for two weeks, it's open again.
 
 ## Set up
 
@@ -85,6 +86,8 @@ npm run coverage                         # line coverage per package from the br
 
 ## Pull requests
 
+`main` is protected: changes land through pull requests that pass CI (build, types, unit tests, accessibility, keyboard behaviour, reduced motion, visual snapshots and both starters) and are approved by a code owner, with every review conversation resolved.
+
 - Keep a pull request to one change. Say what it changes and why, and add a screenshot or short clip for anything visual.
 - For anything users will notice, add a line to `CHANGELOG.md` under an **Unreleased** heading at the top (create it if it isn't there).
 - Don't change version numbers; that happens at release time.
@@ -94,9 +97,9 @@ npm run coverage                         # line coverage per package from the br
 
 Maintainers release all packages together with one version number: `npm run version:set <version>`, a changelog entry, and a `v<version>` tag, which runs the release workflow. `npm run archive:api -- v<version>` adds the release to the API version switcher on component pages.
 
-## Code of conduct
+## Code of conduct and security
 
-Be kind and assume good intent. Harassment or personal attacks aren't welcome in issues, pull requests or anywhere else in the project.
+Everyone taking part follows the [code of conduct](CODE_OF_CONDUCT.md). Please report vulnerabilities privately, as [SECURITY.md](SECURITY.md) describes, not in an issue.
 
 ## License
 

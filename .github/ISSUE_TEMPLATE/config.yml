@@ -1,0 +1,11 @@
+blank_issues_enabled: false
+contact_links:
+  - name: Questions and ideas
+    url: https://github.com/Chaitanya-NK/kinetic-ui/discussions
+    about: Ask how to do something, or float an idea before it becomes an issue.
+  - name: Documentation
+    url: https://kinetic-ui.chaitanya-nk.com/docs
+    about: Guides, recipes and the API reference for every component.
+  - name: Report a security problem
+    url: https://github.com/Chaitanya-NK/kinetic-ui/security/advisories/new
+    about: Please report vulnerabilities privately, not in a public issue.

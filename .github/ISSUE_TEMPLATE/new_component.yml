@@ -1,0 +1,41 @@
+name: New component proposal
+description: Propose a component that isn't in Kinetic UI yet. Agree the API here before building it.
+labels: ["component", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Check the [roadmap](https://github.com/Chaitanya-NK/kinetic-ui/wiki/Roadmap) and [all components](https://kinetic-ui.chaitanya-nk.com/components) first, so we don't build the same thing twice.
+  - type: input
+    id: name
+    attributes:
+      label: Component name
+      placeholder: "Signature pad"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: What is it for?
+      description: Where would people use it? Links to the same component in other libraries help.
+    validations:
+      required: true
+  - type: textarea
+    id: api
+    attributes:
+      label: Proposed API
+      description: Props, parts, controlled and uncontrolled use.
+      render: tsx
+    validations:
+      required: true
+  - type: textarea
+    id: a11y
+    attributes:
+      label: Keyboard and accessibility
+      description: Which WAI-ARIA pattern applies, and which keys does it use?
+  - type: checkboxes
+    id: build
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to build this myself

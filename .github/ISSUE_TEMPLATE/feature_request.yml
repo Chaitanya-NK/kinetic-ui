@@ -1,0 +1,26 @@
+name: Feature or improvement
+description: A new prop, behaviour, block, template or docs improvement.
+labels: ["enhancement", "needs triage"]
+body:
+  - type: markdown
+    attributes:
+      value: Check the [roadmap](https://github.com/Chaitanya-NK/kinetic-ui/wiki/Roadmap) first; it may already be planned.
+  - type: textarea
+    id: problem
+    attributes:
+      label: What are you trying to do?
+      description: The problem, not the solution. What's hard or missing today?
+    validations:
+      required: true
+  - type: textarea
+    id: proposal
+    attributes:
+      label: What would you like?
+      description: The API you'd expect, with a code sample if you can.
+      render: tsx
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Contributing
+      options:
+        - label: I'd like to build this myself (we'll agree the API here first)
