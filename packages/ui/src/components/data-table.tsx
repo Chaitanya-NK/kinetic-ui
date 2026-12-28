@@ -667,8 +667,19 @@ export function DataTable<T>({
                     <tr
                       key={id}
                       onClick={onRowClick ? () => onRowClick(row) : undefined}
+                      tabIndex={onRowClick ? 0 : undefined}
+                      onKeyDown={
+                        onRowClick
+                          ? (e) => {
+                              if (e.key === "Enter" && e.target === e.currentTarget) {
+                                e.preventDefault();
+                                onRowClick(row);
+                              }
+                            }
+                          : undefined
+                      }
                       data-selected={isSel || undefined}
-                      className={cn("group transition-colors hover:bg-surface-raised data-[selected]:bg-accent-soft/50", onRowClick && "cursor-pointer")}
+                      className={cn("group transition-colors hover:bg-surface-raised data-[selected]:bg-accent-soft/50", onRowClick && "cursor-pointer outline-none focus-visible:bg-surface-raised focus-visible:shadow-[inset_2px_0_0_var(--color-accent)]")}
                     >
                       {selectable ? (
                         <td className={cn("border-b border-border px-4 py-3", left.length > 0 && cn("sticky left-0 z-[1]", pinnedCellBg))}>

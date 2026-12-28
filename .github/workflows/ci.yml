@@ -36,7 +36,7 @@ jobs:
           git diff --exit-code --stat -- packages/icons/src skills figma apps/docs/public/kinetic-ui-skill.zip apps/docs/public/kinetic-ui-figma-kit.zip
       - run: npm run build -w docs
 
-  # Accessibility (axe, WCAG 2.1 AA) and visual snapshots of every demo, block and template.
+  # Accessibility (axe, WCAG 2.1 AA), keyboard behaviour, and visual snapshots of every demo, block and template.
   # Runs in Playwright's own image so screenshots match the committed baselines pixel for pixel.
   e2e:
     runs-on: ubuntu-latest
@@ -50,6 +50,9 @@ jobs:
       - run: npm run build -w docs
       - name: Accessibility
         run: npx playwright test --project=a11y
+      - name: Keyboard and focus behaviour
+        if: ${{ !cancelled() }}
+        run: npx playwright test --project=behaviour
       - name: Visual snapshots
         if: ${{ !cancelled() }}
         run: npx playwright test --project=visual

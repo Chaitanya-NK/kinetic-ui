@@ -105,17 +105,35 @@ export type SegmentedControlProps = {
 export function SegmentedControl({ options, value, defaultValue, onValueChange, className, ...rest }: SegmentedControlProps) {
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const id = React.useId();
+  const refs = React.useRef<(HTMLButtonElement | null)[]>([]);
+  const index = Math.max(0, options.findIndex((o) => o.value === current));
+  // Radio-group keyboard pattern: one tab stop; arrows move and select, wrapping at the ends.
+  const onKeyDown = (e: React.KeyboardEvent) => {
+    const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
+    let next: number | undefined;
+    if (e.key in keys) next = (index + keys[e.key]! + options.length) % options.length;
+    else if (e.key === "Home") next = 0;
+    else if (e.key === "End") next = options.length - 1;
+    if (next === undefined) return;
+    e.preventDefault();
+    setCurrent(options[next]!.value);
+    refs.current[next]?.focus();
+  };
   return (
-    <div role="radiogroup" aria-label={rest["aria-label"]} className={cn("inline-flex rounded-xl border border-border bg-background p-1", className)}>
-      {options.map((o) => {
+    <div role="radiogroup" aria-label={rest["aria-label"]} onKeyDown={onKeyDown} className={cn("inline-flex rounded-xl border border-border bg-background p-1", className)}>
+      {options.map((o, i) => {
         const active = o.value === current;
         return (
           <button
             key={o.value}
+            ref={(el) => {
+              refs.current[i] = el;
+            }}
             type="button"
             role="radio"
             aria-checked={active}
             aria-label={o.ariaLabel}
+            tabIndex={i === index ? 0 : -1}
             onClick={() => setCurrent(o.value)}
             className={cn(
               "relative flex-1 rounded-lg px-3.5 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground",

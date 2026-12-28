@@ -37,6 +37,9 @@ export function CommandPalette({
 }: CommandPaletteProps) {
   const [internal, setInternal] = React.useState(false);
   const open = controlled ?? internal;
+  // Remember what had focus when the palette opened (a button, or anything for the hotkey) and return to it.
+  const returnTo = React.useRef<HTMLElement | null>(null);
+  if (open && !returnTo.current && typeof document !== "undefined") returnTo.current = document.activeElement as HTMLElement | null;
   const setOpen = React.useCallback(
     (v: boolean) => {
       if (controlled === undefined) setInternal(v);
@@ -72,6 +75,14 @@ export function CommandPalette({
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-[kn-fade_0.15s_ease-out]" />
         <DialogPrimitive.Content
           aria-label="Command palette"
+          onCloseAutoFocus={(e) => {
+            const el = returnTo.current;
+            returnTo.current = null;
+            if (el && el !== document.body && el.isConnected) {
+              e.preventDefault();
+              el.focus();
+            }
+          }}
           className="fixed left-1/2 top-[15vh] z-50 w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[20px] border border-border-strong bg-surface-raised shadow-overlay data-[state=open]:animate-[kn-pop_0.2s_var(--ease-kn-out)] focus:outline-none"
         >
           <DialogPrimitive.Title className="sr-only">Command palette</DialogPrimitive.Title>

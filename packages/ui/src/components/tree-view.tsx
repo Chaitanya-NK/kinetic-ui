@@ -18,7 +18,7 @@ export type TreeViewProps = {
 /** File-tree style hierarchy with keyboard navigation (arrows, Home/End, Enter). */
 export function TreeView({ data, selected, onSelect, defaultExpanded = [], className }: TreeViewProps) {
   const [expanded, setExpanded] = React.useState<Set<string>>(() => new Set(defaultExpanded));
-  const [focus, setFocus] = React.useState<string | undefined>(selected ?? data[0]?.id);
+  const [focus, setFocus] = React.useState<string | undefined>(selected || data[0]?.id);
   const ref = React.useRef<HTMLUListElement>(null);
 
   const flat: { node: TreeNode; depth: number; parent?: string }[] = [];
@@ -28,6 +28,8 @@ export function TreeView({ data, selected, onSelect, defaultExpanded = [], class
       if (n.children && expanded.has(n.id)) walk(n.children, depth + 1, n.id);
     });
   walk(data, 0);
+  // The tab stop must be a visible item: fall back to the first one if the focused id is hidden or unknown.
+  const tabStop = flat.some((f) => f.node.id === focus) ? focus : flat[0]?.node.id;
 
   const toggle = (id: string) =>
     setExpanded((s) => {
@@ -44,7 +46,7 @@ export function TreeView({ data, selected, onSelect, defaultExpanded = [], class
   };
 
   const onKey = (e: React.KeyboardEvent) => {
-    const i = flat.findIndex((f) => f.node.id === focus);
+    const i = flat.findIndex((f) => f.node.id === tabStop);
     const cur = flat[i];
     if (!cur) return;
     const hasKids = !!cur.node.children?.length;
@@ -69,15 +71,24 @@ export function TreeView({ data, selected, onSelect, defaultExpanded = [], class
       const kids = !!n.children?.length;
       const open = expanded.has(n.id);
       return (
-        <li key={n.id} role="treeitem" aria-expanded={kids ? open : undefined} aria-selected={selected === n.id} className="outline-none">
+        <li
+          key={n.id}
+          role="treeitem"
+          aria-expanded={kids ? open : undefined}
+          aria-selected={selected === n.id}
+          aria-level={depth + 1}
+          data-id={n.id}
+          tabIndex={tabStop === n.id ? 0 : -1}
+          onFocus={(e) => {
+            if (e.target === e.currentTarget) setFocus(n.id);
+          }}
+          className="group/ti outline-none"
+        >
           <div
-            data-id={n.id}
-            tabIndex={focus === n.id ? 0 : -1}
-            onFocus={() => setFocus(n.id)}
             onClick={() => (kids ? toggle(n.id) : onSelect?.(n))}
             style={{ paddingLeft: 8 + depth * 16 }}
             className={cn(
-              "flex h-8 cursor-pointer items-center gap-1.5 rounded-lg pr-2 text-sm outline-none focus-visible:ring-2 focus-visible:ring-accent",
+              "flex h-8 cursor-pointer items-center gap-1.5 rounded-lg pr-2 text-sm outline-none group-focus-visible/ti:ring-2 group-focus-visible/ti:ring-accent",
               selected === n.id ? "bg-accent-soft text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground",
             )}
           >
@@ -88,7 +99,7 @@ export function TreeView({ data, selected, onSelect, defaultExpanded = [], class
           </div>
           <AnimatePresence initial={false}>
             {kids && open ? (
-              <motion.ul role="group" initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.18 }} className="overflow-hidden">
+              <motion.ul role="group" onFocus={(e) => e.stopPropagation()} initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.18 }} className="overflow-hidden">
                 {render(n.children!, depth + 1)}
               </motion.ul>
             ) : null}

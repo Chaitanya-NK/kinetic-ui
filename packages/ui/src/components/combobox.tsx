@@ -67,6 +67,8 @@ export function Combobox(props: ComboboxProps) {
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger
         disabled={disabled}
+        role="combobox"
+        aria-label={props["aria-label"]}
         className={cn(
           "flex min-h-11 w-full items-center gap-2 rounded-xl border border-border bg-background px-2 py-1.5 text-left text-sm outline-none transition-[border-color,box-shadow]",
           "focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent disabled:opacity-50",
@@ -74,7 +76,6 @@ export function Combobox(props: ComboboxProps) {
         )}
       >
         <span className="flex min-w-0 flex-1 flex-wrap items-center gap-1.5 px-1.5">
-          {props["aria-label"] ? <span className="sr-only">{`${props["aria-label"]}: `}</span> : null}
           {selected.length === 0 ? <span className="text-subtle">{placeholder}</span> : null}
           {props.multiple
             ? selected.map((v) => (
@@ -111,6 +112,7 @@ export function Combobox(props: ComboboxProps) {
               value={query}
               onValueChange={setQuery}
               placeholder={searchPlaceholder}
+              aria-label={searchPlaceholder}
               className="h-11 w-full border-b border-border bg-transparent px-3.5 text-sm text-foreground outline-none placeholder:text-subtle"
             />
             <Command.List className="max-h-64 overflow-y-auto p-1.5">

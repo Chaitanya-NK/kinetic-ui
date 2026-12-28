@@ -23,6 +23,13 @@ type CalendarBase = {
   className?: string;
 };
 
+/** Same day of the month `n` months away, clamped to the month's last day (31 Jan + 1 month = 28/29 Feb). */
+function addMonths(d: Date, n: number) {
+  const first = new Date(d.getFullYear(), d.getMonth() + n, 1);
+  const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+  return new Date(first.getFullYear(), first.getMonth(), Math.min(d.getDate(), last));
+}
+
 export type CalendarProps =
   | (CalendarBase & { mode?: "single"; selected?: Date; onSelect?: (date: Date) => void })
   | (CalendarBase & { mode: "range"; selected?: DateRange; onSelect?: (range: DateRange) => void });
@@ -37,7 +44,10 @@ export function Calendar(props: CalendarProps) {
   const mounted = useMounted();
   const initial = explicit ?? new Date(2000, 0, 1);
   const [month, setMonth] = React.useState(new Date(initial.getFullYear(), initial.getMonth(), 1));
-  const [focus, setFocus] = React.useState<Date>(startOfDay(initial));
+  const picked = props.mode === "range" ? props.selected?.from : props.selected;
+  const [focus, setFocus] = React.useState<Date>(() =>
+    startOfDay(picked && picked.getFullYear() === initial.getFullYear() && picked.getMonth() === initial.getMonth() ? picked : initial),
+  );
   const [hover, setHover] = React.useState<Date>();
   const gridRef = React.useRef<HTMLDivElement>(null);
   const today = mounted ? startOfDay(new Date()) : undefined;
@@ -73,9 +83,12 @@ export function Calendar(props: CalendarProps) {
 
   const moveFocus = (d: Date) => {
     setFocus(d);
-    if (d.getMonth() !== month.getMonth()) setMonth(new Date(d.getFullYear(), d.getMonth(), 1));
+    if (d.getMonth() !== month.getMonth() || d.getFullYear() !== month.getFullYear()) setMonth(new Date(d.getFullYear(), d.getMonth(), 1));
     requestAnimationFrame(() => gridRef.current?.querySelector<HTMLButtonElement>('[data-focus="true"]')?.focus());
   };
+
+  // After the month buttons move the view, keep one tab stop in the grid: the focused day if shown, else the 1st.
+  const focusVisible = focus.getMonth() === month.getMonth() && focus.getFullYear() === month.getFullYear();
 
   const inRange = (d: Date) => {
     if (!range?.from) return false;
@@ -98,7 +111,7 @@ export function Calendar(props: CalendarProps) {
           <ChevronRightIcon size={16} />
         </button>
       </div>
-      <div role="grid" ref={gridRef} className="grid grid-cols-7 gap-y-1 text-center text-sm" onPointerLeave={() => setHover(undefined)}>
+      <div role="grid" aria-label={new Intl.DateTimeFormat(locale, { month: "long", year: "numeric" }).format(month)} ref={gridRef} className="grid grid-cols-7 gap-y-1 text-center text-sm" onPointerLeave={() => setHover(undefined)}>
         {/* Rows use display:contents so the 7-column grid layout is untouched while assistive tech sees a proper grid. */}
         <div role="row" className="contents">
           {weekdays.map((w) => (
@@ -114,7 +127,7 @@ export function Calendar(props: CalendarProps) {
           const edge = range && (sameDay(d, range.from) || sameDay(d, range.to));
           // Edges win: a range ending at 23:59 would otherwise make its last day both edge and middle.
           const mid = range && !edge && inRange(d);
-          const isFocus = sameDay(d, focus);
+          const isFocus = focusVisible ? sameDay(d, focus) : sameDay(d, month);
           return (
             <span key={d.toISOString()} role="gridcell" aria-selected={selectedSingle || edge || mid || undefined} className={cn("flex justify-center", mid && "bg-accent-soft")}>
               <button
@@ -129,10 +142,19 @@ export function Calendar(props: CalendarProps) {
                 }}
                 onPointerEnter={() => setHover(d)}
                 onKeyDown={(e) => {
+                  // WAI-ARIA date grid keys: arrows by day/week, Home/End to the week's ends,
+                  // PageUp/PageDown by month, with Shift by year.
                   const map: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
+                  const col = (d.getDay() - weekStartsOn + 7) % 7;
                   if (map[e.key] !== undefined) {
                     e.preventDefault();
                     moveFocus(addDays(d, map[e.key]!));
+                  } else if (e.key === "Home" || e.key === "End") {
+                    e.preventDefault();
+                    moveFocus(addDays(d, e.key === "Home" ? -col : 6 - col));
+                  } else if (e.key === "PageUp" || e.key === "PageDown") {
+                    e.preventDefault();
+                    moveFocus(addMonths(d, (e.key === "PageUp" ? -1 : 1) * (e.shiftKey ? 12 : 1)));
                   } else if (e.key === "Enter" || e.key === " ") {
                     e.preventDefault();
                     choose(d);
