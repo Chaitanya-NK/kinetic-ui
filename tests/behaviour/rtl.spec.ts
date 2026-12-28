@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../coverage";
 import { go, out } from "./helpers";
 
 // In right-to-left layouts the arrow keys follow what the user sees: ArrowLeft moves forward.

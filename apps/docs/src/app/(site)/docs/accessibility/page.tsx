@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { ComponentsSidebar } from "@/components/components-sidebar";
 import audit from "@/data/a11y-audit.json";
+import coverage from "@/data/coverage.json";
 
 export const metadata: Metadata = {
   title: "Accessibility",
@@ -80,6 +81,27 @@ export default function AccessibilityPage() {
           works, and see <Link href="/docs/i18n" className="text-foreground underline underline-offset-4">Languages &amp; RTL</Link> for <code className="font-mono text-foreground">lang</code> and{" "}
           <code className="font-mono text-foreground">dir</code>.
         </p>
+
+        <H2 id="coverage">Test coverage</H2>
+        <p>
+          Lines of each package&apos;s source run by the keyboard and accessibility tests, measured in the browser (<code className="font-mono text-foreground">npm run coverage</code>, {coverage.generated}). CI fails if{" "}
+          <code className="font-mono text-foreground">@kineticui/ui</code> drops below 70%.
+        </p>
+        <div className="grid gap-3 sm:grid-cols-3">
+          {Object.entries(coverage.packages as Record<string, { covered: number; total: number }>).map(([pkg, c]) => {
+            const pct = (100 * c.covered) / c.total;
+            return (
+              <div key={pkg} className="flex flex-col gap-2 rounded-2xl border border-border p-4">
+                <span className="font-mono text-xs text-subtle">@kineticui/{pkg}</span>
+                <span className="font-display text-3xl font-semibold text-foreground">{pct.toFixed(1)}%</span>
+                <div className="h-1.5 overflow-hidden rounded-full bg-surface-overlay" role="img" aria-label={`${pct.toFixed(0)} percent of lines covered`}>
+                  <div className="h-full rounded-full bg-accent" style={{ width: `${pct}%` }} />
+                </div>
+                <span className="text-xs">{c.covered.toLocaleString("en-US")} of {c.total.toLocaleString("en-US")} lines</span>
+              </div>
+            );
+          })}
+        </div>
 
         <H2 id="report">Per-component report</H2>
         <p>

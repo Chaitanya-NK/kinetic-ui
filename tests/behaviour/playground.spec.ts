@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../coverage";
 
 // The props playground on component pages: it renders, controls change the preview, and the code follows.
 const sample = ["button", "badge", "select", "data-table", "dialog", "tabs", "charts", "calendar", "accordion", "locale-provider", "kanban", "blur-text"];

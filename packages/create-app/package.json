@@ -1,6 +1,6 @@
 {
   "name": "@kineticui/create-app",
-  "version": "0.7.0",
+  "version": "0.8.0",
   "description": "Start a Next.js or Vite app with Kinetic UI set up: `npm create @kineticui/app`.",
   "license": "MIT",
   "type": "module",
@@ -24,7 +24,15 @@
   "engines": {
     "node": ">=20"
   },
-  "keywords": ["kinetic-ui", "create", "starter", "react", "nextjs", "vite", "tailwindcss"],
+  "keywords": [
+    "kinetic-ui",
+    "create",
+    "starter",
+    "react",
+    "nextjs",
+    "vite",
+    "tailwindcss"
+  ],
   "repository": {
     "type": "git",
     "url": "git+https://github.com/Chaitanya-NK/kinetic-ui.git",

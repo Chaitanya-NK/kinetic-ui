@@ -1,4 +1,4 @@
-import { expect, test } from "@playwright/test";
+import { expect, test } from "../coverage";
 import AxeBuilder from "@axe-core/playwright";
 import { blocks, components, docsPages, prepare, revealAll, settle, templates } from "./pages";
 

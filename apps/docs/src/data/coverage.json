@@ -1,0 +1,20 @@
+{
+  "generated": "2026-12-28",
+  "packages": {
+    "core": {
+      "covered": 387,
+      "total": 431,
+      "files": 7
+    },
+    "motion": {
+      "covered": 1447,
+      "total": 1771,
+      "files": 28
+    },
+    "ui": {
+      "covered": 18830,
+      "total": 24986,
+      "files": 221
+    }
+  }
+}

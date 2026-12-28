@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../coverage";
 
 const open = async (page: import("@playwright/test").Page) => {
   await page.goto("/docs");

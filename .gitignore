@@ -19,3 +19,4 @@ apps/docs/public/llms-full.txt
 # Playwright
 /test-results/
 /playwright-report/
+coverage/

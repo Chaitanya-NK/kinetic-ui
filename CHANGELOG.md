@@ -2,6 +2,23 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`, `create-app`) share one version number.
 
+## [0.8.0] - 2026-12-28
+
+### Added
+- `npm create @kineticui/app`: a new package, `@kineticui/create-app`, that sets up a Next.js or Vite app with Kinetic UI, Tailwind CSS v4, ThemeProvider, LocaleProvider, Toaster, the Kinetic fonts and `.mcp.json`, optionally starting from one of the 7 templates. Works with npm, pnpm, yarn and bun on Node 20 and later.
+- Props playground on 245 component pages: controls generated from each component's prop types (switches, segmented controls, selects, numbers, text), a live preview, and the matching code to copy. Reset returns to the defaults.
+- Recipes: ten complete, one-file patterns with live demos at /docs/recipes (a validated form, a settings page, sign-in, a data table backed by an API, theme and accent toggle, a command menu, delete with undo, a multi-step form, file upload with progress, confirming destructive actions).
+- Migration guides from shadcn/ui, MUI and Mantine: a component map, prop changes, theme tokens and a worked example for each.
+- API reference version switcher: see any component's props as of any release since 0.1.0, with props that changed or were removed later marked, and a version history of props added, changed and removed alongside the changelog lines about it.
+- Site search covers every prop (jumping to its row in the API reference), every icon, the recipes and the guides.
+- `CommandPalette`: `onQueryChange` and `filter={false}` to show your own results (a large index or a server search), and `description` on items for a second line.
+- CONTRIBUTING.md: setup, repo layout, adding a component, the rules every component follows, and the checks.
+- CI: the starters are created and built on Node 20 and 22, and a coverage job measures line coverage of each package's source from the browser tests (`npm run coverage`): `@kineticui/ui` 75.4%, `motion` 81.7%, `core` 89.8%. CI fails if `ui` drops below 70%.
+
+### Fixed
+- TimePicker: no longer selects a value half way through scrolling a wheel into place, which could happen on slow devices.
+- Select uses its placeholder as its accessible name when it has no label, and Combobox does the same.
+
 ## [0.7.0] - 2026-12-28
 
 ### Added

@@ -11,6 +11,9 @@ const baseURL = process.env.BASE_URL ?? `http://localhost:${port}`;
 
 export default defineConfig({
   testDir: "tests/e2e",
+  // npm run coverage: COVERAGE=1 records browser coverage (tests/coverage.ts) and writes coverage/ at the end.
+  globalSetup: "./tests/coverage-setup.ts",
+  globalTeardown: "./tests/coverage-teardown.ts",
   snapshotPathTemplate: "{testDir}/__screenshots__/{arg}{ext}",
   fullyParallel: true,
   workers: process.env.CI ? 4 : undefined,

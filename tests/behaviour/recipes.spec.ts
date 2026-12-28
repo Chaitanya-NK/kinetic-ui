@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../coverage";
 
 const demo = (page: import("@playwright/test").Page) => page.locator("[data-recipe-demo]");
 

@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../coverage";
 import { go, out } from "./helpers";
 
 // LocaleProvider: built-in strings, date and time formats, and direction follow the locale.

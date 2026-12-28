@@ -1,4 +1,4 @@
-import { test, expect } from "@playwright/test";
+import { test, expect } from "../coverage";
 
 test("API reference: switch to an older version", async ({ page }) => {
   await page.goto("/components/data-table");

@@ -1,7 +1,7 @@
 {
   "name": "kinetic-ui-monorepo",
   "private": true,
-  "description": "Kinetic UI \u2014 motion-first React components. npm packages + copy-paste registry from one source.",
+  "description": "Kinetic UI — motion-first React components. npm packages + copy-paste registry from one source.",
   "license": "MIT",
   "workspaces": [
     "packages/core",
@@ -37,7 +37,8 @@
     "check:icons": "node scripts/check-icon-originality.mjs",
     "icons": "python3 scripts/icons/build.py",
     "brands": "node scripts/icons/build-brands.mjs",
-    "archive:api": "node scripts/gen-api-archive.mjs"
+    "archive:api": "node scripts/gen-api-archive.mjs",
+    "coverage": "KN_COVERAGE=1 npm run build -w docs && node scripts/coverage.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
@@ -47,9 +48,11 @@
     "@iconify-json/lucide": "^1.2.169",
     "@iconify-json/simple-icons": "^1.2.107",
     "@iconify-json/tabler": "^1.2.54",
+    "@jridgewell/remapping": "^2.3.5",
     "@playwright/test": "^1.63.0",
     "@resvg/resvg-js": "^2.6.2",
     "esbuild": "^0.27.7",
+    "monocart-coverage-reports": "^3.3.3",
     "tsup": "^8.5.0",
     "typescript": "~5.9.3"
   },

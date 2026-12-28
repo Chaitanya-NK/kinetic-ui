@@ -1,4 +1,4 @@
-import { expect, test, type Page } from "@playwright/test";
+import { expect, test, type Page } from "../coverage";
 import { blocks, components, prepare, settle } from "./pages";
 
 /**

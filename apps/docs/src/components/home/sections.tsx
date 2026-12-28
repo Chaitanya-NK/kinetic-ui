@@ -63,41 +63,41 @@ type Highlight = { icon: IconName; title: string; body: string; links: [string, 
 
 const highlights: Highlight[] = [
   {
-    icon: "languages",
-    title: "Every language, every direction",
-    body: "Wrap your app in LocaleProvider and components speak the language: built-in labels in English, Hindi, Arabic, German and Japanese, local dates, numbers and first day of the week, and right to left for Arabic, Hebrew, Persian and Urdu.",
-    links: [["Guide", "/docs/i18n"], ["Live demo", "/components/locale-provider"]],
+    icon: "terminal",
+    title: "One command to a working app",
+    body: "npm create @kineticui/app sets up Next.js or Vite with Kinetic UI, Tailwind CSS v4, themes, fonts, locale, toasts and your AI assistant's MCP config. Start blank or from any of the seven templates.",
+    links: [["Create an app", "/docs/create-app"]],
     span: true,
   },
   {
-    icon: "arrow-left-right",
-    title: "Right to left, done properly",
-    body: "Logical spacing, mirrored arrows and chevrons, and arrow keys that follow what you see. Try the RTL button on any preview.",
-    links: [["How it works", "/docs/i18n#rtl"]],
+    icon: "sliders",
+    title: "Try every prop",
+    body: "A playground on 245 component pages: change props with real controls, watch the preview, copy the code.",
+    links: [["Open one", "/components/button#playground"]],
   },
   {
-    icon: "keyboard",
-    title: "Tested by keyboard",
-    body: "78 tests drive 32 components by keyboard on every commit. They found and fixed six bugs before release.",
-    links: [["What is tested", "/docs/accessibility"]],
+    icon: "chef-hat",
+    title: "Ten recipes",
+    body: "Validated forms, settings, sign-in, an API-backed table, uploads and more. One file each, running live.",
+    links: [["Browse recipes", "/docs/recipes"]],
   },
   {
-    icon: "pause",
-    title: "Holds still when asked",
-    body: "With the OS reduce-motion setting on, every demo stops moving after it loads. Spinners keep turning, slowly.",
-    links: [["Accessibility", "/docs/accessibility#ci"]],
+    icon: "route",
+    title: "Coming from somewhere else?",
+    body: "Guides from shadcn/ui, MUI and Mantine map each component, prop and theme token.",
+    links: [["Migration guides", "/docs/migrate"]],
   },
   {
-    icon: "accessibility",
-    title: "An accessibility report",
-    body: "Axe results, named controls, tab stops and focus for every component, published with each release.",
-    links: [["See the report", "/docs/accessibility#report"]],
+    icon: "history",
+    title: "Props for every version",
+    body: "Switch any API reference back to the release you run, and see what changed since. Search now finds every prop and icon.",
+    links: [["See one", "/components/data-table#api"]],
   },
   {
-    icon: "sparkle",
-    title: "New in 0.6: an icon for everything",
-    body: "2,081 icons drawn by us, 439 brand logos from AWS to Slack, and any Iconify icon through <Icon> or the CLI.",
-    links: [["Browse icons", "/icons"], ["Every icon & brand", "/docs/iconify"]],
+    icon: "languages",
+    title: "New in 0.7: works for everyone",
+    body: "Five languages, right to left, reduced motion, keyboard tests on every commit and an accessibility report for every component.",
+    links: [["Languages & RTL", "/docs/i18n"], ["Accessibility", "/docs/accessibility"]],
     wide: true,
   },
 ];
@@ -110,7 +110,7 @@ export function ReleaseHighlights({ version }: { version: string }) {
         <div className="flex flex-col gap-3">
           <Kicker>NEW IN V{version}</Kicker>
           <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            Works for <span className="text-accent">everyone.</span>
+            From install to <span className="text-accent">shipped.</span>
           </h2>
         </div>
         <Link href="https://github.com/Chaitanya-NK/kinetic-ui/blob/main/CHANGELOG.md" className="group flex items-center gap-1.5 text-sm text-muted hover:text-foreground">
