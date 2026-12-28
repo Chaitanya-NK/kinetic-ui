@@ -40,6 +40,13 @@ export default function DocsPage() {
         </div>
 
         <H2 id="installation">Installation</H2>
+        <h3 className="mt-2 font-display text-xl font-semibold text-foreground">New app</h3>
+        <Command command="npm create @kineticui/app my-app" />
+        <p>
+          Creates a Next.js or Vite app with Kinetic UI, Tailwind CSS v4, themes, fonts and toasts set up, optionally from a template.{" "}
+          <Link href="/docs/create-app" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">More about the starter</Link>
+        </p>
+        <h3 className="mt-2 font-display text-xl font-semibold text-foreground">Existing app</h3>
         <p>
           Start with any React 18 or 19 app that uses Tailwind CSS v4: <code className="font-mono text-foreground">npx create-next-app@latest</code>,{" "}
           <code className="font-mono text-foreground">npm create vite@latest</code> (then add Tailwind) or{" "}

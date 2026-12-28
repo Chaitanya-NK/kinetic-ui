@@ -1,0 +1,38 @@
+{
+  "name": "@kineticui/create-app",
+  "version": "0.7.0",
+  "description": "Start a Next.js or Vite app with Kinetic UI set up: `npm create @kineticui/app`.",
+  "license": "MIT",
+  "type": "module",
+  "bin": {
+    "create-app": "./dist/index.js"
+  },
+  "files": [
+    "dist",
+    "templates",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "build": "tsup",
+    "typecheck": "tsc -p tsconfig.json",
+    "test": "node --test test/*.test.mjs"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.0"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "keywords": ["kinetic-ui", "create", "starter", "react", "nextjs", "vite", "tailwindcss"],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/Chaitanya-NK/kinetic-ui.git",
+    "directory": "packages/create-app"
+  },
+  "publishConfig": {
+    "access": "public"
+  },
+  "homepage": "https://kinetic-ui.chaitanya-nk.com/docs/create-app",
+  "bugs": "https://github.com/Chaitanya-NK/kinetic-ui/issues"
+}

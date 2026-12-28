@@ -1,6 +1,6 @@
 # Changelog
 
-All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`) share one version number.
+All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`, `create-app`) share one version number.
 
 ## [0.7.0] - 2026-12-28
 

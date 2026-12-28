@@ -38,6 +38,33 @@ jobs:
           git diff --exit-code --stat -- packages/icons/src skills figma apps/docs/public/kinetic-ui-skill.zip apps/docs/public/kinetic-ui-figma-kit.zip
       - run: npm run build -w docs
 
+  # `npm create @kineticui/app`: both starters, built against this commit's packages, on each supported Node.
+  starter:
+    runs-on: ubuntu-latest
+    strategy:
+      matrix:
+        node: [20, 22]
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: ${{ matrix.node }}
+          cache: npm
+      - run: npm ci
+      - run: npm run build:packages
+      - name: Pack the packages the starters use
+        run: |
+          mkdir -p /tmp/packs
+          for p in core icons motion ui; do (cd packages/$p && npm pack --pack-destination /tmp/packs); done
+      - name: Create and build the Next.js starter
+        run: |
+          cd /tmp && node $GITHUB_WORKSPACE/packages/create-app/dist/index.js next-app --next --yes --local /tmp/packs
+          cd /tmp/next-app && npm run build
+      - name: Create and build the Vite starter
+        run: |
+          cd /tmp && node $GITHUB_WORKSPACE/packages/create-app/dist/index.js vite-app --vite --yes --local /tmp/packs
+          cd /tmp/vite-app && npm run build
+
   # Accessibility (axe, WCAG 2.1 AA), keyboard behaviour, and visual snapshots of every demo, block and template.
   # Runs in Playwright's own image so screenshots match the committed baselines pixel for pixel.
   e2e:

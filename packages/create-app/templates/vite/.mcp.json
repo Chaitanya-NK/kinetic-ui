@@ -1,0 +1,5 @@
+{
+  "mcpServers": {
+    "kinetic-ui": { "command": "npx", "args": ["-y", "@kineticui/mcp"] }
+  }
+}

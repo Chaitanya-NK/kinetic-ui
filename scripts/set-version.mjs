@@ -10,7 +10,7 @@ if (!/^\d+\.\d+\.\d+(-[\w.]+)?$/.test(version ?? "")) {
   process.exit(1);
 }
 const root = fileURLToPath(new URL("..", import.meta.url));
-const packages = ["core", "icons", "motion", "ui", "blocks", "cli", "mcp"];
+const packages = ["core", "icons", "motion", "ui", "blocks", "cli", "mcp", "create-app"];
 
 for (const p of packages) {
   const file = `${root}packages/${p}/package.json`;
