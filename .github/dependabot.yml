@@ -15,12 +15,8 @@ updates:
         dependency-type: production
         update-types: [minor, patch]
     ignore:
-      # Major versions of the core stack are upgraded by hand, with a changelog note.
-      - dependency-name: "react*"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "next"
-        update-types: ["version-update:semver-major"]
-      - dependency-name: "tailwindcss"
+      # Major versions are upgraded by hand, with a changelog note. Security fixes still come through.
+      - dependency-name: "*"
         update-types: ["version-update:semver-major"]
   - package-ecosystem: github-actions
     directory: /

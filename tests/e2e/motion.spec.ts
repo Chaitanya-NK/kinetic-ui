@@ -11,6 +11,7 @@ const skip: Record<string, string> = {
   "c-live-cursors": "Simulated collaborators move by design (pointer positions, not decoration).",
   "c-agent-plan": "Steps advance on a timer; the content changes, by design.",
   "c-chat-message": "Streams text, by design.",
+  "c-chat-contact": "Replies arrive on a timer and each new bubble fades in: the content changes, by design.",
   "c-typing-indicator": "A typing indicator is a status signal, like a spinner.",
 };
 
