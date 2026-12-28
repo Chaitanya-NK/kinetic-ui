@@ -36,7 +36,7 @@ export function TeamPage() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ delay: i * 0.05 }}
-            className="relative aspect-[3/4] text-left"
+            className="relative aspect-[3/4] text-start"
           >
             <motion.div animate={{ rotateY: flipped === p.name ? 180 : 0 }} transition={{ type: "spring", stiffness: 200, damping: 22 }} className="relative size-full" style={{ transformStyle: "preserve-3d" }}>
               <div className="absolute inset-0 flex flex-col justify-end overflow-hidden rounded-2xl border border-border bg-surface p-4" style={{ backfaceVisibility: "hidden" }}>

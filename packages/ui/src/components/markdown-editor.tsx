@@ -61,7 +61,7 @@ export function Markdown({ children, className }: { children: string; className?
     if (l.startsWith(">")) {
       const body: string[] = [];
       while (i < lines.length && lines[i]!.startsWith(">")) body.push(lines[i++]!.replace(/^>\s?/, ""));
-      blocks.push(<blockquote key={i} className="border-l-2 border-accent pl-4 text-muted">{inline(body.join(" "), i)}</blockquote>);
+      blocks.push(<blockquote key={i} className="border-s-2 border-accent ps-4 text-muted">{inline(body.join(" "), i)}</blockquote>);
       continue;
     }
     if (/^\s*([-*+]|\d+\.)\s/.test(l)) {
@@ -70,11 +70,11 @@ export function Markdown({ children, className }: { children: string; className?
       while (i < lines.length && /^\s*([-*+]|\d+\.)\s/.test(lines[i]!)) items.push(lines[i++]!.replace(/^\s*([-*+]|\d+\.)\s/, ""));
       const Tag = ordered ? "ol" : "ul";
       blocks.push(
-        <Tag key={i} className={cn("flex flex-col gap-1 pl-6", ordered ? "list-decimal" : "list-disc", "marker:text-subtle")}>
+        <Tag key={i} className={cn("flex flex-col gap-1 ps-6", ordered ? "list-decimal" : "list-disc", "marker:text-subtle")}>
           {items.map((it, j) => {
             const task = /^\[( |x)\]\s(.*)/i.exec(it);
             return task ? (
-              <li key={j} className="-ml-6 flex list-none items-center gap-2">
+              <li key={j} className="-ms-6 flex list-none items-center gap-2">
                 <label className="flex items-center gap-2">
                   {/* Preview only: the checkbox mirrors the markdown and can't be toggled here. */}
                   <Checkbox checked={task[1] !== " "} aria-readonly tabIndex={-1} onClick={(e) => e.preventDefault()} className="pointer-events-none size-4 rounded-[5px]" />
@@ -193,7 +193,7 @@ export function MarkdownEditor({ value, defaultValue = "", onValueChange, layout
             {b.l}
           </button>
         ))}
-        <span className="ml-auto pr-2 font-mono text-[10px] text-subtle">Markdown</span>
+        <span className="ms-auto pe-2 font-mono text-[10px] text-subtle">Markdown</span>
       </div>
       <div style={{ height }} className={cn(layout === "split" && "grid grid-cols-1 divide-border md:grid-cols-2 md:divide-x")}>
         {layout === "split" ? (

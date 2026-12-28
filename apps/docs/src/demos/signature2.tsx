@@ -81,7 +81,7 @@ function MorphDemo() {
             <div className="flex flex-col gap-1 p-3">
               <Input placeholder="Search docs…" leading={<SearchIcon />} />
               {["Dynamic Island", "Liquid Glass", "Kinetic Type"].map((r) => (
-                <button key={r} type="button" onClick={close} className="rounded-lg px-3 py-2 text-left text-sm text-muted hover:bg-surface-overlay hover:text-foreground">{r}</button>
+                <button key={r} type="button" onClick={close} className="rounded-lg px-3 py-2 text-start text-sm text-muted hover:bg-surface-overlay hover:text-foreground">{r}</button>
               ))}
             </div>
           </div>
@@ -191,7 +191,7 @@ function GlassDemo() {
           <div key={i} className="rounded-xl border border-white/10" style={{ background: `hsl(${(i * 37) % 360} 60% ${i % 3 ? 18 : 45}%)` }} />
         ))}
       </div>
-      <p className="absolute left-6 top-6 max-w-[16rem] font-display text-3xl font-semibold leading-tight text-white">Drag the lens across the page.</p>
+      <p className="absolute inset-s-6 top-6 max-w-[16rem] font-display text-3xl font-semibold leading-tight text-white">Drag the lens across the page.</p>
 
       <LiquidGlass
         radius={999}
@@ -215,7 +215,7 @@ function GlassDemo() {
         ))}
       </LiquidGlass>
 
-      <LiquidGlass radius={22} className="absolute right-6 top-6 flex w-56 flex-col gap-1 p-4 text-white">
+      <LiquidGlass radius={22} className="absolute inset-e-6 top-6 flex w-56 flex-col gap-1 p-4 text-white">
         <span className="text-xs text-white/70">Now playing</span>
         <span className="font-semibold">Midnight Drive</span>
         <span className="text-xs text-white/70">Neon Coast</span>

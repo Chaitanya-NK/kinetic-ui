@@ -1,6 +1,6 @@
 import * as React from "react";
 
-import { renderIcon, type IconProps } from "./create-icon";
+import { renderIcon, mirrorsInRtl, type IconProps } from "./create-icon";
 import { iconBadges, iconNameList, iconPaths, iconVariants } from "./paths";
 
 export * from "./create-icon";
@@ -15,5 +15,6 @@ export const iconNames = iconNameList as readonly IconName[] as IconName[];
 /** Render any Kinetic icon by name, e.g. <Icon name="bell" /> or <Icon name="folder-lock" />. Works in server components. */
 export const Icon = /* @__PURE__ */ React.forwardRef<SVGSVGElement, IconProps & { name: IconName }>(function Icon({ name, ...props }, ref) {
   const v = (iconVariants as Record<string, readonly [keyof typeof iconPaths, keyof typeof iconBadges]>)[name];
-  return v ? renderIcon(iconPaths[v[0]], props, ref, iconBadges[v[1]]) : renderIcon(iconPaths[name as keyof typeof iconPaths], props, ref);
+  const flip = mirrorsInRtl(name);
+  return v ? renderIcon(iconPaths[v[0]], props, ref, iconBadges[v[1]], flip) : renderIcon(iconPaths[name as keyof typeof iconPaths], props, ref, undefined, flip);
 });

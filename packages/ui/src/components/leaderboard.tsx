@@ -42,7 +42,7 @@ export function Leaderboard({
           className={cn("relative flex items-center gap-3 overflow-hidden rounded-xl border px-3 py-2.5", e.isYou ? "border-accent/50 bg-accent-soft" : "border-transparent bg-surface")}
         >
           <motion.span
-            className="absolute inset-y-0 left-0 bg-surface-raised"
+            className="absolute inset-y-0 inset-s-0 bg-surface-raised"
             initial={{ width: 0 }}
             animate={{ width: `${(e.score / top) * 100}%` }}
             transition={{ type: "spring", stiffness: 90, damping: 20 }}
@@ -59,7 +59,7 @@ export function Leaderboard({
           <span className="relative flex min-w-0 flex-1 flex-col">
             <span className="truncate text-sm font-medium">
               {e.name}
-              {e.isYou ? <span className="ml-2 font-mono text-[10px] uppercase text-accent">You</span> : null}
+              {e.isYou ? <span className="ms-2 font-mono text-[10px] uppercase text-accent">You</span> : null}
             </span>
             {e.subtitle ? <span className="truncate text-xs text-subtle">{e.subtitle}</span> : null}
           </span>
@@ -71,9 +71,9 @@ export function Leaderboard({
           ) : (
             <span className="relative font-mono text-[11px] text-subtle">–</span>
           )}
-          <span className="relative w-20 text-right font-mono text-sm font-semibold tabular-nums">
+          <span className="relative w-20 text-end font-mono text-sm font-semibold tabular-nums">
             {format(e.score)}
-            {unit ? <span className="ml-1 text-[10px] font-normal text-subtle">{unit}</span> : null}
+            {unit ? <span className="ms-1 text-[10px] font-normal text-subtle">{unit}</span> : null}
           </span>
         </motion.li>
       ))}

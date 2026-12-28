@@ -44,7 +44,7 @@ export function RoadmapBoard() {
               <span className="size-2 rounded-full" style={{ background: c.color }} />
               <span className="font-semibold">{c.title}</span>
               <span className="rounded-md bg-surface-overlay px-1.5 font-mono text-xs text-subtle">{c.items.length}</span>
-              <span className="ml-auto text-xs text-subtle">{c.hint}</span>
+              <span className="ms-auto text-xs text-subtle">{c.hint}</span>
             </div>
             {c.items.map((i) => (
               <motion.div layout key={i.id} transition={{ type: "spring", stiffness: 400, damping: 34 }} className="flex gap-3 rounded-xl border border-border bg-surface p-3">

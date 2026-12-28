@@ -62,7 +62,7 @@ export function InlineEdit({ value, onSave, as: Tag = "span", placeholder = "Unt
         setDraft(value);
         setEditing(true);
       }}
-      className={cn("group inline-flex max-w-full items-center gap-2 rounded-lg px-2 py-0.5 text-left outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-foreground", className)}
+      className={cn("group inline-flex max-w-full items-center gap-2 rounded-lg px-2 py-0.5 text-start outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-foreground", className)}
       aria-label={`Edit ${value || placeholder}`}
     >
       <Tag className="truncate border-b border-dashed border-border-strong [font:inherit]">{value || <span className="text-subtle">{placeholder}</span>}</Tag>

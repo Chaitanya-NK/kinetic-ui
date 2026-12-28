@@ -1,4 +1,5 @@
 import * as React from "react";
+import { getDirection, type Direction } from "./direction";
 
 /** True when the user has asked the OS to minimise motion. */
 export function useReducedMotion(): boolean {
@@ -24,6 +25,17 @@ export function useMediaQuery(query: string): boolean {
 }
 
 /** True after the first client render — useful to avoid hydration mismatches. */
+/**
+ * The writing direction at `ref` (or the document), read after mount so server and client agree.
+ * Use it for labels and icons that name a physical side ("Pin left"); keyboard handlers should
+ * read the direction at event time with `arrowIntent` instead.
+ */
+export function useDirection(ref?: React.RefObject<Element | null>): Direction {
+  const [dir, setDir] = React.useState<Direction>("ltr");
+  React.useEffect(() => setDir(getDirection(ref?.current)), [ref]);
+  return dir;
+}
+
 export function useMounted(): boolean {
   const [mounted, setMounted] = React.useState(false);
   React.useEffect(() => setMounted(true), []);

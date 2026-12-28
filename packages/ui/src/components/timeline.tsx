@@ -25,7 +25,7 @@ export function Timeline({ items, className }: { items: TimelineItem[]; classNam
     <ol className={cn("relative flex flex-col", className)}>
       {items.map((it, i) => (
         <li key={i} className="relative flex gap-4 pb-7 last:pb-0">
-          {i < items.length - 1 ? <span className="absolute left-[15px] top-9 bottom-1 w-px bg-border" aria-hidden /> : null}
+          {i < items.length - 1 ? <span className="absolute inset-s-[15px] top-9 bottom-1 w-px bg-border" aria-hidden /> : null}
           <span className={cn("relative z-[1] flex size-8 shrink-0 items-center justify-center rounded-full ring-4 ring-background [&_svg]:size-3.5", tones[it.tone ?? "default"])}>
             {it.icon ?? <span className="size-2 rounded-full bg-current" />}
           </span>

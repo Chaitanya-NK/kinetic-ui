@@ -24,9 +24,9 @@ export function MobileMenu({ links, actions, logo, className }: MobileMenuProps)
         className={cn("relative flex size-10 items-center justify-center rounded-xl bg-surface-overlay outline-none focus-visible:ring-2 focus-visible:ring-foreground", className)}
       >
         <span className="relative block h-3.5 w-5">
-          <span className={cn("absolute left-0 top-0 h-0.5 w-5 rounded-full bg-foreground transition-transform duration-300", open && "translate-y-[6px] rotate-45")} />
-          <span className={cn("absolute left-0 top-[6px] h-0.5 w-5 rounded-full bg-foreground transition-opacity duration-200", open && "opacity-0")} />
-          <span className={cn("absolute left-0 top-3 h-0.5 w-5 rounded-full bg-foreground transition-transform duration-300", open && "-translate-y-[6px] -rotate-45")} />
+          <span className={cn("absolute inset-s-0 top-0 h-0.5 w-5 rounded-full bg-foreground transition-transform duration-300", open && "translate-y-[6px] rotate-45")} />
+          <span className={cn("absolute inset-s-0 top-[6px] h-0.5 w-5 rounded-full bg-foreground transition-opacity duration-200", open && "opacity-0")} />
+          <span className={cn("absolute inset-s-0 top-3 h-0.5 w-5 rounded-full bg-foreground transition-transform duration-300", open && "-translate-y-[6px] -rotate-45")} />
         </span>
       </DialogPrimitive.Trigger>
       <DialogPrimitive.Portal>

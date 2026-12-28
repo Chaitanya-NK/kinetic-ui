@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { HoverCard as HoverPrimitive } from "radix-ui";
+import { useDirectionContext } from "./locale-provider";
 import { cn } from "@kineticui/core";
 
 export type HoverCardProps = {
@@ -16,11 +17,12 @@ export type HoverCardProps = {
 
 /** Rich preview card shown on hover or keyboard focus. */
 export function HoverCard({ children, content, openDelay = 300, side = "bottom", className }: HoverCardProps) {
+  const dir = useDirectionContext();
   return (
     <HoverPrimitive.Root openDelay={openDelay} closeDelay={120}>
       <HoverPrimitive.Trigger asChild>{children}</HoverPrimitive.Trigger>
       <HoverPrimitive.Portal>
-        <HoverPrimitive.Content
+        <HoverPrimitive.Content dir={dir}
           side={side}
           sideOffset={8}
           className={cn(

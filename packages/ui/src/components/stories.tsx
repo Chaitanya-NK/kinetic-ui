@@ -3,7 +3,7 @@
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { cn, useReducedMotion } from "@kineticui/core";
+import { cn, useReducedMotion, logicalKey } from "@kineticui/core";
 import { ChevronLeftIcon, ChevronRightIcon, PauseIcon, PlayIcon, XIcon } from "@kineticui/icons";
 
 export type StoryItem = {
@@ -129,8 +129,9 @@ export function StoryPlayer({ stories, initialStory = 0, onSeen, onClose, classN
   }, [stopped, duration, next]);
 
   const onKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowRight") next();
-    else if (e.key === "ArrowLeft") prev();
+    const key = logicalKey(e.key, e.currentTarget);
+    if (key === "ArrowRight") next();
+    else if (key === "ArrowLeft") prev();
     else if (e.key === " ") {
       e.preventDefault();
       setPaused((p) => !p);
@@ -217,7 +218,7 @@ export function StoryPlayer({ stories, initialStory = 0, onSeen, onClose, classN
             <Avatar story={story} />
             <span className="text-sm font-semibold">{story.name}</span>
             {item.time && <span className="text-sm text-white/60">{item.time}</span>}
-            <div className="ml-auto flex items-center">
+            <div className="ms-auto flex items-center">
               <button
                 type="button"
                 onClick={() => setPaused((p) => !p)}
@@ -333,7 +334,7 @@ export function Stories({ stories, className, seen: seenProp, onSeenChange }: St
                       aria-label="Previous person"
                       disabled={open === 0}
                       onClick={() => setOpen((o) => (o ? o - 1 : o))}
-                      className="absolute -left-14 hidden size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-30 sm:grid"
+                      className="absolute -inset-s-14 hidden size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-30 sm:grid"
                     >
                       <ChevronLeftIcon className="size-5" />
                     </button>
@@ -350,7 +351,7 @@ export function Stories({ stories, className, seen: seenProp, onSeenChange }: St
                       aria-label="Next person"
                       disabled={open === stories.length - 1}
                       onClick={() => setOpen((o) => (o !== null && o < stories.length - 1 ? o + 1 : o))}
-                      className="absolute -right-14 hidden size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-30 sm:grid"
+                      className="absolute -inset-e-14 hidden size-10 place-items-center rounded-full bg-white/10 text-white hover:bg-white/20 disabled:opacity-30 sm:grid"
                     >
                       <ChevronRightIcon className="size-5" />
                     </button>

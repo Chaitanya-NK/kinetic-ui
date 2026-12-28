@@ -52,7 +52,7 @@ export function AgentPlan({ title = "Plan", steps, className }: AgentPlanProps) 
         <span className="font-mono text-xs text-subtle">
           {done}/{steps.length}
         </span>
-        <div className="ml-auto h-1.5 w-24 overflow-hidden rounded-full bg-surface-raised">
+        <div className="ms-auto h-1.5 w-24 overflow-hidden rounded-full bg-surface-raised">
           <motion.div className="h-full rounded-full bg-accent" animate={{ width: `${(done / Math.max(1, steps.length)) * 100}%` }} transition={{ type: "spring", stiffness: 120, damping: 20 }} />
         </div>
       </div>
@@ -62,18 +62,18 @@ export function AgentPlan({ title = "Plan", steps, className }: AgentPlanProps) 
           const isOpen = open === s.id && expandable;
           return (
             <li key={s.id} className={cn("relative border-b border-border/60 last:border-0", s.status === "running" && "bg-accent-soft/30")}>
-              {i < steps.length - 1 ? <span className={cn("absolute left-[25px] top-9 bottom-0 w-px", s.status === "done" ? "bg-accent/50" : "bg-border")} aria-hidden /> : null}
-              <button type="button" disabled={!expandable} aria-expanded={expandable ? isOpen : undefined} onClick={() => setOpen(isOpen ? null : s.id)} className="flex w-full items-center gap-3 px-4 py-2.5 text-left text-sm">
+              {i < steps.length - 1 ? <span className={cn("absolute inset-s-[25px] top-9 bottom-0 w-px", s.status === "done" ? "bg-accent/50" : "bg-border")} aria-hidden /> : null}
+              <button type="button" disabled={!expandable} aria-expanded={expandable ? isOpen : undefined} onClick={() => setOpen(isOpen ? null : s.id)} className="flex w-full items-center gap-3 px-4 py-2.5 text-start text-sm">
                 <Status s={s.status} />
                 <span className={cn("flex-1", s.status === "done" && "text-muted", s.status === "skipped" && "text-subtle line-through", s.status === "running" && "font-medium text-foreground", s.status === "error" && "text-danger")}>
                   {s.title}
                 </span>
-                {expandable ? <ChevronRightIcon size={14} className={cn("text-subtle transition-transform", isOpen && "rotate-90")} /> : null}
+                {expandable ? <ChevronRightIcon size={14} className={cn("text-subtle transition-transform", isOpen && "rotate-90 rtl:-rotate-90")} /> : null}
               </button>
               <AnimatePresence initial={false}>
                 {isOpen ? (
                   <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                    <div className="flex flex-col gap-1.5 pb-3 pl-12 pr-4 text-xs text-muted">
+                    <div className="flex flex-col gap-1.5 pb-3 ps-12 pe-4 text-xs text-muted">
                       {s.detail}
                       {s.substeps?.map((sub) => (
                         <span key={sub.title} className="flex items-center gap-2">

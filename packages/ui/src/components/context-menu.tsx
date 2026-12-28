@@ -2,10 +2,15 @@
 
 import * as React from "react";
 import { ContextMenu as CtxPrimitive } from "radix-ui";
+import { useResolvedDirection } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { ChevronRightIcon } from "@kineticui/icons";
 
-export const ContextMenu = CtxPrimitive.Root;
+/** Root. Follows the nearest DirectionProvider, else the page's dir, so submenus open the right way. */
+export function ContextMenu(props: React.ComponentProps<typeof CtxPrimitive.Root>) {
+  const dir = useResolvedDirection();
+  return <CtxPrimitive.Root dir={dir} {...props} />;
+}
 export const ContextMenuTrigger = CtxPrimitive.Trigger;
 export const ContextMenuSub = CtxPrimitive.Sub;
 
@@ -30,7 +35,7 @@ export const ContextMenuItem = React.forwardRef<
 >(({ className, shortcut, destructive, children, ...props }, ref) => (
   <CtxPrimitive.Item ref={ref} className={cn(item, destructive && "text-danger [&_svg]:text-danger", className)} {...props}>
     {children}
-    {shortcut ? <span className="ml-auto font-mono text-[11px] text-subtle">{shortcut}</span> : null}
+    {shortcut ? <span className="ms-auto font-mono text-[11px] text-subtle">{shortcut}</span> : null}
   </CtxPrimitive.Item>
 ));
 ContextMenuItem.displayName = "ContextMenuItem";
@@ -49,7 +54,7 @@ export const ContextMenuSubTrigger = React.forwardRef<
 >(({ className, children, ...props }, ref) => (
   <CtxPrimitive.SubTrigger ref={ref} className={cn(item, "data-[state=open]:bg-surface-overlay", className)} {...props}>
     {children}
-    <ChevronRightIcon className="ml-auto" />
+    <ChevronRightIcon className="ms-auto" />
   </CtxPrimitive.SubTrigger>
 ));
 ContextMenuSubTrigger.displayName = "ContextMenuSubTrigger";

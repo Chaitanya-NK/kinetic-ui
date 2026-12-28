@@ -40,12 +40,12 @@ export function TeamAvailability() {
         </div>
         <div className="overflow-x-auto">
           <div className="min-w-[680px]" onPointerLeave={() => setHover(null)}>
-            <div className="ml-44 grid grid-cols-24 font-mono text-[10px] text-subtle">
+            <div className="ms-44 grid grid-cols-24 font-mono text-[10px] text-subtle">
               {Array.from({ length: 24 }, (_, h) => <span key={h} className={cn("text-center", h === best && "text-accent")}>{h % 3 === 0 ? h : ""}</span>)}
             </div>
             {people.map((p) => (
               <div key={p.name} className="mt-2 flex items-center">
-                <div className="flex w-44 shrink-0 items-center gap-2 pr-3">
+                <div className="flex w-44 shrink-0 items-center gap-2 pe-3">
                   <Avatar alt={p.name} color={p.color} size="sm" />
                   <div className="min-w-0">
                     <div className="truncate text-sm font-medium">{p.name.split(" ")[0]}</div>

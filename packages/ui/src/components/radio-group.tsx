@@ -2,14 +2,18 @@
 
 import * as React from "react";
 import { RadioGroup as RadioPrimitive } from "radix-ui";
+import { useResolvedDirection } from "./locale-provider";
 import { cn } from "@kineticui/core";
 
 export const RadioGroup = React.forwardRef<
   React.ElementRef<typeof RadioPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof RadioPrimitive.Root>
->(({ className, ...props }, ref) => (
-  <RadioPrimitive.Root ref={ref} className={cn("grid gap-2", className)} {...props} />
-));
+>(({ className, ...props }, ref) => {
+  const dir = useResolvedDirection();
+  return (
+  <RadioPrimitive.Root ref={ref} dir={dir} className={cn("grid gap-2", className)} {...props} />
+  );
+});
 RadioGroup.displayName = "RadioGroup";
 
 export type RadioProps = React.ComponentPropsWithoutRef<typeof RadioPrimitive.Item> & {
@@ -59,7 +63,7 @@ export const RadioCard = React.forwardRef<React.ElementRef<typeof RadioPrimitive
     <RadioPrimitive.Item
       ref={ref}
       className={cn(
-        "group flex w-full items-start gap-3 rounded-2xl border border-border bg-background p-4 text-left transition-colors duration-150",
+        "group flex w-full items-start gap-3 rounded-2xl border border-border bg-background p-4 text-start transition-colors duration-150",
         "hover:border-border-strong data-[state=checked]:border-accent data-[state=checked]:bg-accent-soft/40",
         "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background",
         className,

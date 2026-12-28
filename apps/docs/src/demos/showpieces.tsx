@@ -118,7 +118,7 @@ function MiniApp() {
 function DashboardShot() {
   return (
     <div className="grid size-full grid-cols-[120px_1fr] text-[10px]">
-      <div className="flex flex-col gap-2 border-r border-border bg-surface p-3">
+      <div className="flex flex-col gap-2 border-e border-border bg-surface p-3">
         <span className="font-display text-xs font-semibold">Kinetic</span>
         {["Overview", "Customers", "Revenue", "Settings"].map((t, i) => (
           <span key={t} className={`rounded-md px-2 py-1 ${i === 0 ? "bg-accent text-accent-foreground" : "text-muted"}`}>{t}</span>
@@ -144,7 +144,7 @@ function DevicesDemo() {
     <div className="flex w-full max-w-4xl flex-col items-center gap-10">
       <div className="relative flex w-full items-end justify-center">
         <LaptopMockup className="max-w-2xl"><DashboardShot /></LaptopMockup>
-        <PhoneMockup className="absolute -bottom-6 right-0 w-36 sm:right-4 sm:w-44"><MiniApp /></PhoneMockup>
+        <PhoneMockup className="absolute -bottom-6 inset-e-0 w-36 sm:inset-e-4 sm:w-44"><MiniApp /></PhoneMockup>
       </div>
       <div className="grid w-full gap-8 md:grid-cols-[1fr_auto] md:items-center">
         <BrowserMockup url="app.kinetic.dev/overview"><div className="aspect-[16/9]"><DashboardShot /></div></BrowserMockup>

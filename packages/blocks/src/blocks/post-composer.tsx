@@ -40,7 +40,7 @@ export function PostComposer() {
                   {images.map((src) => (
                     <motion.div layout key={src} className="relative aspect-video overflow-hidden rounded-2xl">
                       <img src={src} alt="" className="size-full object-cover" />
-                      <button type="button" aria-label="Remove image" onClick={() => setImages((x) => x.filter((y) => y !== src))} className="absolute right-2 top-2 flex size-7 items-center justify-center rounded-full bg-black/60 text-white">
+                      <button type="button" aria-label="Remove image" onClick={() => setImages((x) => x.filter((y) => y !== src))} className="absolute inset-e-2 top-2 flex size-7 items-center justify-center rounded-full bg-black/60 text-white">
                         <XIcon size={14} />
                       </button>
                     </motion.div>
@@ -53,7 +53,7 @@ export function PostComposer() {
               <input ref={input} type="file" accept="image/*" multiple hidden onChange={(e) => { const f = Array.from(e.target.files ?? []).slice(0, 4 - images.length); setImages((x) => [...x, ...f.map((file) => URL.createObjectURL(file))]); e.target.value = ""; }} />
               <Button variant="ghost" size="icon-sm" aria-label="Add image" disabled={images.length >= 4} onClick={() => input.current?.click()}><ImageIcon size={17} className="text-accent" /></Button>
               <Button variant="ghost" size="icon-sm" aria-label="Schedule" onClick={() => toast("Scheduling coming soon")}><CalendarIcon size={17} className="text-accent" /></Button>
-              <div className="ml-auto flex items-center gap-3">
+              <div className="ms-auto flex items-center gap-3">
                 <span className="relative flex size-7 items-center justify-center" role="img" aria-label={`${left} characters left`}>
                   <svg viewBox="0 0 24 24" className="absolute inset-0 -rotate-90" aria-hidden>
                     <circle cx="12" cy="12" r={r} fill="none" stroke="var(--kn-border)" strokeWidth="2.5" />

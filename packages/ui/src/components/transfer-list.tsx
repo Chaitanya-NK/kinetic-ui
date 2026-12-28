@@ -254,7 +254,7 @@ function Pane({ side, title, list, picked, onPick, onPickAll, onActivate, onReor
         <span id={titleId} className="font-display text-sm font-medium">
           {title}
         </span>
-        <span className="ml-auto font-mono text-[11px] tabular-nums text-subtle">
+        <span className="ms-auto font-mono text-[11px] tabular-nums text-subtle">
           {pickedCount ? `${pickedCount}/` : ""}
           {list.length}
         </span>
@@ -332,7 +332,7 @@ function Pane({ side, title, list, picked, onPick, onPickAll, onActivate, onReor
                 )}
               >
                 {over === i && dragging && dragging !== item.value && <span aria-hidden className="absolute inset-x-2 -top-px h-0.5 rounded-full bg-accent" />}
-                {canReorder && <GripVerticalIcon size={14} aria-hidden className="-ml-1 shrink-0 cursor-grab text-subtle opacity-50 group-hover:opacity-100" />}
+                {canReorder && <GripVerticalIcon size={14} aria-hidden className="-ms-1 shrink-0 cursor-grab text-subtle opacity-50 group-hover:opacity-100" />}
                 <span
                   aria-hidden
                   className={cn(

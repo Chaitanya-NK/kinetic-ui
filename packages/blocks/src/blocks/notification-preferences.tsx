@@ -59,7 +59,7 @@ export function NotificationPreferences() {
               return (
                 <button key={c.id} type="button" role="switch" aria-checked={on} aria-label={`${e.label} via ${c.label}`} onClick={() => toggle(e.id, c.id)} className="mx-auto">
                   <span className={`relative flex h-5 w-9 items-center rounded-full p-0.5 transition-colors ${on ? "bg-accent" : "bg-surface-overlay"}`}>
-                    <motion.span layout transition={{ type: "spring", stiffness: 600, damping: 32 }} className={`size-4 rounded-full ${on ? "ml-auto bg-accent-foreground" : "bg-muted"}`} />
+                    <motion.span layout transition={{ type: "spring", stiffness: 600, damping: 32 }} className={`size-4 rounded-full ${on ? "ms-auto bg-accent-foreground" : "bg-muted"}`} />
                   </span>
                 </button>
               );
@@ -76,7 +76,7 @@ export function NotificationPreferences() {
         <AnimatePresence initial={false}>
           {quiet ? (
             <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-              <div className="flex flex-wrap items-center gap-2 pl-7 text-sm text-muted">
+              <div className="flex flex-wrap items-center gap-2 ps-7 text-sm text-muted">
                 From <Select size="sm" className="w-32" aria-label="From" value={from} onValueChange={setFrom} options={timeSlots} />
                 to <Select size="sm" className="w-32" aria-label="To" value={to} onValueChange={setTo} options={timeSlots} />
               </div>

@@ -38,7 +38,7 @@ export function NpsSurvey({
   return (
     <div className={cn("relative w-full max-w-lg rounded-2xl border border-border-strong bg-surface-raised p-5 shadow-overlay", className)}>
       {onDismiss ? (
-        <button type="button" aria-label="Dismiss" onClick={onDismiss} className="absolute right-3 top-3 flex size-7 items-center justify-center rounded-md text-subtle hover:bg-surface-overlay hover:text-foreground">
+        <button type="button" aria-label="Dismiss" onClick={onDismiss} className="absolute inset-e-3 top-3 flex size-7 items-center justify-center rounded-md text-subtle hover:bg-surface-overlay hover:text-foreground">
           <XIcon size={15} />
         </button>
       ) : null}
@@ -55,7 +55,7 @@ export function NpsSurvey({
           </motion.div>
         ) : (
           <motion.div key="ask" exit={{ opacity: 0 }} className="flex flex-col gap-4">
-            <span className="pr-8 font-medium">{question}</span>
+            <span className="pe-8 font-medium">{question}</span>
             <div role="radiogroup" aria-label={question} className="flex gap-1" onPointerLeave={() => setHover(null)}>
               {Array.from({ length: 11 }, (_, n) => {
                 const lit = shown !== null && n <= shown;

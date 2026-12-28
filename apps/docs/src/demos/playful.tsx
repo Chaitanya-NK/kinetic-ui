@@ -101,14 +101,14 @@ function GravityDemo() {
           </GravityPill>
         ))}
       </GravityBox>
-      <div className="pointer-events-none absolute left-5 top-4">
+      <div className="pointer-events-none absolute inset-s-5 top-4">
         <div className="font-display text-xl font-semibold">What I work with</div>
         <div className="text-sm text-muted">Grab one and throw it.</div>
       </div>
       <button
         type="button"
         onClick={() => setRun((r) => r + 1)}
-        className="absolute right-4 top-4 flex items-center gap-1.5 rounded-full border border-border bg-surface-raised px-3 py-1.5 text-xs text-muted hover:text-foreground"
+        className="absolute inset-e-4 top-4 flex items-center gap-1.5 rounded-full border border-border bg-surface-raised px-3 py-1.5 text-xs text-muted hover:text-foreground"
       >
         <RefreshIcon className="size-3.5" /> Drop again
       </button>

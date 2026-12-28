@@ -42,7 +42,7 @@ export function HeroProductShot({
             <span className="mx-auto rounded-md bg-surface-raised px-16 py-1 font-mono text-[11px] text-subtle">app.pulse.io</span>
           </div>
           <div className="flex">
-            <div className="hidden w-48 flex-col gap-1 border-r border-border p-3 sm:flex">
+            <div className="hidden w-48 flex-col gap-1 border-e border-border p-3 sm:flex">
               {[
                 [<HomeIcon key="h" size={15} />, "Home"],
                 [<ChartIcon key="c" size={15} />, "Reports"],

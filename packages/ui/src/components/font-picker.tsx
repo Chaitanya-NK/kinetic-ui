@@ -85,12 +85,12 @@ export function FontPicker({ value, defaultValue = "Inter", onValueChange, fonts
               role="option"
               aria-selected={current === f.family}
               onClick={() => setCurrent(f.family)}
-              className={cn("flex w-full flex-col gap-1 rounded-xl p-3 text-left transition-colors", current === f.family ? "bg-accent-soft/50" : "hover:bg-surface-raised")}
+              className={cn("flex w-full flex-col gap-1 rounded-xl p-3 text-start transition-colors", current === f.family ? "bg-accent-soft/50" : "hover:bg-surface-raised")}
             >
               <span className="flex items-center gap-2 text-xs text-subtle">
                 {f.family}
                 <span className="rounded bg-surface-overlay px-1.5 font-mono text-[9px] uppercase">{f.category}</span>
-                {current === f.family ? <CheckIcon size={14} className="ml-auto text-accent" /> : null}
+                {current === f.family ? <CheckIcon size={14} className="ms-auto text-accent" /> : null}
               </span>
               <span className="truncate text-foreground" style={{ fontFamily: f.stack, fontSize: size }}>
                 {text || f.family}

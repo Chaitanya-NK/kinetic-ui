@@ -346,7 +346,7 @@ export const dataDemos: Record<string, () => React.ReactNode> = {
       columnMenu
       storageKey="docs-invoices"
       searchPlaceholder="Search invoices"
-      toolbar={<Button size="sm" variant="secondary" className="ml-auto">Export CSV</Button>}
+      toolbar={<Button size="sm" variant="secondary" className="ms-auto">Export CSV</Button>}
       bulkActions={(rows, clear) => (
         <>
           <Button size="sm" variant="secondary" onClick={() => toast(`Reminder sent to ${rows.length}`)}>Send reminder</Button>

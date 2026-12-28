@@ -34,7 +34,7 @@ export function EmailBuilder() {
 
   return (
     <div className="grid min-h-[720px] grid-cols-1 border-border md:grid-cols-[200px_1fr_240px]">
-      <aside className="flex flex-col gap-2 border-b border-border p-4 md:border-b-0 md:border-r">
+      <aside className="flex flex-col gap-2 border-b border-border p-4 md:border-b-0 md:border-e">
         <span className="mb-1 font-mono text-[10px] uppercase tracking-widest text-subtle">Blocks</span>
         <div className="grid grid-cols-3 gap-2 md:grid-cols-1">
           {palette.map((p) => (
@@ -54,7 +54,7 @@ export function EmailBuilder() {
           <Reorder.Group axis="y" values={blocks} onReorder={setBlocks} className="flex flex-col px-6 pb-6">
             {blocks.map((b) => (
               <Reorder.Item key={b.id} value={b} onPointerDown={() => setSel(b.id)} className={`group relative -mx-3 cursor-grab rounded-lg px-3 py-2 active:cursor-grabbing ${sel === b.id ? "ring-2" : "hover:ring-1 hover:ring-black/10"}`} style={sel === b.id ? { ["--tw-ring-color" as string]: accent } : undefined}>
-                <GripVerticalIcon size={14} className="absolute -left-1 top-1/2 -translate-y-1/2 text-black/30 opacity-0 group-hover:opacity-100" />
+                <GripVerticalIcon size={14} className="absolute -inset-s-1 top-1/2 -translate-y-1/2 text-black/30 opacity-0 group-hover:opacity-100" />
                 {b.kind === "heading" ? <h2 className="text-2xl font-bold tracking-tight">{b.text}</h2>
                   : b.kind === "text" ? <p className="text-[15px] leading-relaxed text-black/70">{b.text}</p>
                   : b.kind === "image" ? <div className="aspect-[2/1] rounded-lg" style={{ background: `linear-gradient(135deg, ${accent}, #0ea5e9)` }} />
@@ -65,7 +65,7 @@ export function EmailBuilder() {
           </Reorder.Group>
         </motion.div>
       </main>
-      <aside className="flex flex-col gap-4 border-t border-border p-4 md:border-l md:border-t-0">
+      <aside className="flex flex-col gap-4 border-t border-border p-4 md:border-s md:border-t-0">
         <span className="font-mono text-[10px] uppercase tracking-widest text-subtle">Properties</span>
         <AnimatePresence mode="wait">
           {selected ? (

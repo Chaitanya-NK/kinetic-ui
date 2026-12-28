@@ -39,7 +39,7 @@ export function AdminUsers() {
       </div>
       <div className="overflow-x-auto rounded-2xl border border-border">
         <table className="w-full min-w-[720px] text-sm">
-          <thead className="bg-surface text-left text-xs text-subtle">
+          <thead className="bg-surface text-start text-xs text-subtle">
             <tr>
               <th className="w-10 p-3"><Checkbox aria-label="Select all" checked={allSel} onCheckedChange={() => setSel(allSel ? new Set() : new Set(list.map((u) => u.id)))} /></th>
               <th className="p-3 font-medium">User</th><th className="p-3 font-medium">Role</th><th className="p-3 font-medium">Status</th><th className="p-3 font-medium">Last active</th>

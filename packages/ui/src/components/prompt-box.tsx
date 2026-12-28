@@ -114,13 +114,13 @@ export function PromptBox({
         {files.length ? (
           <div className="flex flex-wrap gap-2 px-1 pt-1">
             {files.map((f) => (
-              <motion.span layout key={f.id} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex items-center gap-2 rounded-xl border border-border bg-surface-raised py-1.5 pl-1.5 pr-2 text-xs">
+              <motion.span layout key={f.id} initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} className="flex items-center gap-2 rounded-xl border border-border bg-surface-raised py-1.5 ps-1.5 pe-2 text-xs">
                 {f.preview ? <img src={f.preview} alt="" className="size-8 rounded-lg object-cover" /> : <span className="flex size-8 items-center justify-center rounded-lg bg-surface-overlay text-muted"><FileIcon size={14} /></span>}
                 <span className="flex flex-col">
                   <span className="max-w-36 truncate font-medium">{f.name}</span>
                   {f.size ? <span className="text-subtle">{f.size}</span> : null}
                 </span>
-                <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} className="ml-1 text-subtle hover:text-foreground">
+                <button type="button" aria-label={`Remove ${f.name}`} onClick={() => setFiles((x) => x.filter((y) => y.id !== f.id))} className="ms-1 text-subtle hover:text-foreground">
                   <XIcon size={13} />
                 </button>
               </motion.span>
@@ -153,7 +153,7 @@ export function PromptBox({
             </>
           ) : null}
           {toolbar}
-          <span className="ml-auto hidden pr-1 font-mono text-[10px] text-subtle sm:block">{value ? "⇧↵ new line" : ""}</span>
+          <span className="ms-auto hidden pe-1 font-mono text-[10px] text-subtle sm:block">{value ? "⇧↵ new line" : ""}</span>
           {streaming ? (
             <button type="button" aria-label="Stop generating" onClick={onStop} className="flex size-9 items-center justify-center rounded-full bg-foreground text-background">
               <span className="size-3 rounded-[3px] bg-current" />

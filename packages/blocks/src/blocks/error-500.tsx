@@ -37,7 +37,7 @@ export function Error500({ errorId = "err_7Q2k9xL4", onRetry }: { errorId?: stri
           <a href="#status">System status</a>
         </Button>
       </div>
-      <div className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1.5 pl-3 pr-1.5 text-sm">
+      <div className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1.5 ps-3 pe-1.5 text-sm">
         <span className="text-subtle">Error ID</span>
         <code className="font-mono text-foreground">{errorId}</code>
         <CopyButton value={errorId} />

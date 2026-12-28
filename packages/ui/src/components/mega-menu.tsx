@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { NavigationMenu as NavPrimitive } from "radix-ui";
+import { useResolvedDirection } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { ChevronDownIcon } from "@kineticui/icons";
 
@@ -19,8 +20,9 @@ export type MegaMenuProps = { items: MegaMenuItem[]; className?: string };
 
 /** Website navigation with large dropdown panels. Keyboard and screen-reader friendly. */
 export function MegaMenu({ items, className }: MegaMenuProps) {
+  const dir = useResolvedDirection();
   return (
-    <NavPrimitive.Root className={cn("relative z-30 h-fit self-start", className)}>
+    <NavPrimitive.Root dir={dir} className={cn("relative z-30 h-fit self-start", className)}>
       <NavPrimitive.List className="flex items-center gap-1">
         {items.map((item) =>
           item.columns ? (
@@ -29,7 +31,7 @@ export function MegaMenu({ items, className }: MegaMenuProps) {
                 {item.label}
                 <ChevronDownIcon size={13} className="transition-transform duration-200 group-data-[state=open]:rotate-180" />
               </NavPrimitive.Trigger>
-              <NavPrimitive.Content className="absolute left-0 top-0 w-full data-[motion=from-end]:animate-[kn-fade_0.2s] data-[motion=from-start]:animate-[kn-fade_0.2s]">
+              <NavPrimitive.Content className="absolute inset-s-0 top-0 w-full data-[motion=from-end]:animate-[kn-fade_0.2s] data-[motion=from-start]:animate-[kn-fade_0.2s]">
                 <div className="grid gap-6 p-5" style={{ gridTemplateColumns: `repeat(${item.columns.length}, minmax(0,1fr))${item.feature ? " minmax(0,1.1fr)" : ""}` }}>
                   {item.columns.map((col) => (
                     <div key={col.heading} className="flex flex-col gap-3">
@@ -58,7 +60,7 @@ export function MegaMenu({ items, className }: MegaMenuProps) {
           ),
         )}
       </NavPrimitive.List>
-      <div className="absolute left-0 top-full flex w-full justify-start pt-2">
+      <div className="absolute inset-s-0 top-full flex w-full justify-start pt-2">
         <NavPrimitive.Viewport className="relative h-[var(--radix-navigation-menu-viewport-height)] w-[min(720px,calc(100vw-2rem))] shrink-0 origin-top-left overflow-hidden rounded-2xl border border-border-strong bg-surface-raised shadow-overlay transition-[height] duration-300 data-[state=open]:animate-[kn-pop_0.2s_var(--ease-kn-out)]" />
       </div>
     </NavPrimitive.Root>

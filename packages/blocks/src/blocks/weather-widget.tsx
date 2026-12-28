@@ -38,8 +38,8 @@ export function WeatherWidget({ city = "Bengaluru" }: { city?: string }) {
   return (
     <section className="flex min-h-[620px] items-center justify-center p-6">
       <div className="relative w-full max-w-sm overflow-hidden rounded-[28px] border border-border bg-[linear-gradient(170deg,#1d2a4a,var(--kn-surface)_60%)] p-6">
-        <motion.div className="absolute -right-10 -top-10 size-40 rounded-full bg-[#F5C451] opacity-80 blur-[2px]" animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 6, repeat: Infinity }} aria-hidden />
-        <motion.div className="absolute -right-16 -top-16 size-56 rounded-full bg-[#F5C451]/20 blur-2xl" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 6, repeat: Infinity }} aria-hidden />
+        <motion.div className="absolute -inset-e-10 -top-10 size-40 rounded-full bg-[#F5C451] opacity-80 blur-[2px]" animate={{ scale: [1, 1.06, 1] }} transition={{ duration: 6, repeat: Infinity }} aria-hidden />
+        <motion.div className="absolute -inset-e-16 -top-16 size-56 rounded-full bg-[#F5C451]/20 blur-2xl" animate={{ scale: [1, 1.15, 1] }} transition={{ duration: 6, repeat: Infinity }} aria-hidden />
         <div className="relative flex items-center justify-between">
           <span className="flex items-center gap-1.5 text-sm"><MapPinIcon size={14} /> {city}</span>
           <SegmentedControl value={unit} defaultValue="c" onValueChange={setUnit} options={[{ value: "c", label: "°C" }, { value: "f", label: "°F" }]} />
@@ -69,7 +69,7 @@ export function WeatherWidget({ city = "Bengaluru" }: { city?: string }) {
             <motion.li key={d.d} initial={{ opacity: 0, x: -8 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: 0.1 + i * 0.05 }} className="grid grid-cols-[56px_24px_32px_1fr_32px] items-center gap-2">
               <span className={cn(i === 0 && "font-semibold")}>{d.d}</span>
               <Icon kind={d.kind} />
-              <span className="text-right font-mono text-subtle">{t(d.lo)}°</span>
+              <span className="text-end font-mono text-subtle">{t(d.lo)}°</span>
               <span className="relative h-1.5 rounded-full bg-surface-overlay">
                 <span className="absolute inset-y-0 rounded-full bg-gradient-to-r from-[#7C8CFF] to-[#F5C451]" style={{ left: `${((d.lo - min) / (max - min)) * 100}%`, right: `${100 - ((d.hi - min) / (max - min)) * 100}%` }} />
               </span>

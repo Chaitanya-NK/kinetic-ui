@@ -24,9 +24,9 @@ export function ButtonGroup({ orientation = "horizontal", variant = "outline", c
         h ? "flex-row" : "flex-col",
         "[&>*]:rounded-none [&>*]:shadow-none [&>*:focus-visible]:z-10 [&>*:hover]:z-[5]",
         h
-          ? "[&>*:first-child]:rounded-l-xl [&>*:last-child]:rounded-r-xl [&>*:not(:first-child)]:-ml-px"
+          ? "[&>*:first-child]:rounded-s-xl [&>*:last-child]:rounded-e-xl [&>*:not(:first-child)]:-ms-px"
           : "[&>*:first-child]:rounded-t-xl [&>*:last-child]:rounded-b-xl [&>*:not(:first-child)]:-mt-px",
-        variant === "solid" && (h ? "[&>*:not(:first-child)]:ml-0 [&>*:not(:first-child)]:border-l [&>*:not(:first-child)]:border-l-black/15" : "[&>*:not(:first-child)]:mt-0 [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-t-black/15"),
+        variant === "solid" && (h ? "[&>*:not(:first-child)]:ms-0 [&>*:not(:first-child)]:border-s [&>*:not(:first-child)]:border-s-black/15" : "[&>*:not(:first-child)]:mt-0 [&>*:not(:first-child)]:border-t [&>*:not(:first-child)]:border-t-black/15"),
         className,
       )}
       {...props}

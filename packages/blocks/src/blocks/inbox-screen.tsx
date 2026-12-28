@@ -39,19 +39,19 @@ export function InboxScreen() {
 
   return (
     <div className="flex h-[760px] bg-background text-sm">
-      <aside className="hidden w-52 shrink-0 flex-col gap-1 border-r border-border p-3 lg:flex">
+      <aside className="hidden w-52 shrink-0 flex-col gap-1 border-e border-border p-3 lg:flex">
         <Button className="mb-3 justify-start" onClick={() => toast("Compose")}>
           <EditIcon size={15} /> Compose
         </Button>
         {folders.map((f) => (
           <button key={f.id} type="button" onClick={() => setFolder(f.id)} className={cn("flex h-9 items-center gap-2.5 rounded-lg px-3 [&_svg]:size-4", folder === f.id ? "bg-surface-raised font-medium text-foreground" : "text-muted hover:text-foreground")}>
             {f.icon}
-            <span className="flex-1 text-left">{f.label}</span>
+            <span className="flex-1 text-start">{f.label}</span>
             {f.count ? <span className="font-mono text-xs text-accent">{mails.filter((m) => m.unread).length}</span> : null}
           </button>
         ))}
       </aside>
-      <div className="flex w-full flex-col border-r border-border md:w-80 md:shrink-0">
+      <div className="flex w-full flex-col border-e border-border md:w-80 md:shrink-0">
         <div className="border-b border-border p-3">
           <SearchInput value={q} onValueChange={setQ} placeholder="Search mail" shortcut={null} />
         </div>
@@ -59,7 +59,7 @@ export function InboxScreen() {
           <AnimatePresence initial={false}>
             {list.map((m) => (
               <motion.li layout key={m.id} exit={{ opacity: 0, x: -40, height: 0 }}>
-                <button type="button" onClick={() => open(m.id)} className={cn("flex w-full gap-3 border-b border-border/60 p-3 text-left transition-colors", sel === m.id ? "bg-accent-soft/40" : "hover:bg-surface")}>
+                <button type="button" onClick={() => open(m.id)} className={cn("flex w-full gap-3 border-b border-border/60 p-3 text-start transition-colors", sel === m.id ? "bg-accent-soft/40" : "hover:bg-surface")}>
                   <span className={cn("mt-2 size-2 shrink-0 rounded-full", m.unread ? "bg-accent" : "bg-transparent")} />
                   <span className="flex min-w-0 flex-1 flex-col gap-0.5">
                     <span className="flex items-center gap-2">
@@ -89,8 +89,8 @@ export function InboxScreen() {
                   <TrashIcon size={16} />
                 </Button>
               </Tooltip>
-              {mail.label ? <Badge size="sm" className="ml-2">{mail.label}</Badge> : null}
-              <span className="ml-auto text-xs text-subtle">{mail.time}</span>
+              {mail.label ? <Badge size="sm" className="ms-2">{mail.label}</Badge> : null}
+              <span className="ms-auto text-xs text-subtle">{mail.time}</span>
             </header>
             <div className="flex flex-1 flex-col gap-5 overflow-y-auto p-6">
               <h2 className="font-display text-2xl font-semibold tracking-tight">{mail.subject}</h2>

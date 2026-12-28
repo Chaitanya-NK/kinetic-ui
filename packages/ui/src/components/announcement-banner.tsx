@@ -86,7 +86,7 @@ export function AnnouncementBanner({
             ) : null}
           </div>
           {dismissible ? (
-            <button type="button" aria-label="Dismiss" onClick={dismiss} className="absolute right-3 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md opacity-70 hover:opacity-100">
+            <button type="button" aria-label="Dismiss" onClick={dismiss} className="absolute inset-e-3 top-1/2 flex size-7 -translate-y-1/2 items-center justify-center rounded-md opacity-70 hover:opacity-100">
               <XIcon size={15} />
             </button>
           ) : null}

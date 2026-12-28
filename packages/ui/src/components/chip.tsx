@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn, useControllableState } from "@kineticui/core";
+import { cn, useControllableState, logicalKey } from "@kineticui/core";
 
 type GroupCtx = { multiple: boolean; value: string[]; toggle: (v: string) => void } | null;
 const Ctx = React.createContext<GroupCtx>(null);
@@ -103,7 +103,8 @@ export function ChipGroup({ multiple = false, value: valueProp, defaultValue = [
           const i = items.indexOf(document.activeElement as HTMLButtonElement);
           if (i < 0) return;
           e.preventDefault();
-          const next = items[(i + (e.key === "ArrowRight" || e.key === "ArrowDown" ? 1 : -1) + items.length) % items.length]!;
+          const key = logicalKey(e.key, e.currentTarget);
+          const next = items[(i + (key === "ArrowRight" || key === "ArrowDown" ? 1 : -1) + items.length) % items.length]!;
           next.focus();
           next.click();
         }}

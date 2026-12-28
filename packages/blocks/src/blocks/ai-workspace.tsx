@@ -40,7 +40,7 @@ export function AiWorkspace() {
 
   return (
     <div className="flex h-[820px] bg-background">
-      <aside className="hidden w-64 shrink-0 flex-col gap-3 border-r border-border bg-surface p-3 md:flex">
+      <aside className="hidden w-64 shrink-0 flex-col gap-3 border-e border-border bg-surface p-3 md:flex">
         <Button variant="secondary" className="justify-start" onClick={() => { setMessages([]); setActive(""); }}>
           <EditIcon size={15} /> New chat
         </Button>
@@ -51,7 +51,7 @@ export function AiWorkspace() {
               key={t.id}
               type="button"
               onClick={() => setActive(t.id)}
-              className={cn("flex flex-col rounded-lg px-3 py-2 text-left text-sm", active === t.id ? "bg-surface-overlay text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground")}
+              className={cn("flex flex-col rounded-lg px-3 py-2 text-start text-sm", active === t.id ? "bg-surface-overlay text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground")}
             >
               <span className="truncate">{t.title}</span>
               <span className="text-[11px] text-subtle">{t.time}</span>
@@ -68,7 +68,7 @@ export function AiWorkspace() {
               { id: "fast", name: "Kinetic Lite", description: "Fastest answers", intelligence: 3, speed: 5, icon: <BoltIcon /> },
             ]}
           />
-          <span className="ml-auto truncate text-sm text-subtle">{threads.find((t) => t.id === active)?.title ?? "New chat"}</span>
+          <span className="ms-auto truncate text-sm text-subtle">{threads.find((t) => t.id === active)?.title ?? "New chat"}</span>
         </header>
         <div className="flex-1 overflow-y-auto">
           <div className="mx-auto flex max-w-2xl flex-col gap-7 px-4 py-8">

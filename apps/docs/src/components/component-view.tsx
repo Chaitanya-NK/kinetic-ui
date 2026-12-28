@@ -3,9 +3,9 @@
 import * as React from "react";
 import { motion } from "motion/react";
 import { themePresets, type ThemePreset } from "@kineticui/core";
-import { Select, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip } from "@kineticui/ui";
+import { DirectionProvider, Select, Tabs, TabsContent, TabsList, TabsTrigger, Tooltip } from "@kineticui/ui";
 import { DotBackground } from "@kineticui/motion";
-import { ExternalLinkIcon, MonitorIcon, MoonIcon, RotateCcwIcon, SmartphoneIcon, SunIcon, TabletIcon } from "@kineticui/icons";
+import { ExternalLinkIcon, MonitorIcon, MoonIcon, PilcrowIcon, RotateCcwIcon, SmartphoneIcon, SunIcon, TabletIcon } from "@kineticui/icons";
 import { demos } from "@/demos";
 import { CodeBlock, Command } from "./code-block";
 
@@ -48,6 +48,7 @@ export function Preview({ slug, code }: { slug: string; code: string }) {
   const [width, setWidth] = React.useState<(typeof widths)[number]["id"]>("full");
   const [mode, setMode] = React.useState<"dark" | "light">("dark");
   const [preset, setPreset] = React.useState<ThemePreset | "default">("default");
+  const [dir, setDir] = React.useState<"ltr" | "rtl">("ltr");
   const px = widths.find((w) => w.id === width)!.px;
   // A preset carries its own light/dark mode; the toggle applies to the default theme.
   const scheme = preset === "default" ? mode : themePresets[preset].seed.mode;
@@ -70,6 +71,9 @@ export function Preview({ slug, code }: { slug: string; code: string }) {
           />
           <ToolButton label={mode === "dark" ? "Light mode" : "Dark mode"} onClick={() => { setPreset("default"); setMode(mode === "dark" ? "light" : "dark"); }}>
             {scheme === "dark" ? <SunIcon size={15} /> : <MoonIcon size={15} />}
+          </ToolButton>
+          <ToolButton label={dir === "rtl" ? "Left to right" : "Right to left"} active={dir === "rtl"} onClick={() => setDir(dir === "rtl" ? "ltr" : "rtl")}>
+            <PilcrowIcon size={15} className={dir === "rtl" ? "-scale-x-100" : undefined} />
           </ToolButton>
           <span className="mx-0.5 h-5 w-px bg-border" />
           {widths.map((w) => (
@@ -98,7 +102,9 @@ export function Preview({ slug, code }: { slug: string; code: string }) {
             style={{ maxWidth: px ?? undefined, colorScheme: scheme }}
           >
             <DotBackground className="opacity-25" />
-            <div key={run} className="relative flex w-full items-center justify-center">{Demo ? <Demo /> : <p className="text-muted">Preview coming soon.</p>}</div>
+            <DirectionProvider dir={dir}>
+              <div key={run} dir={dir} className="relative flex w-full items-center justify-center">{Demo ? <Demo /> : <p className="text-muted">Preview coming soon.</p>}</div>
+            </DirectionProvider>
           </motion.div>
         </div>
       </TabsContent>

@@ -46,10 +46,10 @@ export function AboutPage() {
       </div>
       <div className="grid gap-10 md:grid-cols-[200px_1fr]">
         <h2 className="font-display text-2xl font-semibold">Our story</h2>
-        <ol className="relative flex flex-col gap-8 border-l border-border pl-8">
+        <ol className="relative flex flex-col gap-8 border-s border-border ps-8">
           {story.map((s, i) => (
             <motion.li key={s.year} initial={{ opacity: 0, x: -12 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-60px" }} transition={{ delay: i * 0.08 }} className="relative flex flex-col gap-1">
-              <span className="absolute -left-[37px] top-1 size-3 rounded-full border-2 border-accent bg-background" />
+              <span className="absolute -inset-s-[37px] top-1 size-3 rounded-full border-2 border-accent bg-background" />
               <span className="font-mono text-xs text-accent">{s.year}</span>
               <span className="font-semibold">{s.title}</span>
               <span className="text-muted">{s.text}</span>

@@ -54,7 +54,7 @@ export function Typewriter({
       <span
         aria-hidden
         data-kn-motion
-        className="ml-0.5 inline-block h-[1.1em] w-[2px] animate-kn-caret border-r-2 border-accent"
+        className="ms-0.5 inline-block h-[1.1em] w-[2px] animate-kn-caret border-e-2 border-accent"
       />
     </span>
   );

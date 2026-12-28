@@ -1729,5 +1729,10 @@
     "title": "Toolbar",
     "category": "navigation",
     "description": "A row of buttons and toggles that's one Tab stop, navigated with arrow keys."
+  },
+  "locale-provider": {
+    "title": "Locale & Direction Provider",
+    "category": "foundations",
+    "description": "Right-to-left direction for Kinetic UI and Radix, with portalled content following along."
   }
 }

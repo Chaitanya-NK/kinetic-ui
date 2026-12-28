@@ -70,7 +70,7 @@ export function ActionSheet({ open, onOpenChange, title, description, actions, c
                           onOpenChange(false);
                         }}
                         className={cn(
-                          "flex items-center gap-3.5 px-5 py-3.5 text-left text-[15px] outline-none transition-colors hover:bg-surface-overlay focus-visible:bg-surface-overlay disabled:opacity-40 [&_svg]:size-5",
+                          "flex items-center gap-3.5 px-5 py-3.5 text-start text-[15px] outline-none transition-colors hover:bg-surface-overlay focus-visible:bg-surface-overlay disabled:opacity-40 [&_svg]:size-5",
                           a.destructive ? "text-danger" : "text-foreground [&_svg]:text-muted",
                         )}
                       >

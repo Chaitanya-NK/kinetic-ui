@@ -43,7 +43,7 @@ export function BottomTabBar({ items, value, defaultValue, onValueChange, fixed,
               {active ? <motion.span layoutId={`kn-tabbar-${id}`} className="absolute inset-0 rounded-full bg-accent-soft" transition={{ type: "spring", stiffness: 400, damping: 32 }} /> : null}
               <span className="relative">{it.icon}</span>
               {it.badge ? (
-                <span className="absolute right-2 top-0.5 flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-bold leading-4 text-accent-foreground">
+                <span className="absolute inset-e-2 top-0.5 flex min-w-4 items-center justify-center rounded-full bg-accent px-1 text-[9px] font-bold leading-4 text-accent-foreground">
                   {typeof it.badge === "number" ? it.badge : ""}
                 </span>
               ) : null}

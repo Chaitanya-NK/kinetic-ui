@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { ScrollArea as ScrollPrimitive } from "radix-ui";
+import { useResolvedDirection } from "./locale-provider";
 import { cn } from "@kineticui/core";
 
 export type ScrollAreaProps = React.ComponentPropsWithoutRef<typeof ScrollPrimitive.Root> & {
@@ -16,6 +17,7 @@ export type ScrollAreaProps = React.ComponentPropsWithoutRef<typeof ScrollPrimit
 export const ScrollArea = React.forwardRef<React.ElementRef<typeof ScrollPrimitive.Root>, ScrollAreaProps>(
   ({ className, viewportClassName, viewportRef, orientation = "vertical", fade = true, type = "hover", children, ...props }, ref) => {
     const inner = React.useRef<HTMLDivElement>(null);
+    const dir = useResolvedDirection();
     const [edges, setEdges] = React.useState({ top: false, bottom: false, left: false, right: false });
     React.useImperativeHandle(viewportRef, () => inner.current!);
     const measure = React.useCallback(() => {
@@ -46,7 +48,7 @@ export const ScrollArea = React.forwardRef<React.ElementRef<typeof ScrollPrimiti
         ].filter(Boolean)
       : [];
     return (
-      <ScrollPrimitive.Root ref={ref} type={type} className={cn("relative overflow-hidden", className)} {...props}>
+      <ScrollPrimitive.Root ref={ref} dir={dir} type={type} className={cn("relative overflow-hidden", className)} {...props}>
         <ScrollPrimitive.Viewport
           ref={inner}
           tabIndex={0}

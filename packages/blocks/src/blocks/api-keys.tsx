@@ -74,7 +74,7 @@ export function ApiKeys() {
           </DialogHeader>
           {created ? (
             <div className="flex flex-col gap-4">
-              <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-2 pl-3">
+              <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-2 ps-3">
                 <code className="flex-1 truncate font-mono text-xs">{shown ? created : `${created.slice(0, 12)}${"•".repeat(24)}`}</code>
                 <Button size="icon-sm" variant="ghost" aria-label={shown ? "Hide key" : "Show key"} onClick={() => setShown(!shown)}>{shown ? <EyeOffIcon size={14} /> : <EyeIcon size={14} />}</Button>
                 <CopyButton value={created} />
@@ -87,7 +87,7 @@ export function ApiKeys() {
               <Input value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Production server" aria-label="Key name" autoFocus />
               <div className="grid grid-cols-2 gap-2">
                 {(["test", "live"] as const).map((e) => (
-                  <button key={e} type="button" onClick={() => setEnv(e)} className={`rounded-xl border p-3 text-left text-sm ${env === e ? "border-accent bg-accent-soft/40" : "border-border"}`}>
+                  <button key={e} type="button" onClick={() => setEnv(e)} className={`rounded-xl border p-3 text-start text-sm ${env === e ? "border-accent bg-accent-soft/40" : "border-border"}`}>
                     <div className="font-medium capitalize">{e}</div><div className="text-xs text-subtle">{e === "test" ? "Sandbox data only" : "Real customer data"}</div>
                   </button>
                 ))}

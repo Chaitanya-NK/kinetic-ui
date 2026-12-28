@@ -193,7 +193,7 @@ function TableDemo() {
               <TableHeader>Invoice</TableHeader>
               <TableHeader>Customer</TableHeader>
               <TableHeader>Status</TableHeader>
-              <TableHeader className="text-right">Amount</TableHeader>
+              <TableHeader className="text-end">Amount</TableHeader>
             </TableRow>
           </TableHead>
           <TableBody>
@@ -204,7 +204,7 @@ function TableDemo() {
                 <TableCell>
                   <Badge size="sm" dot variant={tone[status as keyof typeof tone]}>{status}</Badge>
                 </TableCell>
-                <TableCell className="text-right tabular-nums">{amt}</TableCell>
+                <TableCell className="text-end tabular-nums">{amt}</TableCell>
               </TableRow>
             ))}
           </TableBody>
@@ -308,7 +308,7 @@ function ChipDemo() {
           <Toggle aria-label="Bold" defaultPressed><span className="font-bold">B</span></Toggle>
           <Toggle aria-label="Italic"><span className="italic">I</span></Toggle>
           <Toggle aria-label="Underline"><span className="underline">U</span></Toggle>
-          <Toggle variant="outline" size="sm" className="ml-2">Show grid</Toggle>
+          <Toggle variant="outline" size="sm" className="ms-2">Show grid</Toggle>
         </Group>
       </Stack>
     </Stack>
@@ -759,7 +759,7 @@ function ToolbarDemo() {
         </ToolbarToggleGroup>
         <ToolbarSeparator />
         <ToolbarButton aria-label="Insert link"><Icon d={icons.link} /></ToolbarButton>
-        <ToolbarButton className="ml-1 bg-accent px-3 text-accent-foreground hover:bg-accent hover:text-accent-foreground">Share</ToolbarButton>
+        <ToolbarButton className="ms-1 bg-accent px-3 text-accent-foreground hover:bg-accent hover:text-accent-foreground">Share</ToolbarButton>
       </Toolbar>
       <Text size="xs" tone="subtle">One Tab stop. Arrow keys move between controls.</Text>
     </Stack>

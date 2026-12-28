@@ -103,7 +103,7 @@ export function CardInput({ onValueChange, className, showNote = true }: CardInp
               setExpiry(out);
               if (fixed.length === 4) cvcRef.current?.focus();
             }}
-            className="h-12 border-r border-border bg-transparent px-3.5 font-mono text-[15px] text-foreground outline-none placeholder:text-border-strong"
+            className="h-12 border-e border-border bg-transparent px-3.5 font-mono text-[15px] text-foreground outline-none placeholder:text-border-strong"
           />
           <input
             ref={cvcRef}

@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, Reorder, motion, useDragControls } from "motion/react";
-import { cn } from "@kineticui/core";
+import { cn, logicalKey } from "@kineticui/core";
 import { GripVerticalIcon } from "@kineticui/icons";
 
 export type SortableItemState = {
@@ -49,6 +49,7 @@ export function SortableList<T>({ items, onReorder, getKey, getLabel = getKey, r
     const key = getKey(item);
     const prev = axis === "y" ? "ArrowUp" : "ArrowLeft";
     const next = axis === "y" ? "ArrowDown" : "ArrowRight";
+    const k = logicalKey(e.key, e.currentTarget);
     if (e.key === " " || e.key === "Enter") {
       e.preventDefault();
       if (lifted === key) {
@@ -60,9 +61,9 @@ export function SortableList<T>({ items, onReorder, getKey, getLabel = getKey, r
         original.current = items;
         setAnnounce(`${getLabel(item)} lifted. Use arrow keys to move, Space to drop, Escape to cancel.`);
       }
-    } else if (lifted === key && (e.key === prev || e.key === next)) {
+    } else if (lifted === key && (k === prev || k === next)) {
       e.preventDefault();
-      move(index, index + (e.key === next ? 1 : -1));
+      move(index, index + (k === next ? 1 : -1));
     } else if (lifted === key && e.key === "Escape") {
       e.preventDefault();
       if (original.current) onReorder(original.current);

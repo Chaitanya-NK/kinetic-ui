@@ -85,7 +85,7 @@ export function FeatureVoting({ items, onVote, onItemClick, className }: Feature
                 {it.votes}
               </motion.span>
             </motion.button>
-            <button type="button" onClick={() => onItemClick?.(it)} className="flex min-w-0 flex-1 flex-col gap-1 text-left">
+            <button type="button" onClick={() => onItemClick?.(it)} className="flex min-w-0 flex-1 flex-col gap-1 text-start">
               <span className="font-medium">{it.title}</span>
               {it.description ? <span className="line-clamp-2 text-sm text-muted">{it.description}</span> : null}
               <span className="mt-1 flex items-center gap-3 text-xs text-subtle">

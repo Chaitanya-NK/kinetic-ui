@@ -78,7 +78,7 @@ export function FileInput({ value: valueProp, onValueChange, accept, multiple, p
       {({ open }) => (
         <div
           className={cn(
-            "flex h-11 w-full items-center gap-2.5 rounded-xl border bg-background pl-1.5 pr-2 text-sm transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--kn-ring)]",
+            "flex h-11 w-full items-center gap-2.5 rounded-xl border bg-background ps-1.5 pe-2 text-sm transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--kn-ring)]",
             invalid ? "border-danger" : "border-border",
             disabled && "opacity-50",
             className,
@@ -90,7 +90,7 @@ export function FileInput({ value: valueProp, onValueChange, accept, multiple, p
             disabled={disabled}
             onClick={open}
             aria-label={ariaLabel ? `${ariaLabel}: ${label}` : undefined}
-            className="flex h-8 min-w-0 flex-1 items-center gap-2.5 rounded-[9px] pl-2 text-left outline-none"
+            className="flex h-8 min-w-0 flex-1 items-center gap-2.5 rounded-[9px] ps-2 text-start outline-none"
           >
             <span aria-hidden className="grid size-7 shrink-0 place-items-center rounded-lg bg-surface-raised text-subtle [&_svg]:size-4">
               {icon ?? (

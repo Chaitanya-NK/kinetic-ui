@@ -51,7 +51,7 @@ export function ShareSheet({ url, title, text, trigger, access }: ShareSheetProp
             </div>
             <DialogPrimitive.Close aria-label="Close" className="flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-overlay"><XIcon size={15} /></DialogPrimitive.Close>
           </div>
-          <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 pl-3">
+          <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 ps-3">
             <span className="flex-1 truncate font-mono text-xs text-muted">{url}</span>
             <button
               type="button"

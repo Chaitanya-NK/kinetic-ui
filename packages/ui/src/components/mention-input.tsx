@@ -95,7 +95,7 @@ export function MentionInput({
         className="w-full resize-none rounded-xl border border-border bg-background px-3.5 py-3 text-sm leading-relaxed text-foreground outline-none transition-[border-color,box-shadow] placeholder:text-subtle focus:border-accent focus:shadow-[0_0_0_4px_var(--kn-ring)]"
       />
       {query !== null && matches.length ? (
-        <ul id={`${id}-list`} role="listbox" className="absolute left-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-border-strong bg-surface-raised p-1.5 shadow-overlay animate-[kn-pop_0.14s_ease-out]">
+        <ul id={`${id}-list`} role="listbox" className="absolute inset-s-0 top-full z-50 mt-1.5 w-64 rounded-xl border border-border-strong bg-surface-raised p-1.5 shadow-overlay animate-[kn-pop_0.14s_ease-out]">
           {matches.map((u, i) => (
             <li
               key={u.id}

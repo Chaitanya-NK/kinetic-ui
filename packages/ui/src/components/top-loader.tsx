@@ -62,11 +62,11 @@ export function TopLoader({ color = "var(--kn-accent)", height = 3, fixed = true
       aria-label="Page loading"
       aria-valuenow={Math.round(s.progress * 100)}
       aria-hidden={!s.visible}
-      className={cn("pointer-events-none left-0 right-0 top-0 z-[100] transition-opacity duration-300", fixed ? "fixed" : "absolute", s.visible ? "opacity-100" : "opacity-0", className)}
+      className={cn("pointer-events-none inset-s-0 inset-e-0 top-0 z-[100] transition-opacity duration-300", fixed ? "fixed" : "absolute", s.visible ? "opacity-100" : "opacity-0", className)}
       style={{ height }}
     >
       <div className="h-full origin-left transition-transform duration-200 ease-out" style={{ background: color, transform: `scaleX(${s.progress})` }}>
-        <span className="absolute right-0 top-0 h-full w-24 opacity-80" style={{ boxShadow: `0 0 12px ${color}, 0 0 4px ${color}`, transform: "translateX(1px)" }} />
+        <span className="absolute inset-e-0 top-0 h-full w-24 opacity-80" style={{ boxShadow: `0 0 12px ${color}, 0 0 4px ${color}`, transform: "translateX(1px)" }} />
       </div>
     </div>
   );

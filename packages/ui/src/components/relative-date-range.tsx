@@ -253,7 +253,7 @@ export function RelativeDateRangePicker({
     <PopoverPrimitive.Root open={open} onOpenChange={setOpen}>
       <PopoverPrimitive.Trigger
         className={cn(
-          "flex h-11 w-full min-w-0 items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 text-left text-sm text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent",
+          "flex h-11 w-full min-w-0 items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 text-start text-sm text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent",
           className,
         )}
       >
@@ -276,7 +276,7 @@ export function RelativeDateRangePicker({
           collisionPadding={12}
           className="z-50 flex max-h-[min(640px,var(--radix-popover-content-available-height))] max-w-[calc(100vw-24px)] flex-col overflow-y-auto rounded-2xl border border-border-strong bg-surface-raised shadow-overlay data-[state=open]:animate-[kn-pop_0.16s_ease-out] sm:flex-row"
         >
-          <div className="flex shrink-0 flex-col border-b border-border p-2 sm:w-44 sm:border-b-0 sm:border-r" role="group" aria-label="Quick ranges">
+          <div className="flex shrink-0 flex-col border-b border-border p-2 sm:w-44 sm:border-b-0 sm:border-e" role="group" aria-label="Quick ranges">
             <span className="px-2.5 pb-1.5 pt-1 font-mono text-[10px] uppercase tracking-widest text-subtle">Quick ranges</span>
             <div className="flex gap-1 overflow-x-auto sm:flex-col sm:overflow-visible">
               {presets.map((p) => {
@@ -291,7 +291,7 @@ export function RelativeDateRangePicker({
                       if (r) commit({ ...r, relative: { from: p.from, to: p.to }, label: p.label });
                     }}
                     className={cn(
-                      "flex shrink-0 items-center justify-between gap-2 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-left text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
+                      "flex shrink-0 items-center justify-between gap-2 whitespace-nowrap rounded-lg px-2.5 py-1.5 text-start text-sm outline-none transition-colors focus-visible:ring-2 focus-visible:ring-ring",
                       on ? "bg-accent-soft text-foreground" : "text-muted hover:bg-surface-overlay hover:text-foreground",
                     )}
                   >

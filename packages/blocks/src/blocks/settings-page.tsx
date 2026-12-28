@@ -145,7 +145,7 @@ export function SettingsPage() {
               initial={{ y: 40, opacity: 0 }}
               animate={{ y: 0, opacity: 1 }}
               exit={{ y: 40, opacity: 0 }}
-              className="sticky bottom-4 mt-8 flex items-center gap-3 rounded-2xl border border-border-strong bg-surface-overlay p-3 pl-5 shadow-overlay"
+              className="sticky bottom-4 mt-8 flex items-center gap-3 rounded-2xl border border-border-strong bg-surface-overlay p-3 ps-5 shadow-overlay"
             >
               <span className="flex-1 text-sm">You have unsaved changes</span>
               <Button variant="ghost" size="sm" onClick={() => setDirty(false)}>Discard</Button>

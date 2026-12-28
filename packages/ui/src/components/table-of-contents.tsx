@@ -33,15 +33,15 @@ export function TableOfContents({ headings, title = "On this page", offset = 120
   return (
     <nav aria-label={title} className={cn("flex flex-col text-sm", className)}>
       <span className="pb-3 font-mono text-[10px] uppercase tracking-wider text-subtle">{title}</span>
-      <ul className="flex flex-col border-l border-border">
+      <ul className="flex flex-col border-s border-border">
         {headings.map((h) => (
           <li key={h.id}>
             <a
               href={`#${h.id}`}
               aria-current={active === h.id ? "location" : undefined}
               className={cn(
-                "-ml-px block border-l-2 py-1.5 transition-colors",
-                h.level === 3 ? "pl-7" : "pl-4",
+                "-ms-px block border-s-2 py-1.5 transition-colors",
+                h.level === 3 ? "ps-7" : "ps-4",
                 active === h.id ? "border-accent font-medium text-foreground" : "border-transparent text-muted hover:text-foreground",
               )}
             >

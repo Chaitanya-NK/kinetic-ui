@@ -83,7 +83,7 @@ export function FilterBuilder({ fields, value, onChange, className }: FilterBuil
           {value.rules.map((r, i) => (
             <motion.span key={r.id} layout initial={{ scale: 0.8, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.8, opacity: 0 }} className="flex items-center gap-1">
               {i ? <span className="font-mono text-[10px] uppercase text-subtle">{value.join}</span> : null}
-              <span className="flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent-soft py-1 pl-3 pr-1.5 text-xs">
+              <span className="flex items-center gap-1.5 rounded-full border border-accent/50 bg-accent-soft py-1 ps-3 pe-1.5 text-xs">
                 <button type="button" onClick={() => setOpen(true)}>{label(r)}</button>
                 <button type="button" aria-label="Remove filter" onClick={() => set(value.rules.filter((x) => x.id !== r.id))} className="rounded-full p-0.5 hover:bg-background/40"><XIcon size={11} /></button>
               </span>
@@ -166,11 +166,11 @@ export function FilterBuilder({ fields, value, onChange, className }: FilterBuil
                         onChange={(e) => setRuleValue(r.id, f.type === "number" ? e.target.value.replace(/[^\d.,-]/g, "") : e.target.value)}
                       />
                     )}
-                    <button type="button" aria-label="Remove rule" onClick={() => set(value.rules.filter((x) => x.id !== r.id))} className="ml-auto flex size-8 items-center justify-center rounded-lg text-subtle hover:bg-surface-raised hover:text-danger"><XIcon size={14} /></button>
+                    <button type="button" aria-label="Remove rule" onClick={() => set(value.rules.filter((x) => x.id !== r.id))} className="ms-auto flex size-8 items-center justify-center rounded-lg text-subtle hover:bg-surface-raised hover:text-danger"><XIcon size={14} /></button>
                   </motion.div>
                 );
               })}
-              <button type="button" onClick={add} className="ml-16 flex w-fit items-center gap-1 text-xs text-accent"><PlusIcon size={12} /> Add rule</button>
+              <button type="button" onClick={add} className="ms-16 flex w-fit items-center gap-1 text-xs text-accent"><PlusIcon size={12} /> Add rule</button>
             </div>
           </motion.div>
         ) : null}

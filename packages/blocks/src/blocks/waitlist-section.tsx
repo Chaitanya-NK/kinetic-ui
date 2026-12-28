@@ -33,7 +33,7 @@ export function WaitlistSection({
         <Countdown to={launchAt} compact />
         <AnimatePresence mode="wait">
           {joined ? (
-            <motion.div key="in" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex w-full flex-col gap-4 rounded-3xl border border-border bg-surface p-6 text-left">
+            <motion.div key="in" initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} className="flex w-full flex-col gap-4 rounded-3xl border border-border bg-surface p-6 text-start">
               <div className="flex items-baseline justify-between">
                 <span className="text-sm text-muted">Your place in line</span>
                 <span className="font-display text-4xl font-semibold tabular-nums text-accent">
@@ -41,7 +41,7 @@ export function WaitlistSection({
                 </span>
               </div>
               <Progress value={Math.min(100, refs * 34)} label={`${refs}/3 friends invited`} />
-              <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 pl-3">
+              <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 ps-3">
                 <span className="flex-1 truncate font-mono text-xs text-muted">{shareBase + joined.code}</span>
                 <CopyButton value={shareBase + joined.code} label="Copy" onCopied={() => setRefs((r) => Math.min(3, r + 1))} />
               </div>

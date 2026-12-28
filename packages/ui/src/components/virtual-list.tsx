@@ -119,7 +119,7 @@ export function VirtualTable<T>({ rows, columns, rowHeight = 44, height, getKey,
   }, [rows, columns, sort]);
   const { ref, start, end, total } = useWindow(sorted.length, rowHeight, 8);
   const template = columns.map((c) => c.width ?? "1fr").join(" ");
-  const align = (a?: string) => (a === "right" ? "justify-end text-right" : a === "center" ? "justify-center text-center" : "justify-start");
+  const align = (a?: string) => (a === "right" ? "justify-end text-end" : a === "center" ? "justify-center text-center" : "justify-start");
 
   return (
     <div className={cn("relative overflow-hidden rounded-2xl border border-border bg-surface", className)}>
@@ -170,7 +170,7 @@ export function VirtualTable<T>({ rows, columns, rowHeight = 44, height, getKey,
         </div>
       </div>
       {showStats ? (
-        <span className="pointer-events-none absolute bottom-3 right-3 rounded-full border border-border-strong bg-background/85 px-3 py-1 font-mono text-[11px] text-subtle backdrop-blur">
+        <span className="pointer-events-none absolute bottom-3 inset-e-3 rounded-full border border-border-strong bg-background/85 px-3 py-1 font-mono text-[11px] text-subtle backdrop-blur">
           rendering <b className="text-accent">{end - start}</b> of {sorted.length.toLocaleString("en-US")} rows
         </span>
       ) : null}

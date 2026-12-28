@@ -20,7 +20,7 @@ export function BookingWidget({ host = "Maya Kapoor", meeting = "Product demo", 
   return (
     <section className="flex min-h-[640px] items-center justify-center p-6">
       <div className="grid w-full max-w-4xl overflow-hidden rounded-3xl border border-border bg-surface md:grid-cols-[240px_1fr]">
-        <div className="flex flex-col gap-4 border-b border-border p-6 md:border-b-0 md:border-r">
+        <div className="flex flex-col gap-4 border-b border-border p-6 md:border-b-0 md:border-e">
           <Avatar alt={host} color="#7C8CFF" />
           <div>
             <div className="text-sm text-muted">{host}</div>

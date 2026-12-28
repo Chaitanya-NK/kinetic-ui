@@ -69,7 +69,7 @@ export function Sources({ sources, max = 4, className }: { sources: Source[]; ma
           <span className="mt-auto flex items-center gap-1.5 text-subtle">
             <Favicon source={s} />
             <span className="truncate">{host(s.url)}</span>
-            <span className="ml-auto font-mono">{i + 1}</span>
+            <span className="ms-auto font-mono">{i + 1}</span>
           </span>
         </a>
       ))}

@@ -56,7 +56,7 @@ export function TwoFactor({
                 <div className="mx-auto rounded-2xl bg-white p-3 text-[#0b0c0e]">
                   <QrCode value={uri} size={168} />
                 </div>
-                <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 pl-3 text-xs">
+                <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 ps-3 text-xs">
                   <span className="text-subtle">Or enter</span>
                   <code className="flex-1 font-mono tracking-wider">{secret.replace(/(.{4})/g, "$1 ").trim()}</code>
                   <CopyButton value={secret} />

@@ -106,22 +106,19 @@ test.describe("Calendar", () => {
     const day = grid.locator('[aria-selected="true"] button');
     if (!(await day.evaluate((el) => el === document.activeElement))) await day.focus();
     await expect(day).toHaveAttribute("tabindex", "0");
-    await page.keyboard.press("ArrowRight");
-    await page.keyboard.press("Enter");
-    await expect(out(page)).toHaveText("2026-6-16");
-    await page.keyboard.press("ArrowDown");
-    await page.keyboard.press("Enter");
-    await expect(out(page)).toHaveText("2026-6-23");
-    await page.keyboard.press("PageDown");
-    await page.keyboard.press("Enter");
-    await expect(out(page)).toHaveText("2026-7-23");
+    // Focus moves on the next frame; wait for it before pressing Enter.
+    const step = async (key: string, label: RegExp, value: string) => {
+      await page.keyboard.press(key);
+      await expect(page.getByRole("button", { name: label })).toBeFocused();
+      await page.keyboard.press("Enter");
+      await expect(out(page)).toHaveText(value);
+    };
+    await step("ArrowRight", /June 16, 2026/, "2026-6-16");
+    await step("ArrowDown", /June 23, 2026/, "2026-6-23");
+    await step("PageDown", /July 23, 2026/, "2026-7-23");
     await expect(page.getByRole("grid", { name: "July 2026" })).toBeVisible();
-    await page.keyboard.press("Shift+PageUp");
-    await page.keyboard.press("Enter");
-    await expect(out(page)).toHaveText("2025-7-23");
-    await page.keyboard.press("Home");
-    await page.keyboard.press("Enter");
-    await expect(out(page)).toHaveText("2025-7-20");
+    await step("Shift+PageUp", /July 23, 2025/, "2025-7-23");
+    await step("Home", /July 20, 2025/, "2025-7-20");
   });
 
   test("keeps a tab stop after the month buttons change the view", async ({ page }) => {

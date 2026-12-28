@@ -35,7 +35,7 @@ export function TeamRoles() {
         <table className="w-full min-w-[600px] text-sm">
           <thead>
             <tr className="bg-surface">
-              <th className="p-4 text-left font-medium text-subtle">Permission</th>
+              <th className="p-4 text-start font-medium text-subtle">Permission</th>
               {roles.map((r) => <th key={r} className="w-28 p-4 text-center font-semibold">{r}<div className="mt-0.5 text-[10px] font-normal text-subtle">{perms[r].length} perms</div></th>)}
             </tr>
           </thead>
@@ -73,7 +73,7 @@ export function TeamRoles() {
           </tbody>
         </table>
       </div>
-      <motion.div initial={false} animate={{ y: dirty ? 0 : 100, opacity: dirty ? 1 : 0 }} className="absolute inset-x-6 bottom-6 flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-surface-overlay p-3 pl-5 shadow-overlay">
+      <motion.div initial={false} animate={{ y: dirty ? 0 : 100, opacity: dirty ? 1 : 0 }} className="absolute inset-x-6 bottom-6 flex items-center justify-between gap-3 rounded-2xl border border-border-strong bg-surface-overlay p-3 ps-5 shadow-overlay">
         <span className="flex items-center gap-2 text-sm"><Badge variant="warning" size="sm" dot>Unsaved</Badge> You have unsaved permission changes.</span>
         <div className="flex gap-2">
           <Button variant="ghost" size="sm" onClick={() => setPerms(saved)}>Discard</Button>

@@ -18,6 +18,7 @@ import {
   CommandPalette,
   ConfirmDialog,
   DataTable,
+  DirectionProvider,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -488,11 +489,13 @@ const fixtures: Record<HarnessName, () => React.ReactNode> = {
   },
 };
 
-export function HarnessFixture({ name }: { name: HarnessName }) {
+export function HarnessFixture({ name, dir = "ltr" }: { name: HarnessName; dir?: "ltr" | "rtl" }) {
   const F = fixtures[name];
   return (
-    <div className="mx-auto max-w-2xl p-10 outline-none" data-testid="fixture" tabIndex={-1}>
-      <F />
-    </div>
+    <DirectionProvider dir={dir}>
+      <div dir={dir} className="mx-auto max-w-2xl p-10 outline-none" data-testid="fixture" tabIndex={-1}>
+        <F />
+      </div>
+    </DirectionProvider>
   );
 }

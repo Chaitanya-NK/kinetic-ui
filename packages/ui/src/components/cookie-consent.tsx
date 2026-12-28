@@ -39,7 +39,7 @@ function MiniSwitch({ checked, disabled, onChange, label }: { checked: boolean; 
       onClick={() => onChange(!checked)}
       className={cn("relative h-5 w-9 shrink-0 rounded-full transition-colors disabled:opacity-60", checked ? "bg-accent" : "bg-border-strong")}
     >
-      <span className={cn("absolute top-0.5 size-4 rounded-full bg-background transition-[left] duration-200", checked ? "left-[18px]" : "left-0.5")} />
+      <span className={cn("absolute top-0.5 size-4 rounded-full bg-background transition-[left] duration-200", checked ? "inset-s-[18px]" : "inset-s-0.5")} />
     </button>
   );
 }
@@ -109,7 +109,7 @@ export function CookieConsent({
           className={cn(
             "rounded-2xl border border-border-strong bg-surface-raised p-5 text-sm shadow-overlay",
             variant === "card" && "w-[min(400px,calc(100vw-2rem))]",
-            variant === "card" && fixed && "fixed bottom-4 left-4 z-50",
+            variant === "card" && fixed && "fixed bottom-4 inset-s-4 z-50",
             variant === "bar" && "[&_button]:whitespace-nowrap flex w-full flex-col gap-4 md:flex-row md:flex-wrap md:items-center [&>h2]:md:hidden [&>p]:md:mt-0 [&>p]:md:flex-1 [&>div:last-child]:md:mt-0 [&>div:last-child]:md:w-auto [&>div:last-child>button:last-child]:md:w-auto",
             variant === "bar" && fixed && "fixed inset-x-3 bottom-3 z-50 w-auto",
             variant === "modal" && "w-[min(460px,calc(100vw-2rem))] p-7",
@@ -135,7 +135,7 @@ export function CookieConsent({
                       <div className="flex-1">
                         <div className="font-medium">
                           {c.label}
-                          {c.required ? <span className="ml-2 font-mono text-[10px] uppercase text-subtle">Always on</span> : null}
+                          {c.required ? <span className="ms-2 font-mono text-[10px] uppercase text-subtle">Always on</span> : null}
                         </div>
                         {c.description ? <div className="text-xs text-subtle">{c.description}</div> : null}
                       </div>

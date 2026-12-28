@@ -36,7 +36,7 @@ export function ToolCall({ name, title, status, icon, input, output, meta, onApp
   const expandable = input !== undefined || output !== undefined;
   return (
     <div className={cn("overflow-hidden rounded-xl border border-border bg-surface text-sm", status === "error" && "border-danger/40", className)}>
-      <button type="button" disabled={!expandable} aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-left">
+      <button type="button" disabled={!expandable} aria-expanded={open} onClick={() => setOpen(!open)} className="flex w-full items-center gap-2.5 px-3 py-2.5 text-start">
         <span className="flex size-6 shrink-0 items-center justify-center rounded-md bg-surface-raised text-muted [&_svg]:size-3.5">{icon ?? <span className="font-mono text-[10px]">fn</span>}</span>
         <span className="flex min-w-0 flex-1 items-baseline gap-2">
           <span className="truncate font-medium text-foreground">{title ?? name}</span>

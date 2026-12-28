@@ -62,7 +62,7 @@ export function RatingSummary({ counts, aspects, onFilter, className }: RatingSu
                 <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-raised">
                   <motion.span className="block h-full rounded-full bg-[#F5C451]" initial={{ width: 0 }} animate={{ width: `${total ? (n / total) * 100 : 0}%` }} transition={{ type: "spring", stiffness: 90, damping: 20, delay: (5 - s) * 0.05 }} />
                 </span>
-                <span className="w-10 text-right font-mono text-subtle">{total ? Math.round((n / total) * 100) : 0}%</span>
+                <span className="w-10 text-end font-mono text-subtle">{total ? Math.round((n / total) * 100) : 0}%</span>
               </button>
             );
           })}

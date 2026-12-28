@@ -89,7 +89,7 @@ export function Ticket({
     >
       {/* main */}
       <div
-        className={cn("relative flex overflow-hidden bg-surface-raised", h ? "w-[22rem] flex-col rounded-l-[18px]" : "w-[19rem] flex-col rounded-t-[18px]")}
+        className={cn("relative flex overflow-hidden bg-surface-raised", h ? "w-[22rem] flex-col rounded-s-[18px]" : "w-[19rem] flex-col rounded-t-[18px]")}
         style={{ mask: mask("end"), WebkitMask: mask("end") }}
       >
         {art && (
@@ -156,17 +156,17 @@ export function Ticket({
             }
             className={cn(
               "relative flex items-center justify-center bg-surface-raised outline-none focus-visible:ring-2 focus-visible:ring-ring",
-              h ? "w-36 flex-col gap-2 rounded-r-[18px] border-l-2 border-dashed border-border px-4 py-5" : "w-[19rem] flex-row gap-4 rounded-b-[18px] border-t-2 border-dashed border-border p-4",
+              h ? "w-36 flex-col gap-2 rounded-e-[18px] border-s-2 border-dashed border-border px-4 py-5" : "w-[19rem] flex-row gap-4 rounded-b-[18px] border-t-2 border-dashed border-border p-4",
               tearable && !reduced && (h ? "cursor-grab active:cursor-grabbing" : "cursor-grab active:cursor-grabbing"),
             )}
           >
             {tearable && <span className="sr-only">Tear off the stub. </span>}
             <motion.div
               aria-hidden
-              className={cn("pointer-events-none absolute bg-accent/70", h ? "-left-[2px] top-0 h-full w-[2px]" : "-top-[2px] left-0 h-[2px] w-full")}
+              className={cn("pointer-events-none absolute bg-accent/70", h ? "-inset-s-[2px] top-0 h-full w-[2px]" : "-top-[2px] inset-s-0 h-[2px] w-full")}
               style={{ opacity: strain }}
             />
-            <div className={cn("text-center", !h && "order-2 text-left")}>
+            <div className={cn("text-center", !h && "order-2 text-start")}>
               <div className="font-mono text-[10px] uppercase tracking-[0.18em] text-subtle">{stubLabel}</div>
               {!h && <div className="mt-1 font-mono text-xs text-muted">{codeLabel ?? code}</div>}
               {!h && tearable && <div className="mt-2 text-[11px] text-subtle">Pull down to tear</div>}

@@ -152,7 +152,7 @@ export function ReactionBar({ reactions, onToggle, className }: ReactionBarProps
         trigger={
           <button type="button" aria-label="Add reaction" className="flex h-7 items-center rounded-full border border-dashed border-border-strong px-2.5 text-sm text-subtle hover:text-foreground">
             +
-            <svg viewBox="0 0 24 24" className="ml-1 size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
+            <svg viewBox="0 0 24 24" className="ms-1 size-4" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round" aria-hidden>
               <circle cx="12" cy="12" r="9" />
               <path d="M8 14s1.5 2 4 2 4-2 4-2M9 9h.01M15 9h.01" />
             </svg>

@@ -111,7 +111,7 @@ export function UploadQueue({ upload, concurrency = 2, accept, maxSizeMB = 100, 
         <AnimatePresence initial={false}>
           {items.map((it) => (
             <motion.li key={it.id} layout initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, x: 40 }} className={cn("relative flex items-center gap-3 overflow-hidden rounded-xl border bg-surface p-3", it.status === "error" ? "border-danger/40" : "border-border")}>
-              <motion.span className="absolute inset-y-0 left-0 bg-accent-soft/40" animate={{ width: `${it.progress * 100}%` }} transition={{ ease: "linear" }} aria-hidden />
+              <motion.span className="absolute inset-y-0 inset-s-0 bg-accent-soft/40" animate={{ width: `${it.progress * 100}%` }} transition={{ ease: "linear" }} aria-hidden />
               <span className="relative flex size-9 shrink-0 items-center justify-center rounded-lg bg-surface-raised text-muted">{iconFor(it.file)}</span>
               <div className="relative flex min-w-0 flex-1 flex-col">
                 <span className="truncate text-sm font-medium">{it.file.name}</span>

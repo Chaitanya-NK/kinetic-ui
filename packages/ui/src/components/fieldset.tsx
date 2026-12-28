@@ -23,7 +23,7 @@ export function Fieldset({ legend, description, variant = "default", className, 
       )}
       {...props}
     >
-      {legend && <legend className={cn("font-display text-sm font-semibold text-foreground", variant !== "unstyled" && "-ml-1 px-1")}>{legend}</legend>}
+      {legend && <legend className={cn("font-display text-sm font-semibold text-foreground", variant !== "unstyled" && "-ms-1 px-1")}>{legend}</legend>}
       {description && (
         <p id={`${id}-desc`} className="mb-4 mt-1 text-xs text-subtle">
           {description}

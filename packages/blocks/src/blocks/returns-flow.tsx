@@ -38,7 +38,7 @@ export function ReturnsFlow() {
               <motion.span animate={{ background: i < step ? "var(--kn-accent)" : i === step ? "var(--kn-surface-overlay)" : "transparent" }} className={`flex size-6 items-center justify-center rounded-full border text-[11px] ${i < step ? "border-accent text-accent-foreground" : "border-border-strong"}`}>{i < step ? <CheckIcon size={12} strokeWidth={3} /> : i + 1}</motion.span>
               <span className="hidden sm:inline">{s}</span>
             </span>
-            {i < steps.length - 1 ? <span className="relative h-px flex-1 bg-border"><motion.span animate={{ width: i < step ? "100%" : "0%" }} className="absolute inset-y-0 left-0 bg-accent" /></span> : null}
+            {i < steps.length - 1 ? <span className="relative h-px flex-1 bg-border"><motion.span animate={{ width: i < step ? "100%" : "0%" }} className="absolute inset-y-0 inset-s-0 bg-accent" /></span> : null}
           </React.Fragment>
         ))}
       </div>
@@ -52,7 +52,7 @@ export function ReturnsFlow() {
                 {items.map((it) => {
                   const on = picked.includes(it.id);
                   return (
-                    <button key={it.id} type="button" aria-pressed={on} onClick={() => setPicked((p) => (on ? p.filter((x) => x !== it.id) : [...p, it.id]))} className={`flex items-center gap-4 rounded-2xl border p-3 text-left transition-colors ${on ? "border-accent bg-accent-soft/30" : "border-border hover:border-border-strong"}`}>
+                    <button key={it.id} type="button" aria-pressed={on} onClick={() => setPicked((p) => (on ? p.filter((x) => x !== it.id) : [...p, it.id]))} className={`flex items-center gap-4 rounded-2xl border p-3 text-start transition-colors ${on ? "border-accent bg-accent-soft/30" : "border-border hover:border-border-strong"}`}>
                       <span className="size-14 rounded-xl" style={{ background: `radial-gradient(circle at 50% 60%, ${it.hue}, var(--kn-surface-raised) 70%)` }} />
                       <span className="flex flex-1 flex-col"><span className="font-medium">{it.name}</span><span className="text-xs text-subtle">{it.size}</span></span>
                       <span className="font-mono">${it.price}</span>
@@ -79,11 +79,11 @@ export function ReturnsFlow() {
                 <h2 className="font-display text-xl font-semibold">Refund and return method</h2>
                 <div className="grid grid-cols-2 gap-2">
                   {[["original", "Original payment", "3–5 business days"], ["credit", "Store credit +$10", "Instant, never expires"]].map(([id, l, h]) => (
-                    <button key={id} type="button" aria-pressed={refund === id} onClick={() => setRefund(id!)} className={`rounded-2xl border p-3 text-left ${refund === id ? "border-accent bg-accent-soft/30" : "border-border"}`}><div className="text-sm font-medium">{l}</div><div className="text-xs text-subtle">{h}</div></button>
+                    <button key={id} type="button" aria-pressed={refund === id} onClick={() => setRefund(id!)} className={`rounded-2xl border p-3 text-start ${refund === id ? "border-accent bg-accent-soft/30" : "border-border"}`}><div className="text-sm font-medium">{l}</div><div className="text-xs text-subtle">{h}</div></button>
                   ))}
                 </div>
                 {methods.map((m) => (
-                  <button key={m.id} type="button" aria-pressed={method === m.id} onClick={() => setMethod(m.id)} className={`flex items-center gap-3 rounded-2xl border p-3 text-left ${method === m.id ? "border-accent bg-accent-soft/30" : "border-border"}`}>
+                  <button key={m.id} type="button" aria-pressed={method === m.id} onClick={() => setMethod(m.id)} className={`flex items-center gap-3 rounded-2xl border p-3 text-start ${method === m.id ? "border-accent bg-accent-soft/30" : "border-border"}`}>
                     <span className="flex size-10 items-center justify-center rounded-xl bg-surface-raised"><m.icon size={17} /></span>
                     <span><span className="block text-sm font-medium">{m.label}</span><span className="text-xs text-subtle">{m.hint}</span></span>
                   </button>

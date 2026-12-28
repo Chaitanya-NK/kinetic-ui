@@ -43,7 +43,7 @@ export function Presence({ users, max = 4, size = 32, className }: { users: Pres
                   >
                     {u.avatar ? <img src={u.avatar} alt="" className="size-full object-cover" /> : initials(u.name)}
                   </span>
-                  {u.status ? <span className={cn("absolute -bottom-0.5 -right-0.5 size-2.5 rounded-full ring-2 ring-background", dot[u.status])} /> : null}
+                  {u.status ? <span className={cn("absolute -bottom-0.5 -inset-e-0.5 size-2.5 rounded-full ring-2 ring-background", dot[u.status])} /> : null}
                 </motion.span>
               </TooltipPrimitive.Trigger>
               <TooltipPrimitive.Portal>
@@ -56,7 +56,7 @@ export function Presence({ users, max = 4, size = 32, className }: { users: Pres
           ))}
         </AnimatePresence>
         {extra > 0 ? (
-          <span className="relative ml-1 flex items-center justify-center rounded-full bg-surface-overlay font-mono text-[11px] font-semibold text-muted ring-2 ring-background" style={{ width: size, height: size }}>
+          <span className="relative ms-1 flex items-center justify-center rounded-full bg-surface-overlay font-mono text-[11px] font-semibold text-muted ring-2 ring-background" style={{ width: size, height: size }}>
             +{extra}
           </span>
         ) : null}

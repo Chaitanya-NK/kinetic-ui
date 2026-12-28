@@ -61,7 +61,7 @@ export function InvoicePreview({ invoice, className }: { invoice: InvoiceData; c
       </div>
       <div ref={ref} className="relative overflow-hidden rounded-2xl bg-white p-10 text-[13px] text-[#1f2328] shadow-[0_20px_60px_-25px_rgba(0,0,0,0.5)]">
         {invoice.status === "paid" ? (
-          <span className="pointer-events-none absolute right-10 top-24 rotate-[-14deg] rounded-lg border-4 border-[#1a7f37]/70 px-4 py-1 font-display text-3xl font-bold tracking-widest text-[#1a7f37]/70">PAID</span>
+          <span className="pointer-events-none absolute inset-e-10 top-24 rotate-[-14deg] rounded-lg border-4 border-[#1a7f37]/70 px-4 py-1 font-display text-3xl font-bold tracking-widest text-[#1a7f37]/70">PAID</span>
         ) : null}
         <div className="flex items-start justify-between gap-6">
           <div className="flex flex-col gap-1">
@@ -70,7 +70,7 @@ export function InvoicePreview({ invoice, className }: { invoice: InvoiceData; c
             {invoice.from.lines?.map((l) => <span key={l} className="text-[#57606a]">{l}</span>)}
             {invoice.from.taxId ? <span className="text-[#57606a]">GSTIN {invoice.from.taxId}</span> : null}
           </div>
-          <div className="flex flex-col items-end gap-1 text-right">
+          <div className="flex flex-col items-end gap-1 text-end">
             <span className="font-display text-3xl font-semibold tracking-tight">Invoice</span>
             <span className="font-mono text-[#57606a]">{invoice.number}</span>
             {invoice.status ? <span className={cn("mt-1 rounded-full px-2.5 py-0.5 text-[11px] font-semibold uppercase", statusStyle[invoice.status])}>{invoice.status}</span> : null}
@@ -96,11 +96,11 @@ export function InvoicePreview({ invoice, className }: { invoice: InvoiceData; c
         </div>
         <table className="mt-6 w-full">
           <thead>
-            <tr className="border-b border-[#d0d7de] text-left text-[11px] uppercase tracking-wider text-[#57606a]">
+            <tr className="border-b border-[#d0d7de] text-start text-[11px] uppercase tracking-wider text-[#57606a]">
               <th className="pb-2 font-medium">Description</th>
-              <th className="pb-2 text-right font-medium">Qty</th>
-              <th className="pb-2 text-right font-medium">Rate</th>
-              <th className="pb-2 text-right font-medium">Amount</th>
+              <th className="pb-2 text-end font-medium">Qty</th>
+              <th className="pb-2 text-end font-medium">Rate</th>
+              <th className="pb-2 text-end font-medium">Amount</th>
             </tr>
           </thead>
           <tbody>
@@ -110,14 +110,14 @@ export function InvoicePreview({ invoice, className }: { invoice: InvoiceData; c
                   <div className="font-medium">{it.description}</div>
                   {it.detail ? <div className="text-[#57606a]">{it.detail}</div> : null}
                 </td>
-                <td className="py-3 text-right tabular-nums">{it.qty}</td>
-                <td className="py-3 text-right tabular-nums">{fmt.format(it.price)}</td>
-                <td className="py-3 text-right font-medium tabular-nums">{fmt.format(it.qty * it.price)}</td>
+                <td className="py-3 text-end tabular-nums">{it.qty}</td>
+                <td className="py-3 text-end tabular-nums">{fmt.format(it.price)}</td>
+                <td className="py-3 text-end font-medium tabular-nums">{fmt.format(it.qty * it.price)}</td>
               </tr>
             ))}
           </tbody>
         </table>
-        <div className="mt-4 ml-auto flex w-64 flex-col gap-1.5">
+        <div className="mt-4 ms-auto flex w-64 flex-col gap-1.5">
           <div className="flex justify-between"><span className="text-[#57606a]">Subtotal</span><span className="tabular-nums">{fmt.format(subtotal)}</span></div>
           {discount ? <div className="flex justify-between"><span className="text-[#57606a]">Discount</span><span className="tabular-nums">−{fmt.format(discount)}</span></div> : null}
           {invoice.taxRate ? <div className="flex justify-between"><span className="text-[#57606a]">{invoice.taxLabel ?? "Tax"} ({Math.round(invoice.taxRate * 100)}%)</span><span className="tabular-nums">{fmt.format(tax)}</span></div> : null}

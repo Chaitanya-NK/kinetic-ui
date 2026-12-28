@@ -46,7 +46,7 @@ export function OtpInput({
   const focus = (i: number) => refs.current[Math.max(0, Math.min(length - 1, i))]?.focus();
 
   return (
-    <div role="group" aria-label={rest["aria-label"] ?? "One-time code"} className={cn("flex items-center gap-2", className)}>
+    <div role="group" dir="ltr" aria-label={rest["aria-label"] ?? "One-time code"} className={cn("flex items-center gap-2", className)}>
       {Array.from({ length }).map((_, i) => (
         <React.Fragment key={i}>
           {groupAfter && i === groupAfter ? <span aria-hidden className="h-0.5 w-2.5 rounded bg-border-strong" /> : null}

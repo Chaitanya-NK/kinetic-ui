@@ -36,13 +36,13 @@ export function VersionHistory({ versions, selected, onSelect, onRestore, onComp
     <div className={cn("flex flex-col overflow-hidden rounded-2xl border border-border bg-surface", className)}>
       <div className="flex items-center gap-2 border-b border-border px-4 py-3">
         <span className="text-sm font-semibold">Version history</span>
-        <label className="ml-auto flex cursor-pointer items-center gap-2 text-xs text-muted">
+        <label className="ms-auto flex cursor-pointer items-center gap-2 text-xs text-muted">
           <Checkbox checked={onlyNamed} onCheckedChange={(c) => setOnlyNamed(c === true)} className="size-4 rounded-[5px]" />
           Named only
         </label>
       </div>
       <ol className="relative flex flex-col py-2">
-        <span className="absolute bottom-4 left-[27px] top-4 w-px bg-border" aria-hidden />
+        <span className="absolute bottom-4 inset-s-[27px] top-4 w-px bg-border" aria-hidden />
         {list.map((v) => {
           const isSel = selected === v.id;
           const inCompare = compare.includes(v.id);
@@ -51,7 +51,7 @@ export function VersionHistory({ versions, selected, onSelect, onRestore, onComp
               <button
                 type="button"
                 onClick={() => onSelect?.(v)}
-                className={cn("flex w-full items-start gap-3 px-4 py-2.5 text-left transition-colors hover:bg-surface-raised", isSel && "bg-accent-soft/50")}
+                className={cn("flex w-full items-start gap-3 px-4 py-2.5 text-start transition-colors hover:bg-surface-raised", isSel && "bg-accent-soft/50")}
               >
                 <span
                   className={cn("relative z-[1] mt-1 size-[11px] shrink-0 rounded-full ring-4 ring-surface", v.label || v.current ? "bg-accent" : "bg-border-strong")}
@@ -69,7 +69,7 @@ export function VersionHistory({ versions, selected, onSelect, onRestore, onComp
                   {v.changes ? <span className="truncate text-xs text-muted">{v.changes}</span> : null}
                 </span>
               </button>
-              <div className={cn("absolute right-3 top-2.5 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100", (isSel || inCompare) && "opacity-100")}>
+              <div className={cn("absolute inset-e-3 top-2.5 flex gap-1 opacity-0 transition-opacity group-hover:opacity-100 group-focus-within:opacity-100", (isSel || inCompare) && "opacity-100")}>
                 {onCompare && !v.current ? (
                   <button
                     type="button"

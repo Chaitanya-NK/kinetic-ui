@@ -217,7 +217,7 @@ function NotificationsDemo() {
     { id: "4", title: <><b>Rosa</b> resolved your comment</>, time: "Yesterday", icon: av("RS", "#F0A3D0"), read: true },
   ]);
   return (
-    <div className="flex h-[440px] w-full justify-end pr-8 pt-2">
+    <div className="flex h-[440px] w-full justify-end pe-8 pt-2">
       <NotificationCenter notifications={items} onChange={setItems} onOpenSettings={() => toast("Settings")} />
     </div>
   );

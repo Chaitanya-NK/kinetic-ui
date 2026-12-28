@@ -46,7 +46,7 @@ export function OnboardingChecklist({ title = "Get started", tasks, onToggle, on
           <span className="text-xs text-subtle">{done} of {tasks.length} done</span>
         </div>
         <button type="button" aria-label={collapsed ? "Expand" : "Collapse"} aria-expanded={!collapsed} onClick={() => setCollapsed(!collapsed)} className="flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-raised">
-          <ChevronDownIcon size={16} className={cn("transition-transform", collapsed && "-rotate-90")} />
+          <ChevronDownIcon size={16} className={cn("transition-transform", collapsed && "-rotate-90 rtl:rotate-90")} />
         </button>
         {onDismiss ? (
           <button type="button" aria-label="Dismiss" onClick={onDismiss} className="flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-raised">
@@ -76,7 +76,7 @@ export function OnboardingChecklist({ title = "Get started", tasks, onToggle, on
                       >
                         <AnimatePresence>{t.done ? <motion.span initial={{ scale: 0 }} animate={{ scale: 1 }} exit={{ scale: 0 }}><CheckIcon size={13} strokeWidth={3} /></motion.span> : null}</AnimatePresence>
                       </button>
-                      <button type="button" onClick={() => setOpen(isOpen ? null : t.id)} className="flex flex-1 items-center gap-2 text-left">
+                      <button type="button" onClick={() => setOpen(isOpen ? null : t.id)} className="flex flex-1 items-center gap-2 text-start">
                         <span className={cn("flex-1 text-sm font-medium", t.done && "text-subtle line-through")}>{t.title}</span>
                         {t.time && !t.done ? <span className="font-mono text-[10px] text-subtle">{t.time}</span> : null}
                       </button>
@@ -84,7 +84,7 @@ export function OnboardingChecklist({ title = "Get started", tasks, onToggle, on
                     <AnimatePresence initial={false}>
                       {isOpen && !t.done && (t.description || t.action) ? (
                         <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} className="overflow-hidden">
-                          <div className="flex flex-col gap-3 px-2.5 pb-3 pl-11">
+                          <div className="flex flex-col gap-3 px-2.5 pb-3 ps-11">
                             {t.description ? <p className="text-sm text-muted">{t.description}</p> : null}
                             {t.action ? (
                               <button type="button" onClick={t.action.onClick} className="flex h-8 w-fit items-center gap-1.5 rounded-lg bg-accent px-3 text-xs font-semibold text-accent-foreground">

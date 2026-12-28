@@ -102,6 +102,7 @@ export * from "./components/leaderboard";
 export * from "./components/lightbox";
 export * from "./components/live-cursors";
 export * from "./components/loading-overlay";
+export * from "./components/locale-provider";
 export * from "./components/log-viewer";
 export * from "./components/mac-window";
 export * from "./components/markdown-editor";

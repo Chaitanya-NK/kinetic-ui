@@ -53,7 +53,7 @@ export const JsonInput = React.forwardRef<HTMLTextAreaElement, JsonInputProps>(
     return (
       <div className={cn("flex flex-col gap-1.5", className)}>
         <div className="relative">
-          <textarea
+          <textarea dir="ltr"
             ref={ref}
             id={fieldId}
             value={value}

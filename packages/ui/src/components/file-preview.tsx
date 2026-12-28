@@ -52,7 +52,7 @@ export function FilePreview({ file, height = 440, className }: { file: PreviewFi
         <div className="h-full overflow-auto">
           <table className="w-full text-sm">
             <thead className="sticky top-0 bg-surface-raised">
-              <tr>{rows[0]?.map((h, i) => <th key={i} className="border-b border-border px-3 py-2 text-left font-medium">{h}</th>)}</tr>
+              <tr>{rows[0]?.map((h, i) => <th key={i} className="border-b border-border px-3 py-2 text-start font-medium">{h}</th>)}</tr>
             </thead>
             <tbody>
               {rows.slice(1).map((r, i) => (

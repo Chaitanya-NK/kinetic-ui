@@ -112,7 +112,7 @@ export function ContactCard({ contact, avatar, className }: ContactCardProps) {
       <motion.div className="relative aspect-[1.6/1] [transform-style:preserve-3d]" animate={{ rotateY: flipped ? 180 : 0 }} transition={{ type: "spring", stiffness: 160, damping: 20 }}>
         {/* front */}
         <div className="absolute inset-0 flex flex-col justify-between overflow-hidden rounded-3xl border border-border-strong bg-[linear-gradient(140deg,var(--kn-surface-raised),var(--kn-surface))] p-5 [backface-visibility:hidden]">
-          <div className="absolute -right-12 -top-12 size-40 rounded-full bg-accent/20 blur-2xl" aria-hidden />
+          <div className="absolute -inset-e-12 -top-12 size-40 rounded-full bg-accent/20 blur-2xl" aria-hidden />
           <div className="relative flex items-start gap-3">
             <span className="flex size-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl bg-accent font-display text-lg font-bold text-accent-foreground">{avatar ?? initials}</span>
             <div className="min-w-0">
@@ -131,7 +131,7 @@ export function ContactCard({ contact, avatar, className }: ContactCardProps) {
                 <SocialIcon network={detectNetwork(s.url)} size={14} />
               </a>
             ))}
-            <button type="button" onClick={() => setFlipped(true)} className="ml-auto rounded-lg px-2 py-1 font-mono text-[11px] text-accent hover:bg-accent-soft">
+            <button type="button" onClick={() => setFlipped(true)} className="ms-auto rounded-lg px-2 py-1 font-mono text-[11px] text-accent hover:bg-accent-soft">
               QR ↻
             </button>
           </div>

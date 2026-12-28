@@ -28,7 +28,7 @@ export function HeroCentered({
       <GridBackground className="-z-10 opacity-60" />
       <div className="pointer-events-none absolute left-1/2 top-0 -z-10 h-[420px] w-[720px] -translate-x-1/2 rounded-full bg-accent/20 blur-[120px]" />
       <div className="flex max-w-3xl flex-col items-center gap-7 text-center">
-        <motion.a {...fade(0)} href="#changelog" className="group flex items-center gap-2 rounded-full border border-border-strong bg-surface/70 py-1 pl-1 pr-3 text-sm backdrop-blur">
+        <motion.a {...fade(0)} href="#changelog" className="group flex items-center gap-2 rounded-full border border-border-strong bg-surface/70 py-1 ps-1 pe-3 text-sm backdrop-blur">
           <span className="rounded-full bg-accent px-2 py-0.5 font-mono text-[10px] font-semibold uppercase text-accent-foreground">New</span>
           {announcement}
           <ArrowRightIcon size={14} className="text-subtle transition-transform group-hover:translate-x-0.5" />
@@ -53,7 +53,7 @@ export function HeroCentered({
             </Button>
           </Magnetic>
         </motion.div>
-        <motion.div {...fade(0.32)} className="flex items-center gap-2 rounded-xl border border-border bg-surface/80 py-1.5 pl-4 pr-1.5 font-mono text-sm backdrop-blur">
+        <motion.div {...fade(0.32)} className="flex items-center gap-2 rounded-xl border border-border bg-surface/80 py-1.5 ps-4 pe-1.5 font-mono text-sm backdrop-blur">
           <span className="text-accent">$</span>
           <span className="text-muted">{command}</span>
           <CopyButton value={command} />

@@ -34,13 +34,13 @@ export function OrderHistory() {
           const isOpen = open === o.id;
           return (
             <motion.li key={o.id} layout className="overflow-hidden rounded-2xl border border-border bg-surface">
-              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : o.id)} className="flex w-full flex-wrap items-center gap-x-6 gap-y-2 p-4 text-left hover:bg-surface-raised/50">
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : o.id)} className="flex w-full flex-wrap items-center gap-x-6 gap-y-2 p-4 text-start hover:bg-surface-raised/50">
                 <div className="flex -space-x-3">
                   {o.items.map((i) => <span key={i.name} className="size-11 rounded-xl border-2 border-surface" style={{ background: `radial-gradient(circle at 50% 60%, ${i.hue}, var(--kn-surface-raised) 70%)` }} />)}
                 </div>
                 <div className="flex min-w-32 flex-1 flex-col"><span className="font-mono text-sm">{o.id}</span><span className="text-xs text-subtle">{o.date} · {o.items.reduce((a, i) => a + i.qty, 0)} items</span></div>
                 <Badge variant={v[o.status]} size="sm" dot={o.status === "Shipped" ? "pulse" : true}>{o.status}</Badge>
-                <span className="w-16 text-right font-mono font-semibold">${o.total}</span>
+                <span className="w-16 text-end font-mono font-semibold">${o.total}</span>
                 <motion.span animate={{ rotate: isOpen ? 180 : 0 }}><ChevronDownIcon size={16} className="text-subtle" /></motion.span>
               </button>
               <AnimatePresence initial={false}>

@@ -3,11 +3,11 @@ import { cn } from "@kineticui/core";
 
 const tones = { accent: "bg-accent text-accent-foreground", danger: "bg-danger text-background", success: "bg-success text-background", warning: "bg-warning text-background", info: "bg-info text-background", neutral: "bg-foreground text-background" } as const;
 const positions = {
-  "top-end": "right-0 top-0 translate-x-1/3 -translate-y-1/3",
-  "top-start": "left-0 top-0 -translate-x-1/3 -translate-y-1/3",
-  "bottom-end": "bottom-0 right-0 translate-x-1/3 translate-y-1/3",
-  "bottom-start": "bottom-0 left-0 -translate-x-1/3 translate-y-1/3",
-  "middle-end": "right-0 top-1/2 translate-x-1/2 -translate-y-1/2",
+  "top-end": "inset-e-0 top-0 translate-x-1/3 -translate-y-1/3",
+  "top-start": "inset-s-0 top-0 -translate-x-1/3 -translate-y-1/3",
+  "bottom-end": "bottom-0 inset-e-0 translate-x-1/3 translate-y-1/3",
+  "bottom-start": "bottom-0 inset-s-0 -translate-x-1/3 translate-y-1/3",
+  "middle-end": "inset-e-0 top-1/2 translate-x-1/2 -translate-y-1/2",
 } as const;
 
 export type IndicatorProps = {

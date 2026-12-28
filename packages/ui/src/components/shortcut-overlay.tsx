@@ -107,7 +107,7 @@ export function ShortcutOverlay({ shortcuts, openKey = "?", open: controlled, on
         <DialogPrimitive.Content className="fixed left-1/2 top-[12%] z-50 flex max-h-[76vh] w-[min(640px,calc(100vw-2rem))] -translate-x-1/2 flex-col overflow-hidden rounded-2xl border border-border-strong bg-surface-raised shadow-overlay outline-none data-[state=open]:animate-[kn-pop_0.18s_var(--ease-kn-out)]">
           <div className="flex items-center gap-3 border-b border-border px-5 py-4">
             <DialogPrimitive.Title className="font-semibold">Keyboard shortcuts</DialogPrimitive.Title>
-            <label className="ml-auto flex h-9 items-center gap-2 rounded-lg bg-background px-3">
+            <label className="ms-auto flex h-9 items-center gap-2 rounded-lg bg-background px-3">
               <SearchIcon size={14} className="text-subtle" />
               <input autoFocus value={q} onChange={(e) => setQ(e.target.value)} placeholder="Filter" aria-label="Filter shortcuts" className="w-32 bg-transparent text-sm outline-none" />
             </label>

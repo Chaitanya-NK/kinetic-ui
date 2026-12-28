@@ -90,7 +90,7 @@ export function WeekCalendar({ events, date, startHour = 8, endHour = 19, weekSt
         <h3 className="font-display text-base font-semibold">
           {MONTHS[week[0]!.getMonth()]} {week[0]!.getFullYear()}
         </h3>
-        <div className="ml-auto flex items-center gap-1">
+        <div className="ms-auto flex items-center gap-1">
           <button type="button" onClick={() => setAnchor(new Date())} className="h-8 rounded-lg border border-border px-3 text-xs hover:bg-surface-raised">
             Today
           </button>
@@ -117,7 +117,7 @@ export function WeekCalendar({ events, date, startHour = 8, endHour = 19, weekSt
       <div className="relative grid max-h-[420px] grid-cols-[52px_repeat(7,minmax(0,1fr))] overflow-y-auto">
         <div>
           {hours.map((h) => (
-            <div key={h} className="relative pr-2 text-right font-mono text-[10px] text-subtle" style={{ height: HOUR }}>
+            <div key={h} className="relative pe-2 text-end font-mono text-[10px] text-subtle" style={{ height: HOUR }}>
               <span className="-translate-y-1/2 inline-block">{h % 12 || 12}{h < 12 ? "am" : "pm"}</span>
             </div>
           ))}
@@ -127,7 +127,7 @@ export function WeekCalendar({ events, date, startHour = 8, endHour = 19, weekSt
           const pos = layout(dayEvents);
           const isToday = mounted && now && sameDay(d, now);
           return (
-            <div key={d.toISOString()} className="relative border-l border-border">
+            <div key={d.toISOString()} className="relative border-s border-border">
               {hours.map((h) => (
                 <button
                   key={h}
@@ -148,7 +148,7 @@ export function WeekCalendar({ events, date, startHour = 8, endHour = 19, weekSt
                     key={e.id}
                     type="button"
                     onClick={() => onEventClick?.(e)}
-                    className="absolute overflow-hidden rounded-lg border-l-[3px] px-2 py-1 text-left text-[11px] leading-tight transition-[filter] hover:brightness-110"
+                    className="absolute overflow-hidden rounded-lg border-s-[3px] px-2 py-1 text-start text-[11px] leading-tight transition-[filter] hover:brightness-110"
                     style={{
                       top: t + 1,
                       height: h,
@@ -165,7 +165,7 @@ export function WeekCalendar({ events, date, startHour = 8, endHour = 19, weekSt
               })}
               {isToday && now && now.getHours() >= startHour && now.getHours() < endHour ? (
                 <div className="pointer-events-none absolute inset-x-0 z-[1] h-0.5 bg-danger" style={{ top: top(now) }}>
-                  <span className="absolute -left-1 -top-[3px] size-2 rounded-full bg-danger" />
+                  <span className="absolute -inset-s-1 -top-[3px] size-2 rounded-full bg-danger" />
                 </div>
               ) : null}
             </div>

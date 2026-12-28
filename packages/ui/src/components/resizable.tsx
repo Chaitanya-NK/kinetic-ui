@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@kineticui/core";
+import { cn, isRtl } from "@kineticui/core";
 
 type PanelConfig = { defaultSize?: number; minSize: number; maxSize: number; collapsible: boolean; collapsedSize: number };
 
@@ -115,11 +115,13 @@ export function ResizablePanelGroup({ direction = "horizontal", autoSaveId, onLa
     const rect = el.getBoundingClientRect();
     const span = direction === "horizontal" ? rect.width : rect.height;
     const start = direction === "horizontal" ? e.clientX : e.clientY;
+    // Horizontal panels mirror in RTL: dragging left grows the first panel.
+    const sign = direction === "horizontal" && isRtl(el) ? -1 : 1;
     const base = sizes;
     setDragging(h);
     const move = (ev: PointerEvent) => {
       const pos = direction === "horizontal" ? ev.clientX : ev.clientY;
-      setSizes(resizePair(base, h, ((pos - start) / span) * 100));
+      setSizes(resizePair(base, h, (((pos - start) * sign) / span) * 100));
     };
     const up = () => {
       window.removeEventListener("pointermove", move);
@@ -205,8 +207,9 @@ export function ResizableHandle({ withGrip = true, className, label = "Resize" }
       onDoubleClick={ctx.reset}
       onKeyDown={(e) => {
         const step = e.shiftKey ? 10 : 2;
-        const back = horizontal ? "ArrowLeft" : "ArrowUp";
-        const fwd = horizontal ? "ArrowRight" : "ArrowDown";
+        const rtl = horizontal && isRtl(e.currentTarget);
+        const back = horizontal ? (rtl ? "ArrowRight" : "ArrowLeft") : "ArrowUp";
+        const fwd = horizontal ? (rtl ? "ArrowLeft" : "ArrowRight") : "ArrowDown";
         if (e.key === back || e.key === fwd) {
           e.preventDefault();
           ctx.nudge(h, e.key === fwd ? step : -step);
@@ -222,7 +225,7 @@ export function ResizableHandle({ withGrip = true, className, label = "Resize" }
         "group relative flex shrink-0 items-center justify-center outline-none",
         horizontal ? "w-px cursor-col-resize bg-border" : "h-px cursor-row-resize bg-border",
         "after:absolute after:content-['']",
-        horizontal ? "after:inset-y-0 after:-left-1.5 after:w-3" : "after:inset-x-0 after:-top-1.5 after:h-3",
+        horizontal ? "after:inset-y-0 after:-inset-s-1.5 after:w-3" : "after:inset-x-0 after:-top-1.5 after:h-3",
         "transition-colors hover:bg-accent focus-visible:bg-accent data-[active]:bg-accent",
         className,
       )}

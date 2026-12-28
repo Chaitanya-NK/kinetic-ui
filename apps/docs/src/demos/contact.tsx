@@ -56,7 +56,7 @@ export function DemoVerification({ onVerified }: { onVerified: () => void }) {
         <span className="size-6 rounded-full border-2 border-dashed border-success animate-kn-spin" />
       )}
       <span>{ok ? "Success!" : "Verifying…"}</span>
-      <span className="ml-auto font-mono text-[10px] uppercase text-subtle">Human check</span>
+      <span className="ms-auto font-mono text-[10px] uppercase text-subtle">Human check</span>
     </div>
   );
 }

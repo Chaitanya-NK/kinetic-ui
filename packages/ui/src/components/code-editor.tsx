@@ -125,13 +125,13 @@ export function CodeEditor({ value, defaultValue = "", onValueChange, language =
         </div>
         <div className="relative flex-1 overflow-hidden">
           <div aria-hidden className="pointer-events-none absolute inset-x-0 bg-code-foreground/[0.05]" style={{ top: 12 + line * 22 - (ta.current?.scrollTop ?? 0), height: 22 }} />
-          <pre ref={pre} aria-hidden className={cn(shared, "pointer-events-none absolute inset-0 overflow-hidden")}>
+          <pre dir="ltr" ref={pre} aria-hidden className={cn(shared, "pointer-events-none absolute inset-0 overflow-hidden")}>
             {tokens.map((t, i) => (
               <span key={i} className={t.c}>{t.t}</span>
             ))}
             {"\n"}
           </pre>
-          <textarea
+          <textarea dir="ltr"
             ref={ta}
             value={code}
             readOnly={readOnly}

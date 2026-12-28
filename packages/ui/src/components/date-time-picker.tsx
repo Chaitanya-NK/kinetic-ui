@@ -99,7 +99,7 @@ export function DateTimePicker({
       <PopoverPrimitive.Trigger
         id={id}
         className={cn(
-          "flex h-11 w-full min-w-0 items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 text-left text-sm text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent",
+          "flex h-11 w-full min-w-0 items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 text-start text-sm text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent",
           className,
         )}
       >
@@ -126,7 +126,7 @@ export function DateTimePicker({
                 onSelect={(d) => setDraft(at(d, time))}
               />
             </div>
-            <div className="flex flex-col items-center gap-3 border-t border-border p-4 sm:border-l sm:border-t-0">
+            <div className="flex flex-col items-center gap-3 border-t border-border p-4 sm:border-s sm:border-t-0">
               <span className="self-start font-mono text-[10px] uppercase tracking-widest text-subtle">Time</span>
               <TimePicker
                 className="w-56"
@@ -151,7 +151,7 @@ export function DateTimePicker({
                 {s.label}
               </button>
             ))}
-            <div className="ml-auto flex gap-2">
+            <div className="ms-auto flex gap-2">
               <PopoverPrimitive.Close className="h-8 rounded-[9px] px-3 text-xs font-medium text-muted hover:bg-surface-overlay hover:text-foreground">Cancel</PopoverPrimitive.Close>
               <button
                 type="button"

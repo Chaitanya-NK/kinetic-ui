@@ -141,7 +141,7 @@ function SortableDemo() {
         getKey={(t) => t.id}
         getLabel={(t) => t.title}
         renderItem={(t, { handleProps, index }) => (
-          <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-raised p-2 pr-4">
+          <div className="flex items-center gap-3 rounded-xl border border-border bg-surface-raised p-2 pe-4">
             <SortableHandle {...handleProps} />
             <span className="w-5 font-mono text-xs text-subtle">{String(index + 1).padStart(2, "0")}</span>
             <span className="flex-1 truncate text-sm">{t.title}</span>

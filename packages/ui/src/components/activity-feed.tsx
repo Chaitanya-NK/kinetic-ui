@@ -81,12 +81,12 @@ export function ActivityFeed({ items, filters, live, className }: ActivityFeedPr
                     <span className="flex size-8 items-center justify-center overflow-hidden rounded-full text-[11px] font-bold text-[#0b0c0e]" style={{ background: it.actor.color ?? "var(--kn-accent)" }}>
                       {it.actor.avatar ? <img src={it.actor.avatar} alt="" className="size-full object-cover" /> : initials(it.actor.name)}
                     </span>
-                    {it.icon ? <span className="absolute -bottom-1 -right-1 flex size-4 items-center justify-center rounded-full bg-surface-overlay text-muted ring-2 ring-background [&_svg]:size-2.5">{it.icon}</span> : null}
+                    {it.icon ? <span className="absolute -bottom-1 -inset-e-1 flex size-4 items-center justify-center rounded-full bg-surface-overlay text-muted ring-2 ring-background [&_svg]:size-2.5">{it.icon}</span> : null}
                   </span>
                   <div className="flex min-w-0 flex-1 flex-col gap-1.5 pt-1">
                     <p className="text-sm leading-snug">
                       <b className="font-semibold">{it.actor.name}</b> <span className="text-muted">{it.verb}</span> {it.target ? <span className="font-medium">{it.target}</span> : null}
-                      <span className="ml-2 text-xs text-subtle">{it.time}</span>
+                      <span className="ms-2 text-xs text-subtle">{it.time}</span>
                     </p>
                     {it.detail ? <div className="rounded-xl border border-border bg-surface p-3 text-sm text-muted">{it.detail}</div> : null}
                   </div>

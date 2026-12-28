@@ -103,13 +103,13 @@ export function ChatContact({ host, steps = defaultSteps, onComplete, thanks = (
       <div className="flex items-center gap-3 border-b border-border px-5 py-3.5">
         <span className="relative">
           <span className="flex size-10 items-center justify-center overflow-hidden rounded-full bg-accent font-semibold text-accent-foreground">{host.avatar ?? host.name[0]}</span>
-          <span className="absolute bottom-0 right-0 size-3 rounded-full bg-success ring-2 ring-surface" />
+          <span className="absolute bottom-0 inset-e-0 size-3 rounded-full bg-success ring-2 ring-surface" />
         </span>
         <div className="flex flex-col">
           <span className="font-semibold">{host.name}</span>
           <span className="text-xs text-subtle">{typing && msgs.length ? "typing…" : host.status ?? "Usually replies within a day"}</span>
         </div>
-        <span className="ml-auto font-mono text-[11px] text-subtle">{Math.min(step, steps.length)}/{steps.length}</span>
+        <span className="ms-auto font-mono text-[11px] text-subtle">{Math.min(step, steps.length)}/{steps.length}</span>
       </div>
       <div ref={scroller} className="flex flex-1 flex-col gap-2 overflow-y-auto px-4 py-5" aria-live="polite">
         {msgs.map((m, i) => (
@@ -120,7 +120,7 @@ export function ChatContact({ host, steps = defaultSteps, onComplete, thanks = (
             transition={{ type: "spring", stiffness: 400, damping: 30 }}
             className={cn(
               "max-w-[80%] whitespace-pre-wrap rounded-[20px] px-4 py-2.5 text-[15px] leading-snug",
-              m.from === "host" ? "self-start rounded-bl-md bg-surface-overlay" : "self-end rounded-br-md bg-accent text-accent-foreground",
+              m.from === "host" ? "self-start rounded-es-md bg-surface-overlay" : "self-end rounded-ee-md bg-accent text-accent-foreground",
             )}
           >
             {m.text}
@@ -128,7 +128,7 @@ export function ChatContact({ host, steps = defaultSteps, onComplete, thanks = (
         ))}
         <AnimatePresence>
           {typing ? (
-            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex h-9 w-16 items-center justify-center gap-1 self-start rounded-[18px] rounded-bl-md bg-surface-overlay text-muted">
+            <motion.div initial={{ opacity: 0, y: 6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="flex h-9 w-16 items-center justify-center gap-1 self-start rounded-[18px] rounded-es-md bg-surface-overlay text-muted">
               {[0, 1, 2].map((d) => (
                 <span key={d} className="size-1.5 rounded-full bg-current animate-[kn-typing_1.2s_ease-in-out_infinite]" style={{ animationDelay: `${d * 0.15}s` }} />
               ))}

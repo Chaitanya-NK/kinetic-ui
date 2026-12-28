@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { AlertDialog as AlertPrimitive } from "radix-ui";
+import { useDirectionContext } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { AlertIcon, TrashIcon } from "@kineticui/icons";
 
@@ -40,6 +41,7 @@ export function ConfirmDialog({
   open,
   onOpenChange,
 }: ConfirmDialogProps) {
+  const dir = useDirectionContext();
   const [typed, setTyped] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const t = toneStyles[tone];
@@ -51,7 +53,7 @@ export function ConfirmDialog({
       <AlertPrimitive.Trigger asChild>{trigger}</AlertPrimitive.Trigger>
       <AlertPrimitive.Portal>
         <AlertPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-[kn-fade_0.2s_ease-out]" />
-        <AlertPrimitive.Content className="fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-[20px] border border-border-strong bg-surface-raised p-6 shadow-overlay data-[state=open]:animate-[kn-dialog-in_0.25s_var(--ease-kn-spring)] focus:outline-none">
+        <AlertPrimitive.Content dir={dir} className="fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-[20px] border border-border-strong bg-surface-raised p-6 shadow-overlay data-[state=open]:animate-[kn-dialog-in_0.25s_var(--ease-kn-spring)] focus:outline-none">
           <div className="flex gap-4">
             {Icon ? (
               <span className={cn("flex size-10 shrink-0 items-center justify-center rounded-xl", t.iconBg)}>

@@ -53,7 +53,7 @@ export function UsageMeter({ title = "Usage", segments, limit, unit = "", footno
           left += w;
           return el;
         })}
-        <span className="absolute inset-y-0 left-[80%] w-px bg-background/60" aria-hidden />
+        <span className="absolute inset-y-0 inset-s-[80%] w-px bg-background/60" aria-hidden />
       </div>
       <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-xs text-muted">
         {segments.map((s, i) => (

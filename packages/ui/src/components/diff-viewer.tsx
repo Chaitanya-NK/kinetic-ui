@@ -77,7 +77,7 @@ export function DiffViewer({ before, after, filename, view: initialView = "unifi
   );
 
   return (
-    <div className={cn("overflow-hidden rounded-2xl border border-border bg-surface", className)}>
+    <div dir="ltr" className={cn("overflow-hidden rounded-2xl border border-border bg-surface", className)}>
       <div className="flex items-center gap-3 border-b border-border px-4 py-2.5 text-sm">
         {filename ? <span className="font-mono text-xs text-foreground">{filename}</span> : null}
         <span className="font-mono text-xs text-success">+{adds}</span>

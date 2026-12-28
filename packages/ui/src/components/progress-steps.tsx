@@ -42,7 +42,7 @@ export function ProgressSteps({ steps, onToggleTask, className }: ProgressStepsP
         const isOpen = open === s.id;
         return (
           <li key={s.id} className="relative flex gap-4 pb-2">
-            {i < steps.length - 1 ? <span className={cn("absolute left-[15px] top-9 bottom-0 w-0.5 rounded-full", st.complete ? "bg-accent" : "bg-border")} aria-hidden /> : null}
+            {i < steps.length - 1 ? <span className={cn("absolute inset-s-[15px] top-9 bottom-0 w-0.5 rounded-full", st.complete ? "bg-accent" : "bg-border")} aria-hidden /> : null}
             <span
               className={cn(
                 "relative z-[1] flex size-8 shrink-0 items-center justify-center rounded-full border-2 font-mono text-xs font-semibold transition-colors",
@@ -53,7 +53,7 @@ export function ProgressSteps({ steps, onToggleTask, className }: ProgressStepsP
               {current ? <span className="absolute inset-0 rounded-full border-2 border-accent animate-ping opacity-40" /> : null}
             </span>
             <div className="flex min-w-0 flex-1 flex-col pb-5">
-              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.id)} className="flex items-center gap-3 pt-1 text-left">
+              <button type="button" aria-expanded={isOpen} onClick={() => setOpen(isOpen ? null : s.id)} className="flex items-center gap-3 pt-1 text-start">
                 <span className="flex flex-1 flex-col">
                   <span className={cn("font-medium", st.complete && "text-muted")}>{s.title}</span>
                   {s.description ? <span className="text-sm text-subtle">{s.description}</span> : null}

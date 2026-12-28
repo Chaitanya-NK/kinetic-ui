@@ -39,7 +39,7 @@ export function LogViewer({ lines, follow = true, height = 320, title = "Logs", 
   const counts = lines.reduce<Record<string, number>>((a, l) => ((a[l.level ?? "info"] = (a[l.level ?? "info"] ?? 0) + 1), a), {});
 
   return (
-    <div className={cn("flex flex-col overflow-hidden rounded-2xl border border-border bg-code text-code-foreground", className)}>
+    <div dir="ltr" className={cn("flex flex-col overflow-hidden rounded-2xl border border-border bg-code text-code-foreground", className)}>
       <div className="flex flex-wrap items-center gap-2 border-b border-code-border px-3 py-2">
         <span className="flex gap-1.5 pr-2">
           <span className="size-2.5 rounded-full bg-[#FF5F57]" />

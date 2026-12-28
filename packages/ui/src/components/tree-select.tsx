@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { AnimatePresence, motion } from "motion/react";
-import { cn } from "@kineticui/core";
+import { cn, logicalKey } from "@kineticui/core";
 import { CheckIcon, ChevronDownIcon, ChevronRightIcon, MinusIcon, SearchIcon, XIcon } from "@kineticui/icons";
 
 export type TreeSelectNode = { id: string; label: string; icon?: React.ReactNode; children?: TreeSelectNode[] };
@@ -103,10 +103,11 @@ export function TreeSelect({
 
   const onKey = (e: React.KeyboardEvent) => {
     const cur = flat[focus];
+    const key = logicalKey(e.key, e.currentTarget);
     if (e.key === "ArrowDown") (e.preventDefault(), setFocus((f) => Math.min(flat.length - 1, f + 1)));
     else if (e.key === "ArrowUp") (e.preventDefault(), setFocus((f) => Math.max(0, f - 1)));
-    else if (e.key === "ArrowRight" && cur?.node.children?.length && !expanded.has(cur.node.id)) (e.preventDefault(), toggleExpand(cur.node.id));
-    else if (e.key === "ArrowLeft" && cur?.node.children?.length && expanded.has(cur.node.id)) (e.preventDefault(), toggleExpand(cur.node.id));
+    else if (key === "ArrowRight" && cur?.node.children?.length && !expanded.has(cur.node.id)) (e.preventDefault(), toggleExpand(cur.node.id));
+    else if (key === "ArrowLeft" && cur?.node.children?.length && expanded.has(cur.node.id)) (e.preventDefault(), toggleExpand(cur.node.id));
     else if (e.key === "Enter" && cur) (e.preventDefault(), toggle(cur.node));
   };
   React.useEffect(() => setFocus(0), [q]);
@@ -120,7 +121,7 @@ export function TreeSelect({
         <button
           type="button"
           className={cn(
-            "flex min-h-11 w-full items-center gap-2 rounded-xl border border-border bg-background px-3 py-1.5 text-left text-sm outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] disabled:opacity-50 data-[state=open]:border-accent",
+            "flex min-h-11 w-full items-center gap-2 rounded-xl border border-border bg-background px-3 py-1.5 text-start text-sm outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] disabled:opacity-50 data-[state=open]:border-accent",
             className,
           )}
         >
@@ -135,7 +136,7 @@ export function TreeSelect({
                   initial={{ scale: 0.6, opacity: 0 }}
                   animate={{ scale: 1, opacity: 1 }}
                   exit={{ scale: 0.6, opacity: 0 }}
-                  className={cn("flex items-center gap-1 rounded-md text-xs", multiple ? "bg-accent-soft py-1 pl-2 pr-1 text-foreground" : "text-sm text-foreground")}
+                  className={cn("flex items-center gap-1 rounded-md text-xs", multiple ? "bg-accent-soft py-1 ps-2 pe-1 text-foreground" : "text-sm text-foreground")}
                 >
                   {c.label}
                   {multiple ? (
@@ -207,7 +208,7 @@ export function TreeSelect({
                   onMouseEnter={() => setFocus(i)}
                   onClick={() => toggle(node)}
                   style={{ paddingLeft: 8 + depth * 18 }}
-                  className={cn("flex cursor-default items-center gap-2 rounded-lg py-1.5 pr-2 text-sm transition-colors", focus === i && "bg-surface-overlay")}
+                  className={cn("flex cursor-default items-center gap-2 rounded-lg py-1.5 pe-2 text-sm transition-colors", focus === i && "bg-surface-overlay")}
                 >
                   <span
                     onClick={(e) => {

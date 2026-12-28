@@ -27,7 +27,7 @@ export function NewsletterSignup({
   return (
     <section className="flex min-h-[480px] items-center justify-center px-6 py-20">
       <div className="relative w-full max-w-xl overflow-hidden rounded-3xl border border-border bg-surface p-8 sm:p-10">
-        <div className="absolute -right-24 -top-24 size-64 rounded-full bg-accent/15 blur-3xl" />
+        <div className="absolute -inset-e-24 -top-24 size-64 rounded-full bg-accent/15 blur-3xl" />
         <span className="flex size-11 items-center justify-center rounded-xl bg-accent-soft text-accent">
           <MailIcon size={20} />
         </span>

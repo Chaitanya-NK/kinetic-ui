@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
-import { cn, useMounted } from "@kineticui/core";
+import { cn, useMounted, logicalKey } from "@kineticui/core";
 import { CalendarIcon, ChevronLeftIcon, ChevronRightIcon } from "@kineticui/icons";
 
 export type DateRange = { from?: Date; to?: Date };
@@ -146,9 +146,10 @@ export function Calendar(props: CalendarProps) {
                   // PageUp/PageDown by month, with Shift by year.
                   const map: Record<string, number> = { ArrowLeft: -1, ArrowRight: 1, ArrowUp: -7, ArrowDown: 7 };
                   const col = (d.getDay() - weekStartsOn + 7) % 7;
-                  if (map[e.key] !== undefined) {
+                  const key = logicalKey(e.key, e.currentTarget);
+                  if (map[key] !== undefined) {
                     e.preventDefault();
-                    moveFocus(addDays(d, map[e.key]!));
+                    moveFocus(addDays(d, map[key]!));
                   } else if (e.key === "Home" || e.key === "End") {
                     e.preventDefault();
                     moveFocus(addDays(d, e.key === "Home" ? -col : 6 - col));
@@ -185,7 +186,7 @@ const fmt = (d: Date | undefined, locale: string) =>
   d ? new Intl.DateTimeFormat(locale, { day: "numeric", month: "short", year: "numeric" }).format(d) : "";
 
 const triggerClass =
-  "flex h-11 w-full items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 text-left text-sm text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent";
+  "flex h-11 w-full items-center gap-2.5 rounded-xl border border-border bg-background px-3.5 text-start text-sm text-foreground outline-none transition-[border-color,box-shadow] focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent";
 
 export type DatePickerProps = {
   value?: Date;

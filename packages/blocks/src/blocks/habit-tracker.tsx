@@ -46,7 +46,7 @@ export function HabitTracker({ today = 4 }: { today?: number }) {
           <span className="text-center font-mono text-[10px] text-subtle">STREAK</span>
           {habits.map((h) => (
             <React.Fragment key={h.id}>
-              <span className="flex items-center gap-2 truncate pr-2">
+              <span className="flex items-center gap-2 truncate pe-2">
                 <span className="size-2 shrink-0 rounded-full" style={{ background: h.color }} />
                 {h.name}
               </span>

@@ -34,7 +34,7 @@ export function ContactWidget({ host, greeting = "Hi there! How can I help?", li
   }, [open]);
 
   return (
-    <div className={cn("flex flex-col items-end gap-3", fixed && "fixed bottom-5 right-5 z-50", className)}>
+    <div className={cn("flex flex-col items-end gap-3", fixed && "fixed bottom-5 inset-e-5 z-50", className)}>
       <AnimatePresence>
         {open ? (
           <motion.div
@@ -49,14 +49,14 @@ export function ContactWidget({ host, greeting = "Hi there! How can I help?", li
           >
             <div className="relative flex flex-col gap-3 bg-[linear-gradient(150deg,var(--kn-accent-soft),transparent)] p-5">
               {view !== "home" ? (
-                <button type="button" aria-label="Back" onClick={() => setView("home")} className="absolute left-3 top-3 flex size-8 items-center justify-center rounded-full text-muted hover:bg-surface-overlay">
+                <button type="button" aria-label="Back" onClick={() => setView("home")} className="absolute inset-s-3 top-3 flex size-8 items-center justify-center rounded-full text-muted hover:bg-surface-overlay">
                   <ChevronLeftIcon size={16} />
                 </button>
               ) : null}
-              <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute right-3 top-3 flex size-8 items-center justify-center rounded-full text-muted hover:bg-surface-overlay">
+              <button type="button" aria-label="Close" onClick={() => setOpen(false)} className="absolute inset-e-3 top-3 flex size-8 items-center justify-center rounded-full text-muted hover:bg-surface-overlay">
                 <XIcon size={16} />
               </button>
-              <span className={cn("flex size-12 items-center justify-center overflow-hidden rounded-full bg-accent text-lg font-semibold text-accent-foreground", view !== "home" && "ml-8 size-9 text-sm")}>
+              <span className={cn("flex size-12 items-center justify-center overflow-hidden rounded-full bg-accent text-lg font-semibold text-accent-foreground", view !== "home" && "ms-8 size-9 text-sm")}>
                 {host.avatar ?? host.name[0]}
               </span>
               {view === "home" ? (
@@ -69,7 +69,7 @@ export function ContactWidget({ host, greeting = "Hi there! How can I help?", li
             <AnimatePresence mode="wait" initial={false}>
               {view === "home" ? (
                 <motion.div key="home" initial={{ opacity: 0, x: -16 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -16 }} className="flex flex-col gap-2 p-3">
-                  <button type="button" onClick={() => setView("form")} className="group flex items-center gap-3 rounded-2xl bg-accent p-4 text-left text-accent-foreground">
+                  <button type="button" onClick={() => setView("form")} className="group flex items-center gap-3 rounded-2xl bg-accent p-4 text-start text-accent-foreground">
                     <ChatIcon size={18} />
                     <span className="flex-1 font-semibold">Send a message</span>
                     <ArrowRightIcon size={16} className="transition-transform group-hover:translate-x-0.5" />
@@ -132,7 +132,7 @@ export function ContactWidget({ host, greeting = "Hi there! How can I help?", li
         aria-label={open ? "Close contact panel" : `Message ${host.name}`}
         onClick={() => setOpen((o) => !o)}
         whileTap={{ scale: 0.92 }}
-        className="relative flex h-14 items-center gap-2 rounded-full bg-accent pl-4 pr-5 font-semibold text-accent-foreground shadow-[0_12px_32px_-8px_var(--kn-ring)]"
+        className="relative flex h-14 items-center gap-2 rounded-full bg-accent ps-4 pe-5 font-semibold text-accent-foreground shadow-[0_12px_32px_-8px_var(--kn-ring)]"
       >
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={open ? "x" : "c"} initial={{ rotate: -90, opacity: 0 }} animate={{ rotate: 0, opacity: 1 }} exit={{ rotate: 90, opacity: 0 }}>
@@ -140,7 +140,7 @@ export function ContactWidget({ host, greeting = "Hi there! How can I help?", li
           </motion.span>
         </AnimatePresence>
         {open ? "Close" : "Message me"}
-        {!open ? <span className="absolute -right-0.5 -top-0.5 size-3.5 rounded-full bg-success ring-2 ring-background" /> : null}
+        {!open ? <span className="absolute -inset-e-0.5 -top-0.5 size-3.5 rounded-full bg-success ring-2 ring-background" /> : null}
       </motion.button>
     </div>
   );

@@ -24,18 +24,18 @@ export function ExperienceTimeline() {
     <section className="mx-auto flex max-w-4xl flex-col gap-12 px-6 py-16">
       <div className="text-center"><span className="font-mono text-xs uppercase tracking-widest text-accent">Journey</span><h2 className="mt-1 font-display text-3xl font-semibold tracking-tight">Experience</h2></div>
       <div ref={ref} className="relative">
-        <div className="absolute bottom-0 left-5 top-0 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
-        <motion.div style={{ scaleY: fill }} className="absolute bottom-0 left-5 top-0 w-0.5 origin-top bg-accent md:left-1/2 md:-translate-x-1/2" />
+        <div className="absolute bottom-0 inset-s-5 top-0 w-0.5 bg-border md:left-1/2 md:-translate-x-1/2" />
+        <motion.div style={{ scaleY: fill }} className="absolute bottom-0 inset-s-5 top-0 w-0.5 origin-top bg-accent md:left-1/2 md:-translate-x-1/2" />
         <ol className="flex flex-col gap-10">
           {entries.map((e, i) => {
             const I = icons[e.kind];
             const left = i % 2 === 0;
             return (
               <li key={e.title} className="relative grid items-center md:grid-cols-2 md:gap-12">
-                <motion.span initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true, margin: "-40% 0px" }} transition={{ type: "spring", stiffness: 400, damping: 18 }} className="absolute left-5 top-4 z-10 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border-4 border-background bg-accent text-accent-foreground md:left-1/2">
+                <motion.span initial={{ scale: 0 }} whileInView={{ scale: 1 }} viewport={{ once: true, margin: "-40% 0px" }} transition={{ type: "spring", stiffness: 400, damping: 18 }} className="absolute inset-s-5 top-4 z-10 flex size-10 -translate-x-1/2 items-center justify-center rounded-full border-4 border-background bg-accent text-accent-foreground md:left-1/2">
                   <I size={16} />
                 </motion.span>
-                <motion.div initial={{ opacity: 0, x: left ? -40 : 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-20% 0px" }} transition={{ type: "spring", stiffness: 140, damping: 20 }} className={`ml-14 flex flex-col gap-2 rounded-2xl border border-border bg-surface p-5 md:ml-0 ${left ? "md:col-start-1 md:text-right" : "md:col-start-2"}`}>
+                <motion.div initial={{ opacity: 0, x: left ? -40 : 40 }} whileInView={{ opacity: 1, x: 0 }} viewport={{ once: true, margin: "-20% 0px" }} transition={{ type: "spring", stiffness: 140, damping: 20 }} className={`ms-14 flex flex-col gap-2 rounded-2xl border border-border bg-surface p-5 md:ms-0 ${left ? "md:col-start-1 md:text-end" : "md:col-start-2"}`}>
                   <span className="font-mono text-xs text-accent">{e.period}</span>
                   <span className="text-lg font-semibold">{e.title}</span>
                   <span className="text-sm text-subtle">{e.org}</span>

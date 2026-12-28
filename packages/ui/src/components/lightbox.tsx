@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { AnimatePresence, motion } from "motion/react";
-import { cn } from "@kineticui/core";
+import { cn, logicalKey } from "@kineticui/core";
 import { ChevronLeftIcon, ChevronRightIcon, XIcon } from "@kineticui/icons";
 
 export type LightboxImage = { src: string; alt: string; caption?: string };
@@ -31,8 +31,9 @@ export function Lightbox({ images, columns = 3, className }: LightboxProps) {
   React.useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "ArrowRight") go(1);
-      if (e.key === "ArrowLeft") go(-1);
+      const key = logicalKey(e.key);
+      if (key === "ArrowRight") go(1);
+      if (key === "ArrowLeft") go(-1);
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -59,10 +60,10 @@ export function Lightbox({ images, columns = 3, className }: LightboxProps) {
           <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/90 backdrop-blur-sm data-[state=open]:animate-[kn-fade_0.2s_ease-out]" />
           <DialogPrimitive.Content className="fixed inset-0 z-50 flex flex-col items-center justify-center gap-4 p-4 outline-none">
             <DialogPrimitive.Title className="sr-only">{current?.alt ?? "Image"}</DialogPrimitive.Title>
-            <div className="absolute left-5 top-5 font-mono text-xs text-white/60">
+            <div className="absolute inset-s-5 top-5 font-mono text-xs text-white/60">
               {index !== null ? `${index + 1} / ${images.length}` : null}
             </div>
-            <DialogPrimitive.Close aria-label="Close" className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
+            <DialogPrimitive.Close aria-label="Close" className="absolute inset-e-4 top-4 flex size-10 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
               <XIcon size={18} />
             </DialogPrimitive.Close>
             <div className="relative flex w-full max-w-4xl flex-1 items-center justify-center overflow-hidden">
@@ -87,10 +88,10 @@ export function Lightbox({ images, columns = 3, className }: LightboxProps) {
                   />
                 ) : null}
               </AnimatePresence>
-              <button type="button" aria-label="Previous" onClick={() => go(-1)} className="absolute left-2 flex size-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
+              <button type="button" aria-label="Previous" onClick={() => go(-1)} className="absolute inset-s-2 flex size-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
                 <ChevronLeftIcon size={20} />
               </button>
-              <button type="button" aria-label="Next" onClick={() => go(1)} className="absolute right-2 flex size-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
+              <button type="button" aria-label="Next" onClick={() => go(1)} className="absolute inset-e-2 flex size-11 items-center justify-center rounded-full bg-white/10 text-white hover:bg-white/20">
                 <ChevronRightIcon size={20} />
               </button>
             </div>

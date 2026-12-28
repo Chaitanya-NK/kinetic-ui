@@ -88,7 +88,7 @@ export function FloatingWindow({ open, onOpenChange, title, children, defaultPos
             setPos(clamp({ x: pos.x + d[0]!, y: pos.y + d[1]! }));
           } else if (e.key === "Escape") onOpenChange?.(false);
         }}
-        className={cn("flex h-11 shrink-0 touch-none items-center gap-2 border-b border-border pl-4 pr-1.5 outline-none focus-visible:bg-surface-overlay", dragging ? "cursor-grabbing" : "cursor-grab", min && "border-b-0")}
+        className={cn("flex h-11 shrink-0 touch-none items-center gap-2 border-b border-border ps-4 pe-1.5 outline-none focus-visible:bg-surface-overlay", dragging ? "cursor-grabbing" : "cursor-grab", min && "border-b-0")}
       >
         <span aria-hidden className="grid grid-cols-2 gap-[3px] opacity-40">
           {Array.from({ length: 6 }, (_, i) => <span key={i} className="size-[3px] rounded-full bg-current" />)}

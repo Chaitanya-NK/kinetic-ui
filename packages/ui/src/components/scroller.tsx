@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn } from "@kineticui/core";
+import { cn, isRtl, scrollStart } from "@kineticui/core";
 import { ChevronLeftIcon, ChevronRightIcon } from "@kineticui/icons";
 
 export type ScrollerProps = {
@@ -25,7 +25,8 @@ export function Scroller({ children, step, gap = 12, fade = true, snap, classNam
   const update = React.useCallback(() => {
     const el = ref.current;
     if (!el) return;
-    setEdges({ start: el.scrollLeft > 2, end: el.scrollLeft + el.clientWidth < el.scrollWidth - 2 });
+    const pos = scrollStart(el);
+    setEdges({ start: pos > 2, end: pos + el.clientWidth < el.scrollWidth - 2 });
   }, []);
   React.useLayoutEffect(() => {
     const el = ref.current;
@@ -38,7 +39,8 @@ export function Scroller({ children, step, gap = 12, fade = true, snap, classNam
   }, [update]);
   const go = (dir: 1 | -1) => {
     const el = ref.current!;
-    el.scrollBy({ left: dir * (step ?? el.clientWidth * 0.8), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
+    // dir is logical (+1 towards the end); RTL scrolls towards negative scrollLeft.
+    el.scrollBy({ left: dir * (isRtl(el) ? -1 : 1) * (step ?? el.clientWidth * 0.8), behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" });
   };
   const btn = "absolute top-1/2 z-[1] grid size-8 -translate-y-1/2 place-items-center rounded-full border border-border-strong bg-surface-raised text-foreground shadow-overlay outline-none transition-[opacity,transform] hover:scale-105 focus-visible:ring-2 focus-visible:ring-ring";
   const mask = fade ? `linear-gradient(to right, ${edges.start ? "transparent" : "#000"}, #000 48px, #000 calc(100% - 48px), ${edges.end ? "transparent" : "#000"})` : undefined;
@@ -55,10 +57,10 @@ export function Scroller({ children, step, gap = 12, fade = true, snap, classNam
       >
         {children}
       </div>
-      <button type="button" aria-label="Scroll left" tabIndex={edges.start ? 0 : -1} onClick={() => go(-1)} className={cn(btn, "left-1", edges.start ? "opacity-100" : "pointer-events-none opacity-0")}>
+      <button type="button" aria-label="Scroll left" tabIndex={edges.start ? 0 : -1} onClick={() => go(-1)} className={cn(btn, "inset-s-1", edges.start ? "opacity-100" : "pointer-events-none opacity-0")}>
         <ChevronLeftIcon size={16} aria-hidden />
       </button>
-      <button type="button" aria-label="Scroll right" tabIndex={edges.end ? 0 : -1} onClick={() => go(1)} className={cn(btn, "right-1", edges.end ? "opacity-100" : "pointer-events-none opacity-0")}>
+      <button type="button" aria-label="Scroll right" tabIndex={edges.end ? 0 : -1} onClick={() => go(1)} className={cn(btn, "inset-e-1", edges.end ? "opacity-100" : "pointer-events-none opacity-0")}>
         <ChevronRightIcon size={16} aria-hidden />
       </button>
     </div>

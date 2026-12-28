@@ -63,7 +63,7 @@ export function InviteTeam({ inviteLink = "https://kinetic.app/join/acme-8f2a" }
           </AnimatePresence>
         </ul>
       </div>
-      <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 pl-3">
+      <div className="flex items-center gap-2 rounded-xl border border-border bg-background p-1.5 ps-3">
         <LinkIcon size={14} className="shrink-0 text-subtle" />
         <span className="flex-1 truncate font-mono text-xs text-muted">{inviteLink}</span>
         <CopyButton value={inviteLink} label="Copy link" />

@@ -53,7 +53,7 @@ export function PortfolioGallery() {
               initial={{ opacity: 0 }}
               animate={{ opacity: 1 }}
               exit={{ opacity: 0 }}
-              className={`group relative block w-full break-inside-avoid overflow-hidden rounded-2xl text-left ${w.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
+              className={`group relative block w-full break-inside-avoid overflow-hidden rounded-2xl text-start ${w.tall ? "aspect-[3/4]" : "aspect-[4/3]"}`}
               style={{ background: `linear-gradient(135deg, ${w.a}, ${w.b})` }}
             >
               <span className="absolute inset-0 bg-black/0 transition-colors group-hover:bg-black/30" />

@@ -145,7 +145,7 @@ export function ComposeForm({
         ) : (
           <motion.div key="form" exit={{ opacity: 0 }} className="flex flex-col">
             <Row label="To">
-              <span className="my-3 inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-background py-1 pl-1 pr-4 text-[17px] sm:my-4">
+              <span className="my-3 inline-flex items-center gap-2.5 rounded-full border border-border-strong bg-background py-1 ps-1 pe-4 text-[17px] sm:my-4">
                 <span className="flex size-7 items-center justify-center overflow-hidden rounded-full bg-info-soft text-sm font-semibold text-info">{to.avatar ?? to.name[0]}</span>
                 {to.name}
               </span>
@@ -197,7 +197,7 @@ export function ComposeForm({
               {files.length ? (
                 <div className="flex flex-wrap gap-2">
                   {files.map((f, i) => (
-                    <motion.span key={f.name + i} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-2 rounded-xl border border-border bg-background py-1.5 pl-2 pr-1.5 text-xs">
+                    <motion.span key={f.name + i} initial={{ opacity: 0, scale: 0.9 }} animate={{ opacity: 1, scale: 1 }} className="flex items-center gap-2 rounded-xl border border-border bg-background py-1.5 ps-2 pe-1.5 text-xs">
                       <FileIcon size={14} className="text-subtle" />
                       <span className="max-w-40 truncate">{f.name}</span>
                       <span className="text-subtle">{(f.size / 1024).toFixed(0)} KB</span>
@@ -222,7 +222,7 @@ export function ComposeForm({
                 </>
               ) : null}
               {fileError ? <span className="text-xs text-danger">{fileError}</span> : state === "error" ? <span className="text-xs text-danger">Couldn&apos;t send. Please try again.</span> : null}
-              <span className={cn("ml-auto font-mono text-sm", message.length > maxLength * 0.9 ? "text-warning" : "text-subtle")}>
+              <span className={cn("ms-auto font-mono text-sm", message.length > maxLength * 0.9 ? "text-warning" : "text-subtle")}>
                 {message.length}/{maxLength}
               </span>
               <button

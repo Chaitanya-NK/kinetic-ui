@@ -144,7 +144,7 @@ export function TerminalContact({ contact, title, tone = "light", animate = true
         downloadVCard(contact);
         return push({ kind: "ok", content: "✓ contact.vcf downloaded" });
       case "cat":
-        if (arg === "contact.vcf") return push({ kind: "out", content: <pre className="whitespace-pre-wrap text-[12px] opacity-80">{buildVCard(contact)}</pre> });
+        if (arg === "contact.vcf") return push({ kind: "out", content: <pre dir="ltr" className="whitespace-pre-wrap text-[12px] opacity-80">{buildVCard(contact)}</pre> });
         return push({ kind: "err", content: `cat: ${arg || "?"}: No such file. Try: cat contact.vcf` });
       case "message": {
         if (!arg) return push({ kind: "err", content: "usage: message <your note + how to reach you>" });

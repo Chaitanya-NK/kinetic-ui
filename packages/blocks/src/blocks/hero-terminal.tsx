@@ -48,7 +48,7 @@ function Terminal() {
         <span className="size-2.5 rounded-full bg-[#FF5F57]" />
         <span className="size-2.5 rounded-full bg-[#FEBC2E]" />
         <span className="size-2.5 rounded-full bg-[#28C840]" />
-        <span className="ml-3 text-xs text-white/60">~/projects — zsh</span>
+        <span className="ms-3 text-xs text-white/60">~/projects — zsh</span>
       </div>
       <div className="h-64 p-4">
         {lines.map((l, i) => (
@@ -59,7 +59,7 @@ function Terminal() {
         <div>
           <span className="text-accent">❯ </span>
           {typing}
-          <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 bg-accent animate-kn-caret" />
+          <span className="ms-0.5 inline-block h-4 w-2 translate-y-0.5 bg-accent animate-kn-caret" />
         </div>
       </div>
     </div>
@@ -87,7 +87,7 @@ export function HeroTerminal({
         <p className="text-lg leading-relaxed text-muted">{description}</p>
         <div className="flex flex-wrap items-center gap-3">
           <Button size="lg">Read the docs <ArrowRightIcon size={16} /></Button>
-          <div className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1.5 pl-4 pr-1.5 font-mono text-sm">
+          <div className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1.5 ps-4 pe-1.5 font-mono text-sm">
             <span className="text-muted">{command}</span>
             <CopyButton value={command} />
           </div>

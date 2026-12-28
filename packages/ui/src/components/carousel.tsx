@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn, useReducedMotion } from "@kineticui/core";
+import { cn, arrowIntent, inlineOffset, scrollStart, scrollToStart, useReducedMotion } from "@kineticui/core";
 import { ChevronLeftIcon, ChevronRightIcon } from "@kineticui/icons";
 
 export type CarouselProps = {
@@ -33,7 +33,7 @@ export function Carousel({ children, perView = 1, autoplay, loop = true, showArr
       if (!el) return;
       const next = loop ? (i > maxIndex ? 0 : i < 0 ? maxIndex : i) : Math.max(0, Math.min(maxIndex, i));
       const slide = el.children[next] as HTMLElement | undefined;
-      if (slide) el.scrollTo({ left: slide.offsetLeft - el.offsetLeft, behavior: reduced ? "auto" : "smooth" });
+      if (slide) scrollToStart(el, scrollStart(el) + inlineOffset(slide, el), reduced ? "auto" : "smooth");
     },
     [loop, maxIndex, reduced],
   );
@@ -43,7 +43,7 @@ export function Carousel({ children, perView = 1, autoplay, loop = true, showArr
     if (!el) return;
     const onScroll = () => {
       const w = (el.children[0] as HTMLElement | undefined)?.offsetWidth ?? 1;
-      setIndex(Math.round(el.scrollLeft / (w + gap)));
+      setIndex(Math.round(scrollStart(el) / (w + gap)));
     };
     el.addEventListener("scroll", onScroll, { passive: true });
     return () => el.removeEventListener("scroll", onScroll);
@@ -67,8 +67,8 @@ export function Carousel({ children, perView = 1, autoplay, loop = true, showArr
       onFocusCapture={() => setPaused(true)}
       onBlurCapture={() => setPaused(false)}
       onKeyDown={(e) => {
-        if (e.key === "ArrowRight") go(index + 1);
-        if (e.key === "ArrowLeft") go(index - 1);
+        const intent = arrowIntent(e.key, e.currentTarget);
+        if (intent) go(index + (intent === "next" ? 1 : -1));
       }}
     >
       <div ref={track} tabIndex={0} role="group" aria-label="Slides" className="flex snap-x snap-mandatory overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ gap }}>
@@ -87,10 +87,10 @@ export function Carousel({ children, perView = 1, autoplay, loop = true, showArr
       </div>
       {showArrows ? (
         <>
-          <button type="button" aria-label="Previous slide" disabled={!loop && index === 0} onClick={() => go(index - 1)} className={cn(arrow, "-left-3")}>
+          <button type="button" aria-label="Previous slide" disabled={!loop && index === 0} onClick={() => go(index - 1)} className={cn(arrow, "-inset-s-3")}>
             <ChevronLeftIcon size={18} />
           </button>
-          <button type="button" aria-label="Next slide" disabled={!loop && index >= maxIndex} onClick={() => go(index + 1)} className={cn(arrow, "-right-3")}>
+          <button type="button" aria-label="Next slide" disabled={!loop && index >= maxIndex} onClick={() => go(index + 1)} className={cn(arrow, "-inset-e-3")}>
             <ChevronRightIcon size={18} />
           </button>
         </>

@@ -30,6 +30,7 @@
     "test:figma": "node figma/build.mjs && node figma/test/smoke.mjs",
     "size": "node scripts/check-size.mjs",
     "check:esm": "node scripts/check-node-esm.mjs",
+    "check:rtl": "node scripts/check-rtl.mjs",
     "check:icons": "node scripts/check-icon-originality.mjs",
     "icons": "python3 scripts/icons/build.py",
     "brands": "node scripts/icons/build-brands.mjs"

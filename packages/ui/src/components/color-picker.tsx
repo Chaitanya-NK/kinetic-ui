@@ -193,7 +193,7 @@ export function ColorPickerPopover({ value, defaultValue = "#C6F432", onValueCha
       <PopoverPrimitive.Trigger
         className={cn(
           "inline-flex shrink-0 items-center gap-2 rounded-lg outline-none transition-transform focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 focus-visible:ring-offset-background active:scale-95",
-          showValue && "rounded-[10px] border border-border bg-background py-1 pl-1 pr-2.5 hover:border-border-strong",
+          showValue && "rounded-[10px] border border-border bg-background py-1 ps-1 pe-2.5 hover:border-border-strong",
           className,
         )}
       >

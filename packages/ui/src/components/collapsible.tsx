@@ -68,7 +68,7 @@ export const CollapsibleTrigger = React.forwardRef<HTMLButtonElement, Collapsibl
         disabled={disabled}
         {...props}
         {...aria}
-        className={cn("flex w-full items-center justify-between gap-3 rounded-lg text-left text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50", className)}
+        className={cn("flex w-full items-center justify-between gap-3 rounded-lg text-start text-sm font-medium outline-none focus-visible:ring-2 focus-visible:ring-accent disabled:opacity-50", className)}
       >
         {children}
         {chevron ? (

@@ -23,6 +23,8 @@ jobs:
         run: npm run check:esm
       - name: Icons are our own drawings
         run: npm run check:icons
+      - name: Styles mirror in right-to-left languages
+        run: npm run check:rtl
       - run: npm run typecheck
       - run: npm run test:unit
       - name: Figma plugin works against the mocked Figma API

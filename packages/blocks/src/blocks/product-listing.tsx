@@ -56,7 +56,7 @@ export function ProductListing() {
             </div>
             <span className="relative flex size-10 items-center justify-center rounded-xl border border-border">
               <CartIcon size={16} />
-              <AnimatePresence>{cart ? <motion.span key={cart} initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute -right-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-accent-foreground">{cart}</motion.span> : null}</AnimatePresence>
+              <AnimatePresence>{cart ? <motion.span key={cart} initial={{ scale: 0 }} animate={{ scale: 1 }} className="absolute -inset-e-1.5 -top-1.5 flex size-5 items-center justify-center rounded-full bg-accent text-[10px] font-bold text-accent-foreground">{cart}</motion.span> : null}</AnimatePresence>
             </span>
           </div>
         </div>
@@ -68,8 +68,8 @@ export function ProductListing() {
                 <motion.div layout key={p.id} initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} exit={{ opacity: 0, scale: 0.95 }} className={`group flex gap-3 rounded-2xl border border-border bg-surface p-3 ${view === "grid" ? "flex-col" : "items-center"}`}>
                   <div className={`relative overflow-hidden rounded-xl bg-surface-raised ${view === "grid" ? "aspect-square" : "size-24 shrink-0"}`}>
                     <motion.div key={c} initial={{ opacity: 0 }} animate={{ opacity: 1 }} className="absolute inset-0 transition-transform duration-500 group-hover:scale-110" style={{ background: `radial-gradient(circle at 50% 60%, ${c}, transparent 65%)` }} />
-                    {p.tag ? <Badge size="sm" variant={p.tag === "Sale" ? "danger" : "solid"} className="absolute left-2 top-2">{p.tag}</Badge> : null}
-                    <motion.button whileTap={{ scale: 0.8 }} type="button" aria-label={`Wishlist ${p.name}`} aria-pressed={liked.has(p.id)} onClick={() => setLiked((s) => { const n = new Set(s); if (n.has(p.id)) n.delete(p.id); else n.add(p.id); return n; })} className="absolute right-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/70 backdrop-blur">
+                    {p.tag ? <Badge size="sm" variant={p.tag === "Sale" ? "danger" : "solid"} className="absolute inset-s-2 top-2">{p.tag}</Badge> : null}
+                    <motion.button whileTap={{ scale: 0.8 }} type="button" aria-label={`Wishlist ${p.name}`} aria-pressed={liked.has(p.id)} onClick={() => setLiked((s) => { const n = new Set(s); if (n.has(p.id)) n.delete(p.id); else n.add(p.id); return n; })} className="absolute inset-e-2 top-2 flex size-8 items-center justify-center rounded-full bg-background/70 backdrop-blur">
                       <HeartIcon size={14} className={liked.has(p.id) ? "fill-danger text-danger" : ""} />
                     </motion.button>
                   </div>
@@ -77,7 +77,7 @@ export function ProductListing() {
                     <div className="flex items-start justify-between gap-2"><span className="font-medium">{p.name}</span><span className="flex items-center gap-0.5 text-xs text-subtle"><StarIcon size={11} className="fill-warning text-warning" />{p.rating}</span></div>
                     <div className="flex gap-1.5">{p.colors.map((cc, i) => <button key={cc} type="button" aria-label={`Colour ${i + 1}`} onClick={() => setColor((s) => ({ ...s, [p.id]: i }))} className={`size-4 rounded-full border border-border-strong ${(color[p.id] ?? 0) === i ? "ring-2 ring-accent ring-offset-1 ring-offset-surface" : ""}`} style={{ background: cc }} />)}</div>
                     <div className="mt-1 flex items-center justify-between">
-                      <span className="font-mono"><b>${p.price}</b>{p.was ? <s className="ml-1.5 text-xs text-subtle">${p.was}</s> : null}</span>
+                      <span className="font-mono"><b>${p.price}</b>{p.was ? <s className="ms-1.5 text-xs text-subtle">${p.was}</s> : null}</span>
                       <Button size="sm" variant="secondary" onClick={() => { setCart((n) => n + 1); toast.success(`${p.name} added to cart`); }}>Add</Button>
                     </div>
                   </div>

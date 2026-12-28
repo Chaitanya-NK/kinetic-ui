@@ -39,7 +39,7 @@ export function PricingCalculator() {
             <Switch checked={support} onCheckedChange={setSupport} label="Priority support" description="+$49 / month" />
           </div>
         </div>
-        <div className="flex flex-col justify-between gap-6 border-t border-border bg-surface-raised p-7 md:border-l md:border-t-0">
+        <div className="flex flex-col justify-between gap-6 border-t border-border bg-surface-raised p-7 md:border-s md:border-t-0">
           <SegmentedControl value={period} defaultValue="yearly" onValueChange={setPeriod} options={[{ value: "monthly", label: "Monthly" }, { value: "yearly", label: "Yearly −20%" }]} />
           <div className="flex flex-col gap-1">
             <span className="text-sm text-muted">Estimated total</span>

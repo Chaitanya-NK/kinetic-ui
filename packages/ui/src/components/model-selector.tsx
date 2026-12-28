@@ -72,7 +72,7 @@ export function ModelSelector({ models, value, defaultValue, onValueChange, clas
                   setCurrent(m.id);
                   setOpen(false);
                 }}
-                className="flex w-full items-start gap-3 rounded-xl p-2.5 text-left outline-none hover:bg-surface-overlay focus-visible:bg-surface-overlay disabled:opacity-40"
+                className="flex w-full items-start gap-3 rounded-xl p-2.5 text-start outline-none hover:bg-surface-overlay focus-visible:bg-surface-overlay disabled:opacity-40"
               >
                 {m.icon ? <span className="mt-0.5 flex size-7 shrink-0 items-center justify-center rounded-lg bg-surface-overlay [&_svg]:size-4">{m.icon}</span> : null}
                 <span className="flex flex-1 flex-col gap-1">

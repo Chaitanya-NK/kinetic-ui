@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { motion } from "motion/react";
-import { cn } from "@kineticui/core";
+import { cn, logicalKey } from "@kineticui/core";
 import { PlusIcon } from "@kineticui/icons";
 
 export type KanbanCard = { id: string; title: string; [key: string]: unknown };
@@ -36,8 +36,9 @@ export function Kanban<C extends KanbanCard>({ columns, onChange, renderCard, on
   const onKey = (e: React.KeyboardEvent, card: C, colIdx: number, cardIdx: number) => {
     if (!e.altKey) return;
     const col = columns[colIdx]!;
-    if (e.key === "ArrowRight" && colIdx < columns.length - 1) move(card.id, col.id, columns[colIdx + 1]!.id, cardIdx);
-    else if (e.key === "ArrowLeft" && colIdx > 0) move(card.id, col.id, columns[colIdx - 1]!.id, cardIdx);
+    const key = logicalKey(e.key, e.currentTarget);
+    if (key === "ArrowRight" && colIdx < columns.length - 1) move(card.id, col.id, columns[colIdx + 1]!.id, cardIdx);
+    else if (key === "ArrowLeft" && colIdx > 0) move(card.id, col.id, columns[colIdx - 1]!.id, cardIdx);
     else if (e.key === "ArrowUp" && cardIdx > 0) move(card.id, col.id, col.id, cardIdx - 1);
     else if (e.key === "ArrowDown" && cardIdx < col.cards.length - 1) move(card.id, col.id, col.id, cardIdx + 2);
     else return;
@@ -73,7 +74,7 @@ export function Kanban<C extends KanbanCard>({ columns, onChange, renderCard, on
                 {col.limit !== undefined ? `/${col.limit}` : ""}
               </span>
               {onAddCard ? (
-                <button type="button" aria-label={`Add card to ${col.title}`} onClick={() => onAddCard(col.id)} className="ml-auto flex size-6 items-center justify-center rounded-md text-subtle hover:bg-surface-overlay hover:text-foreground">
+                <button type="button" aria-label={`Add card to ${col.title}`} onClick={() => onAddCard(col.id)} className="ms-auto flex size-6 items-center justify-center rounded-md text-subtle hover:bg-surface-overlay hover:text-foreground">
                   <PlusIcon size={14} />
                 </button>
               ) : null}

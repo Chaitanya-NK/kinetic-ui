@@ -39,7 +39,7 @@ export function ProjectBoard() {
           <h1 className="font-display text-2xl font-semibold tracking-tight">Component sprint</h1>
         </div>
         <Presence
-          className="ml-2"
+          className="ms-2"
           size={28}
           users={[
             { id: "1", name: "Maya Kapoor", color: "#7C8CFF", status: "active" },
@@ -50,7 +50,7 @@ export function ProjectBoard() {
           ]}
           max={4}
         />
-        <div className="ml-auto flex flex-wrap items-center gap-2">
+        <div className="ms-auto flex flex-wrap items-center gap-2">
           <SegmentedControl defaultValue="board" options={[{ value: "board", label: "Board" }, { value: "list", label: "List" }, { value: "timeline", label: "Timeline" }]} />
           <SearchInput value={q} onValueChange={setQ} placeholder="Filter tasks" className="w-48" shortcut={null} />
           <Button variant="secondary" size="sm"><FilterIcon size={14} /> Filters</Button>
@@ -70,7 +70,7 @@ export function ProjectBoard() {
             <div className="flex items-center gap-2">
               <Badge size="sm" variant={tagTone[t.tag]}>{t.tag}</Badge>
               {t.due ? <span className="font-mono text-[11px] text-subtle">{t.due}</span> : null}
-              <Avatar alt={t.who} size="sm" className="ml-auto scale-75" />
+              <Avatar alt={t.who} size="sm" className="ms-auto scale-75" />
             </div>
           </div>
         )}

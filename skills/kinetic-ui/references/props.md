@@ -125,7 +125,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 **SheetContent** (also accepts HTMLAttributes)
 
-- `side?`: `"right" | "bottom" | "left"` = "right"
+- `side?`: `"start" | "end" | "right" | "bottom" | "left"` = "end". start and end follow the reading direction (end is the right edge in LTR, the left in RTL); left and right are fixed.
 
 ## popover
 

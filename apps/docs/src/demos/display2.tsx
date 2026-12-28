@@ -139,7 +139,7 @@ function CommandBarDemo() {
   return (
     <div className="flex w-full flex-col items-center gap-6">
       <div className="flex h-40 w-full max-w-xl items-center justify-center rounded-2xl border border-dashed border-border-strong text-sm text-subtle">
-        Active tool: <b className="ml-1 text-foreground">{tool}</b> · press V, H, R, O, T, P
+        Active tool: <b className="ms-1 text-foreground">{tool}</b> · press V, H, R, O, T, P
       </div>
       <CommandBar
         value={tool}

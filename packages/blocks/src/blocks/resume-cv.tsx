@@ -27,7 +27,7 @@ export function ResumeCv() {
             <h1 className="font-display text-4xl font-bold tracking-tight">Maya Kapoor</h1>
             <p className="mt-1 text-lg text-[#4b5563]">Senior Design Engineer</p>
           </div>
-          <ul className="flex flex-col gap-1 text-right text-[13px] text-[#4b5563]">
+          <ul className="flex flex-col gap-1 text-end text-[13px] text-[#4b5563]">
             <li className="flex items-center justify-end gap-1.5">maya@kinetic.dev <MailIcon size={12} /></li>
             <li className="flex items-center justify-end gap-1.5">+91 98765 43210 <PhoneIcon size={12} /></li>
             <li className="flex items-center justify-end gap-1.5">kinetic.dev/maya <GlobeIcon size={12} /></li>
@@ -46,7 +46,7 @@ export function ResumeCv() {
                 {experience.map((e) => (
                   <div key={e.org} className="break-inside-avoid">
                     <div className="flex flex-wrap items-baseline justify-between gap-2"><span className="font-semibold">{e.role} · {e.org}</span><span className="font-mono text-xs text-[#6b7280]">{e.period}</span></div>
-                    <ul className="mt-1.5 flex list-disc flex-col gap-1 pl-5 text-[13.5px] leading-relaxed text-[#374151]">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
+                    <ul className="mt-1.5 flex list-disc flex-col gap-1 ps-5 text-[13.5px] leading-relaxed text-[#374151]">{e.points.map((p) => <li key={p}>{p}</li>)}</ul>
                   </div>
                 ))}
               </div>

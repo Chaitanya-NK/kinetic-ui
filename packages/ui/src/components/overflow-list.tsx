@@ -72,7 +72,7 @@ export function OverflowList<T>({ items, renderItem, renderOverflow, gap = 6, mi
           ))}
       </div>
       {/* Off-screen copy used to measure every item at its natural width. */}
-      <div ref={measure} aria-hidden className="pointer-events-none invisible absolute left-0 top-0 flex h-0 overflow-hidden whitespace-nowrap" style={{ gap }} inert>
+      <div ref={measure} aria-hidden className="pointer-events-none invisible absolute inset-s-0 top-0 flex h-0 overflow-hidden whitespace-nowrap" style={{ gap }} inert>
         {items.map((it, i) => (
           <div key={i} className="shrink-0">{renderItem(it, i)}</div>
         ))}

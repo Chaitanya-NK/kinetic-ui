@@ -43,7 +43,7 @@ export function ThinkingBlock({ active, duration, children, defaultOpen = false,
       <AnimatePresence initial={false}>
         {open ? (
           <motion.div initial={{ height: 0, opacity: 0 }} animate={{ height: "auto", opacity: 1 }} exit={{ height: 0, opacity: 0 }} transition={{ duration: 0.22 }} className="overflow-hidden">
-            <div className="mt-2.5 border-l-2 border-border pl-4 text-sm leading-relaxed text-subtle">{children}</div>
+            <div className="mt-2.5 border-s-2 border-border ps-4 text-sm leading-relaxed text-subtle">{children}</div>
           </motion.div>
         ) : null}
       </AnimatePresence>

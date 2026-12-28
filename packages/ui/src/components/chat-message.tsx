@@ -54,7 +54,7 @@ export function SimpleMarkdown({ children }: { children: string }) {
           const ordered = /^\s*\d+\./.test(lines[0]!);
           const Tag = ordered ? "ol" : "ul";
           return (
-            <Tag key={i} className={cn("flex flex-col gap-1 pl-5", ordered ? "list-decimal" : "list-disc", "marker:text-subtle")}>
+            <Tag key={i} className={cn("flex flex-col gap-1 ps-5", ordered ? "list-decimal" : "list-disc", "marker:text-subtle")}>
               {lines.map((l, j) => (
                 <li key={j}>{inline(l.replace(/^\s*([-*]|\d+\.)\s/, ""))}</li>
               ))}
@@ -93,7 +93,7 @@ export function ChatMessage({ role, content, avatar, name, streaming, before, af
   if (role === "user")
     return (
       <motion.div initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} className={cn("flex justify-end", className)}>
-        <div className="max-w-[80%] rounded-[20px] rounded-br-md bg-surface-overlay px-4 py-2.5 text-[15px] leading-relaxed text-foreground">{body}</div>
+        <div className="max-w-[80%] rounded-[20px] rounded-ee-md bg-surface-overlay px-4 py-2.5 text-[15px] leading-relaxed text-foreground">{body}</div>
       </motion.div>
     );
 
@@ -113,7 +113,7 @@ export function ChatMessage({ role, content, avatar, name, streaming, before, af
         {before}
         <div className="text-[15px] leading-relaxed text-muted [&_p]:text-foreground/90">
           {body}
-          {streaming ? <span className="ml-0.5 inline-block h-4 w-2 translate-y-0.5 rounded-[2px] bg-accent animate-kn-caret" aria-hidden /> : null}
+          {streaming ? <span className="ms-0.5 inline-block h-4 w-2 translate-y-0.5 rounded-[2px] bg-accent animate-kn-caret" aria-hidden /> : null}
         </div>
         {after}
         {!streaming ? (

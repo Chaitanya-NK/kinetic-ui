@@ -18,7 +18,7 @@ const items: Item[] = [
 const icon = { folder: <FolderIcon />, image: <ImageIcon />, video: <VideoIcon />, doc: <FileIcon /> };
 const tint = { folder: "text-accent bg-accent-soft", image: "text-[#7C8CFF] bg-[#7C8CFF]/15", video: "text-[#F0A3D0] bg-[#F0A3D0]/15", doc: "text-[#F4A86A] bg-[#F4A86A]/15" };
 
-/** Drive-style file browser: folder tree, breadcrumb, grid/list views, right-click actions, drop-to-upload and storage meter. */
+/** Drive-style file browser: folder tree, breadcrumb, grid/list views, inset-e-click actions, drop-to-upload and storage meter. */
 export function FileManager() {
   const [view, setView] = React.useState("grid");
   const [sel, setSel] = React.useState<string | null>("3");
@@ -39,7 +39,7 @@ export function FileManager() {
 
   return (
     <div className="flex h-[760px] bg-background text-sm">
-      <aside className="hidden w-60 shrink-0 flex-col gap-4 border-r border-border p-3 md:flex">
+      <aside className="hidden w-60 shrink-0 flex-col gap-4 border-e border-border p-3 md:flex">
         <Button onClick={() => setUploading((u) => !u)}><UploadIcon size={15} /> Upload</Button>
         <TreeView
           className="flex-1"
@@ -62,7 +62,7 @@ export function FileManager() {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex flex-wrap items-center gap-3 border-b border-border px-5 py-3">
           <Breadcrumb items={[{ label: "My Drive", href: "#drive" }, { label: "Design", href: "#design" }, { label: "Q4 launch" }]} />
-          <SegmentedControl className="ml-auto" value={view} defaultValue="grid" onValueChange={setView} options={[{ value: "grid", label: "Grid" }, { value: "list", label: "List" }]} />
+          <SegmentedControl className="ms-auto" value={view} defaultValue="grid" onValueChange={setView} options={[{ value: "grid", label: "Grid" }, { value: "list", label: "List" }]} />
         </header>
         <div className="flex-1 overflow-y-auto p-5">
           {uploading ? (
@@ -73,7 +73,7 @@ export function FileManager() {
               {items.map((it) =>
                 menu(
                   it,
-                  <button type="button" onClick={() => setSel(it.id)} onDoubleClick={() => toast(`Open ${it.name}`)} className={cn("flex flex-col gap-3 rounded-2xl border p-3 text-left transition-colors", sel === it.id ? "border-accent bg-accent-soft/30" : "border-border bg-surface hover:border-border-strong")}>
+                  <button type="button" onClick={() => setSel(it.id)} onDoubleClick={() => toast(`Open ${it.name}`)} className={cn("flex flex-col gap-3 rounded-2xl border p-3 text-start transition-colors", sel === it.id ? "border-accent bg-accent-soft/30" : "border-border bg-surface hover:border-border-strong")}>
                     <span className={cn("flex aspect-[4/3] items-center justify-center rounded-xl [&_svg]:size-8", tint[it.kind])}>{icon[it.kind]}</span>
                     <span className="flex flex-col">
                       <span className="truncate font-medium">{it.name}</span>
@@ -88,11 +88,11 @@ export function FileManager() {
               {items.map((it) =>
                 menu(
                   it,
-                  <button type="button" onClick={() => setSel(it.id)} className={cn("flex w-full items-center gap-3 border-b border-border px-4 py-2.5 text-left last:border-0", sel === it.id ? "bg-accent-soft/30" : "hover:bg-surface")}>
+                  <button type="button" onClick={() => setSel(it.id)} className={cn("flex w-full items-center gap-3 border-b border-border px-4 py-2.5 text-start last:border-0", sel === it.id ? "bg-accent-soft/30" : "hover:bg-surface")}>
                     <span className={cn("flex size-8 items-center justify-center rounded-lg [&_svg]:size-4", tint[it.kind])}>{icon[it.kind]}</span>
                     <span className="flex-1 truncate font-medium">{it.name}</span>
                     <span className="hidden w-24 text-xs text-subtle sm:block">{it.modified}</span>
-                    <span className="w-20 text-right font-mono text-xs text-subtle">{it.size}</span>
+                    <span className="w-20 text-end font-mono text-xs text-subtle">{it.size}</span>
                   </button>,
                 ),
               )}

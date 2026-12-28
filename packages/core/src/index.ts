@@ -4,7 +4,9 @@ export {
   useControllableState,
   useMounted,
   useMediaQuery,
+  useDirection,
 } from "./hooks";
+export { getDirection, isRtl, arrowIntent, logicalKey, scrollStart, scrollToStart, inlineOffset, type Direction } from "./direction";
 export { tokens, accents } from "./tokens";
 // ThemeProvider lives in "@kineticui/core/theme" because it is a client module.
 export {

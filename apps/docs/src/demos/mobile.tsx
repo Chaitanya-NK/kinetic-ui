@@ -121,7 +121,7 @@ export const mobileDemos: Record<string, () => React.ReactNode> = {
       height={380}
       layers={[
         { speed: -0.15, content: <div className="absolute inset-0 bg-[radial-gradient(circle_at_70%_20%,#1d2a4a,transparent_60%),linear-gradient(#0b0c0e,#14171c)]" /> },
-        { speed: 0.25, content: <div className="absolute right-[18%] top-12 size-28 rounded-full bg-[#FFE6A8] shadow-[0_0_80px_#FFE6A8]" /> },
+        { speed: 0.25, content: <div className="absolute inset-e-[18%] top-12 size-28 rounded-full bg-[#FFE6A8] shadow-[0_0_80px_#FFE6A8]" /> },
         { speed: 0.45, content: <svg viewBox="0 0 800 300" preserveAspectRatio="none" className="absolute bottom-0 h-56 w-full"><path d="M0 300 L0 170 L140 80 L260 160 L400 60 L560 170 L680 110 L800 160 L800 300Z" fill="#1d2a1a" /></svg> },
         { speed: 0.8, content: <svg viewBox="0 0 800 300" preserveAspectRatio="none" className="absolute -bottom-6 h-40 w-full"><path d="M0 300 L0 200 L180 120 L380 210 L560 130 L800 210 L800 300Z" fill="#0f1a10" /></svg> },
       ]}

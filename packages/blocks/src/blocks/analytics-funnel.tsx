@@ -36,9 +36,9 @@ export function AnalyticsFunnel() {
             const prev = i ? steps[i - 1]!.value : s.value;
             const drop = i ? 100 - (s.value / prev) * 100 : 0;
             return (
-              <button key={s.label} type="button" onClick={() => setSel(i)} className={`flex flex-col gap-1.5 rounded-xl p-3 text-left transition-colors ${sel === i ? "bg-surface-raised" : "hover:bg-surface-raised/50"}`}>
+              <button key={s.label} type="button" onClick={() => setSel(i)} className={`flex flex-col gap-1.5 rounded-xl p-3 text-start transition-colors ${sel === i ? "bg-surface-raised" : "hover:bg-surface-raised/50"}`}>
                 <div className="flex items-baseline justify-between text-sm">
-                  <span className="font-medium"><span className="mr-2 font-mono text-xs text-subtle">{i + 1}</span>{s.label}</span>
+                  <span className="font-medium"><span className="me-2 font-mono text-xs text-subtle">{i + 1}</span>{s.label}</span>
                   <span className="font-mono">{fmt(s.value)} <span className="text-xs text-subtle">{pct.toFixed(1)}%</span></span>
                 </div>
                 <div className="relative h-8 overflow-hidden rounded-lg bg-surface-overlay">

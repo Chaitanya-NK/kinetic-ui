@@ -33,7 +33,7 @@ export function ColorInput({ value: valueProp, defaultValue = "#C6F432", onValue
   return (
     <div
       className={cn(
-        "flex w-full items-center gap-2 rounded-xl border bg-background pl-1.5 pr-3 transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--kn-ring)]",
+        "flex w-full items-center gap-2 rounded-xl border bg-background ps-1.5 pe-3 transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--kn-ring)]",
         size === "sm" ? "h-9 rounded-[10px]" : "h-11",
         valid ? "border-border" : "border-danger",
         disabled && "opacity-50",

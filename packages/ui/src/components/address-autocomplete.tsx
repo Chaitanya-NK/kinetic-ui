@@ -124,7 +124,7 @@ export function AddressAutocomplete({ onSearch = demoSearch, onSelect, onLocate,
                   type="button"
                   onMouseDown={(e) => e.preventDefault()}
                   onClick={() => navigator.geolocation?.getCurrentPosition((p) => onLocate({ lat: p.coords.latitude, lng: p.coords.longitude }))}
-                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm text-accent hover:bg-surface-overlay"
+                  className="flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-start text-sm text-accent hover:bg-surface-overlay"
                 >
                   <NavigationIcon size={15} /> Use my current location
                 </button>
@@ -137,7 +137,7 @@ export function AddressAutocomplete({ onSearch = demoSearch, onSelect, onLocate,
                   onMouseDown={(e) => e.preventDefault()}
                   onMouseEnter={() => setActive(i)}
                   onClick={() => choose(a)}
-                  className={cn("flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-left", i === active && "bg-surface-overlay")}
+                  className={cn("flex w-full items-start gap-3 rounded-lg px-3 py-2.5 text-start", i === active && "bg-surface-overlay")}
                 >
                   <MapPinIcon size={15} className="mt-0.5 shrink-0 text-subtle" />
                   <span className="flex flex-col">

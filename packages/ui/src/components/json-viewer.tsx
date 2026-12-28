@@ -81,7 +81,7 @@ function Node({ k, v, depth, defaultDepth, last, path }: { k?: string; v: Json; 
 /** Collapsible, syntax-coloured JSON tree with copy-path. */
 export function JsonViewer({ data, defaultDepth = 2, name = "$", className }: JsonViewerProps) {
   return (
-    <div className={cn("overflow-auto rounded-2xl border border-border bg-surface p-4 font-mono text-[12.5px] leading-6", className)}>
+    <div dir="ltr" className={cn("overflow-auto rounded-2xl border border-border bg-surface p-4 font-mono text-[12.5px] leading-6", className)}>
       <Node v={data as Json} depth={0} defaultDepth={defaultDepth} last path={name} />
     </div>
   );

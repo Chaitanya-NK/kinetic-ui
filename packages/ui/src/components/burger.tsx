@@ -17,7 +17,7 @@ const dims = { sm: 18, md: 22, lg: 28 } as const;
 export const Burger = React.forwardRef<HTMLButtonElement, BurgerProps>(({ opened, onToggle, size = "md", lineSize = 2, className, onClick, "aria-label": label, ...props }, ref) => {
   const w = dims[size];
   const gap = Math.round(w / 3.6);
-  const line = "absolute left-0 h-[var(--lh)] w-full rounded-full bg-current transition-[transform,opacity,top] duration-300 ease-kn-spring motion-reduce:transition-none";
+  const line = "absolute inset-s-0 h-[var(--lh)] w-full rounded-full bg-current transition-[transform,opacity,top] duration-300 ease-kn-spring motion-reduce:transition-none";
   return (
     <button
       ref={ref}

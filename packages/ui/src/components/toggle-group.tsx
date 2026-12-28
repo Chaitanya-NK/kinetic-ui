@@ -2,19 +2,24 @@
 
 import * as React from "react";
 import { ToggleGroup as ToggleGroupPrimitive } from "radix-ui";
+import { useResolvedDirection } from "./locale-provider";
 import { cn } from "@kineticui/core";
 
 /** A group of pressable buttons. type="single" behaves like radios, type="multiple" like checkboxes. */
 export const ToggleGroup = React.forwardRef<
   React.ElementRef<typeof ToggleGroupPrimitive.Root>,
   React.ComponentPropsWithoutRef<typeof ToggleGroupPrimitive.Root>
->(({ className, ...props }, ref) => (
+>(({ className, ...props }, ref) => {
+  const dir = useResolvedDirection();
+  return (
   <ToggleGroupPrimitive.Root
     ref={ref}
+    dir={dir}
     className={cn("inline-flex items-center gap-1 rounded-xl border border-border bg-background p-1", className)}
     {...props}
   />
-));
+  );
+});
 ToggleGroup.displayName = "ToggleGroup";
 
 export const ToggleGroupItem = React.forwardRef<

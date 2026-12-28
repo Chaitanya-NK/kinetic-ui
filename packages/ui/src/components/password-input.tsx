@@ -36,7 +36,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
       <div className="flex w-full flex-col gap-2.5">
         <div
           className={cn(
-            "flex h-11 items-center gap-2 rounded-xl border border-border bg-background pl-3.5 pr-1.5 transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--kn-ring)]",
+            "flex h-11 items-center gap-2 rounded-xl border border-border bg-background ps-3.5 pe-1.5 transition-[border-color,box-shadow] focus-within:border-accent focus-within:shadow-[0_0_0_4px_var(--kn-ring)]",
             invalid && "border-danger",
           )}
         >
@@ -71,7 +71,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
                   <span key={i} className={cn("h-1.5 rounded-full transition-colors duration-300", i <= score ? colors[score] : "bg-border")} />
                 ))}
               </div>
-              <span aria-live="polite" className="w-16 text-right text-xs text-muted">{current ? labels[score] : ""}</span>
+              <span aria-live="polite" className="w-16 text-end text-xs text-muted">{current ? labels[score] : ""}</span>
             </div>
             <ul className="flex flex-col gap-1.5 text-xs">
               {rules.map((r) => {

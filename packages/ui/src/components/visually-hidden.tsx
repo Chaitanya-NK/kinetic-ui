@@ -15,7 +15,7 @@ export function VisuallyHidden({ as: As = "span", focusable, className, ...props
     <As
       className={cn(
         "sr-only",
-        focusable && "focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-foreground focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-background",
+        focusable && "focus:not-sr-only focus:fixed focus:inset-s-4 focus:top-4 focus:z-[100] focus:rounded-lg focus:bg-foreground focus:px-3 focus:py-2 focus:text-sm focus:font-semibold focus:text-background",
         className,
       )}
       {...props}

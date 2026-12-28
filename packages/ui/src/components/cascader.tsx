@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
-import { cn, useControllableState } from "@kineticui/core";
+import { cn, useControllableState, logicalKey } from "@kineticui/core";
 import { CheckIcon, ChevronDownIcon, ChevronRightIcon } from "@kineticui/icons";
 
 export type CascaderOption = {
@@ -112,7 +112,7 @@ export function Cascader({
     const list = columns[col]!;
     const o = list[row]!;
     const move = (r: number) => setFocus({ col, row: (r + list.length) % list.length });
-    switch (e.key) {
+    switch (logicalKey(e.key, e.currentTarget)) {
       case "ArrowDown": e.preventDefault(); move(row + 1); break;
       case "ArrowUp": e.preventDefault(); move(row - 1); break;
       case "Home": e.preventDefault(); move(0); break;
@@ -148,7 +148,7 @@ export function Cascader({
         aria-haspopup="listbox"
         aria-controls={open ? listId : undefined}
         className={cn(
-          "group flex w-full items-center justify-between gap-2 border border-border bg-background text-left text-foreground outline-none transition-[border-color,box-shadow]",
+          "group flex w-full items-center justify-between gap-2 border border-border bg-background text-start text-foreground outline-none transition-[border-color,box-shadow]",
           "focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent disabled:opacity-50",
           size === "sm" ? "h-9 rounded-[10px] px-3 text-sm" : "h-11 rounded-xl px-3.5 text-sm",
           className,
@@ -173,7 +173,7 @@ export function Cascader({
                 key={col}
                 role="listbox"
                 aria-label={col === 0 ? (ariaLabel ?? "Options") : `${browsing[col - 1]?.label ?? ""} options`}
-                className={cn("flex max-h-72 w-48 shrink-0 flex-col overflow-y-auto p-1.5 animate-[kn-pop_0.18s_var(--ease-kn-out)]", col > 0 && "border-l border-border")}
+                className={cn("flex max-h-72 w-48 shrink-0 flex-col overflow-y-auto p-1.5 animate-[kn-pop_0.18s_var(--ease-kn-out)]", col > 0 && "border-s border-border")}
               >
                 {list.map((o, row) => {
                   const onPath = active[col] === o.value;

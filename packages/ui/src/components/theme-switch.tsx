@@ -67,7 +67,7 @@ export function ThemeSwitch({ variant = "toggle", ripple = true, className }: Th
       <motion.span
         layout
         transition={{ type: "spring", stiffness: 500, damping: 32 }}
-        className={cn("flex size-6 items-center justify-center rounded-full shadow-sm", dark ? "ml-auto bg-foreground text-background" : "bg-accent text-accent-foreground")}
+        className={cn("flex size-6 items-center justify-center rounded-full shadow-sm", dark ? "ms-auto bg-foreground text-background" : "bg-accent text-accent-foreground")}
       >
         <motion.span key={dark ? "moon" : "sun"} initial={{ rotate: -90, scale: 0.5 }} animate={{ rotate: 0, scale: 1 }}>
           {dark ? <MoonIcon size={13} /> : <SunIcon size={13} />}

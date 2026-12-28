@@ -30,9 +30,9 @@ export function OrderTracking({ stage = 3, orderId = "KN-48213", tracking = "1Z 
           <path d="M60 170 C 200 170, 220 60, 380 80 S 600 180, 740 60" fill="none" stroke="var(--kn-border-strong)" strokeWidth="4" strokeDasharray="2 10" strokeLinecap="round" />
           <motion.path d="M60 170 C 200 170, 220 60, 380 80 S 600 180, 740 60" fill="none" stroke="var(--kn-accent)" strokeWidth="4" strokeLinecap="round" initial={{ pathLength: 0 }} animate={{ pathLength: stage / (stages.length - 1) }} transition={{ duration: 1.6, ease: "easeInOut" }} />
         </svg>
-        <span className="absolute bottom-8 left-[6%] flex size-8 items-center justify-center rounded-full bg-surface-overlay ring-2 ring-border-strong"><MapPinIcon size={14} /></span>
-        <span className="absolute right-[6%] top-[18%] flex size-9 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-[0_0_0_8px_var(--kn-accent-soft)]"><MapPinIcon size={16} /></span>
-        <div className="absolute bottom-4 right-4 flex items-center gap-3 rounded-2xl border border-border-strong bg-surface-overlay/90 p-3 backdrop-blur">
+        <span className="absolute bottom-8 inset-s-[6%] flex size-8 items-center justify-center rounded-full bg-surface-overlay ring-2 ring-border-strong"><MapPinIcon size={14} /></span>
+        <span className="absolute inset-e-[6%] top-[18%] flex size-9 items-center justify-center rounded-full bg-accent text-accent-foreground shadow-[0_0_0_8px_var(--kn-accent-soft)]"><MapPinIcon size={16} /></span>
+        <div className="absolute bottom-4 inset-e-4 flex items-center gap-3 rounded-2xl border border-border-strong bg-surface-overlay/90 p-3 backdrop-blur">
           <span className="flex size-9 items-center justify-center rounded-full bg-[#F4A86A] text-sm font-bold text-[#0b0c0e]">AR</span>
           <div className="text-sm">
             <div className="font-medium">Arjun · your courier</div>

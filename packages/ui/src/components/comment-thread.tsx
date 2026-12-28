@@ -95,7 +95,7 @@ function Composer({ me, people, onSubmit, placeholder, autoFocus, onCancel }: { 
         </div>
       </div>
       {matches.length ? (
-        <ul role="listbox" className="absolute bottom-full left-10 z-20 mb-1 w-56 rounded-xl border border-border-strong bg-surface-raised p-1 shadow-overlay">
+        <ul role="listbox" className="absolute bottom-full inset-s-10 z-20 mb-1 w-56 rounded-xl border border-border-strong bg-surface-raised p-1 shadow-overlay">
           {matches.map((p, i) => (
             <li key={p.id} role="option" aria-selected={i === active}>
               <button type="button" onMouseDown={(e) => { e.preventDefault(); insert(p); }} className={cn("flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-sm", i === active && "bg-surface-overlay")}>
@@ -150,7 +150,7 @@ export function CommentThread({ comments, onChange, me, people = [], className }
             <span className="font-semibold">{c.author.name}</span>
             <span className="text-xs text-subtle">{c.time}{c.edited ? " · edited" : ""}</span>
             {c.author.id === me.id ? (
-              <button type="button" aria-label="Delete comment" onClick={() => onChange(mapTree(comments, (x) => (x.id === c.id ? null : x)))} className="ml-auto opacity-0 transition-opacity group-hover:opacity-100">
+              <button type="button" aria-label="Delete comment" onClick={() => onChange(mapTree(comments, (x) => (x.id === c.id ? null : x)))} className="ms-auto opacity-0 transition-opacity group-hover:opacity-100">
                 <MoreVerticalIcon size={14} className="text-subtle" />
               </button>
             ) : null}

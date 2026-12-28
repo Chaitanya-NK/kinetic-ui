@@ -3,7 +3,8 @@
 import * as React from "react";
 import { Tabs as TabsPrimitive } from "radix-ui";
 import { motion } from "motion/react";
-import { cn, useControllableState } from "@kineticui/core";
+import { useResolvedDirection } from "./locale-provider";
+import { cn, useControllableState, logicalKey } from "@kineticui/core";
 
 type TabsContextValue = { value: string; id: string; variant: "underline" | "pill" };
 const TabsContext = React.createContext<TabsContextValue | null>(null);
@@ -18,11 +19,12 @@ export type TabsProps = Omit<React.ComponentPropsWithoutRef<typeof TabsPrimitive
 
 /** Tabs whose indicator glides between triggers. */
 export function Tabs({ value, defaultValue, onValueChange, variant = "underline", className, ...props }: TabsProps) {
+  const dir = useResolvedDirection();
   const [current, setCurrent] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const id = React.useId();
   return (
     <TabsContext.Provider value={{ value: current, id, variant }}>
-      <TabsPrimitive.Root value={current} onValueChange={setCurrent} className={cn("flex flex-col gap-4", className)} {...props} />
+      <TabsPrimitive.Root dir={dir} value={current} onValueChange={setCurrent} className={cn("flex flex-col gap-4", className)} {...props} />
     </TabsContext.Provider>
   );
 }
@@ -111,7 +113,8 @@ export function SegmentedControl({ options, value, defaultValue, onValueChange, 
   const onKeyDown = (e: React.KeyboardEvent) => {
     const keys: Record<string, number> = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1 };
     let next: number | undefined;
-    if (e.key in keys) next = (index + keys[e.key]! + options.length) % options.length;
+    const key = logicalKey(e.key, e.currentTarget);
+    if (key in keys) next = (index + keys[key]! + options.length) % options.length;
     else if (e.key === "Home") next = 0;
     else if (e.key === "End") next = options.length - 1;
     if (next === undefined) return;

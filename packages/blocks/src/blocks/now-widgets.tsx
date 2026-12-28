@@ -23,8 +23,8 @@ export function NowWidgets() {
         <span className="text-xs text-subtle">Updated Nov 14, 2026</span>
       </div>
       <div className="grid auto-rows-[minmax(150px,auto)] gap-4 md:grid-cols-3">
-        <button type="button" onClick={() => setPlaying(!playing)} aria-pressed={playing} className="group relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-border bg-surface p-5 text-left md:col-span-2">
-          <div className="absolute -right-10 -top-10 size-48 rounded-full bg-[#f9a8d4]/25 blur-3xl" />
+        <button type="button" onClick={() => setPlaying(!playing)} aria-pressed={playing} className="group relative flex flex-col justify-between gap-4 overflow-hidden rounded-3xl border border-border bg-surface p-5 text-start md:col-span-2">
+          <div className="absolute -inset-e-10 -top-10 size-48 rounded-full bg-[#f9a8d4]/25 blur-3xl" />
           <span className="relative flex items-center gap-2 text-xs text-subtle"><HeadphonesIcon size={13} /> {playing ? "Listening now" : "Paused"}</span>
           <div className="relative flex items-end gap-4">
             <motion.span animate={{ rotate: playing ? 360 : 0 }} transition={playing ? { duration: 6, repeat: Infinity, ease: "linear" } : { duration: 0.4 }} className="size-16 shrink-0 rounded-full bg-[conic-gradient(#f9a8d4,#a78bfa,#7dd3fc,#f9a8d4)] p-5"><span className="block size-full rounded-full bg-surface" /></motion.span>
@@ -48,7 +48,7 @@ export function NowWidgets() {
           <div className="flex h-8 items-center gap-2 overflow-hidden rounded-lg bg-background px-3 font-mono text-xs">
             <span className="size-1.5 shrink-0 rounded-full bg-success" />
             <motion.span key={commit} initial={{ y: 14, opacity: 0 }} animate={{ y: 0, opacity: 1 }} className="truncate text-muted">{commits[commit]}</motion.span>
-            <span className="ml-auto shrink-0 text-subtle">main</span>
+            <span className="ms-auto shrink-0 text-subtle">main</span>
           </div>
         </div>
         <div className="flex flex-col justify-between gap-3 rounded-3xl border border-border bg-surface p-5">

@@ -1,6 +1,7 @@
 "use client";
 
 import * as React from "react";
+import { logicalKey } from "@kineticui/core";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
 import { Avatar } from "@kineticui/ui";
 import { ArrowLeftIcon, ArrowRightIcon, QuoteIcon } from "@kineticui/icons";
@@ -23,7 +24,7 @@ export function PeerTestimonials() {
   };
 
   return (
-    <section className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 py-16" onKeyDown={(e) => { if (e.key === "ArrowRight") go(1); if (e.key === "ArrowLeft") go(-1); }}>
+    <section className="mx-auto flex max-w-3xl flex-col items-center gap-8 px-6 py-16" onKeyDown={(e) => { const key = logicalKey(e.key, e.currentTarget); if (key === "ArrowRight") go(1); if (key === "ArrowLeft") go(-1); }}>
       <div className="text-center"><span className="font-mono text-xs uppercase tracking-widest text-accent">Kind words</span><h2 className="mt-1 font-display text-3xl font-semibold tracking-tight">What people say</h2></div>
       <div className="relative h-[300px] w-full max-w-xl">
         {[2, 1].map((o) => (

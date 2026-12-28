@@ -115,7 +115,7 @@ export function ConversationScrollButton({ className }: { className?: string }) 
           onClick={() => ctx.scrollToBottom()}
           aria-label="Jump to latest message"
           className={cn(
-            "absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border-strong bg-surface-raised/95 py-1.5 pl-2 pr-3.5 text-xs font-medium shadow-overlay backdrop-blur transition-colors hover:border-accent",
+            "absolute bottom-4 left-1/2 z-10 flex -translate-x-1/2 items-center gap-2 rounded-full border border-border-strong bg-surface-raised/95 py-1.5 ps-2 pe-3.5 text-xs font-medium shadow-overlay backdrop-blur transition-colors hover:border-accent",
             className,
           )}
         >
@@ -163,7 +163,7 @@ export function ConversationEmpty({ icon, title = "How can I help?", description
               transition={{ delay: 0.15 + i * 0.05 }}
               whileHover={{ y: -2 }}
               onClick={() => onSuggestion?.(s.prompt)}
-              className="flex flex-col gap-0.5 rounded-xl border border-border bg-surface p-3 text-left text-sm transition-colors hover:border-accent/60"
+              className="flex flex-col gap-0.5 rounded-xl border border-border bg-surface p-3 text-start text-sm transition-colors hover:border-accent/60"
             >
               <span className="font-medium">{s.title}</span>
               <span className="truncate text-xs text-subtle">{s.prompt}</span>

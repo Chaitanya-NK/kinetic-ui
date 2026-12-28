@@ -246,10 +246,10 @@ export function FormErrorSummary({ title = "Please fix these fields", className 
         >
           <div className="flex flex-col gap-2 rounded-xl border border-danger/40 bg-danger-soft/50 p-4 text-sm">
             <span className="flex items-center gap-2 font-medium text-danger"><AlertCircleIcon size={15} /> {title}</span>
-            <ul className="flex flex-col gap-1 pl-6">
+            <ul className="flex flex-col gap-1 ps-6">
               {list.map(([path, msg]) => (
                 <li key={path}>
-                  <button type="button" onClick={() => setFocus(path)} className="text-left text-muted underline decoration-danger/40 underline-offset-2 hover:text-foreground">
+                  <button type="button" onClick={() => setFocus(path)} className="text-start text-muted underline decoration-danger/40 underline-offset-2 hover:text-foreground">
                     {msg}
                   </button>
                 </li>

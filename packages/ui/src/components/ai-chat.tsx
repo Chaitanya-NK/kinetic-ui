@@ -99,7 +99,7 @@ export function MessageParts({ message, streaming, onApproval, renderTool, rende
       return (
         <div key={i} className="text-sm leading-relaxed">
           <SimpleMarkdown>{p.text}</SimpleMarkdown>
-          {caret && streaming && i === lastTextIndex && p.state !== "done" ? <span aria-hidden className="ml-0.5 inline-block h-4 w-[3px] translate-y-[3px] animate-pulse rounded-full bg-accent" /> : null}
+          {caret && streaming && i === lastTextIndex && p.state !== "done" ? <span aria-hidden className="ms-0.5 inline-block h-4 w-[3px] translate-y-[3px] animate-pulse rounded-full bg-accent" /> : null}
         </div>
       );
     }

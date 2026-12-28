@@ -54,7 +54,7 @@ export function Avatar({ src, alt = "", fallback, size = "md", status, ring, col
         <span
           role="img"
           aria-label={status}
-          className={cn("absolute bottom-0 right-0 size-3 rounded-full border-2 border-background", statusColors[status])}
+          className={cn("absolute bottom-0 inset-e-0 size-3 rounded-full border-2 border-background", statusColors[status])}
         />
       ) : null}
     </span>
@@ -78,7 +78,7 @@ export function AvatarStack({ avatars, max = 4, size = "md", className }: Avatar
       {shown.map((a, i) => (
         <span
           key={i}
-          className="-ml-3 rounded-full border-[3px] border-background transition-[margin] duration-300 ease-kn-spring first:ml-0 group-hover:-ml-1 group-hover:first:ml-0"
+          className="-ms-3 rounded-full border-[3px] border-background transition-[margin] duration-300 ease-kn-spring first:ms-0 group-hover:-ms-1 group-hover:first:ms-0"
         >
           <Avatar {...a} size={size} status={undefined} ring={false} />
         </span>
@@ -86,7 +86,7 @@ export function AvatarStack({ avatars, max = 4, size = "md", className }: Avatar
       {rest > 0 ? (
         <span
           className={cn(
-            "-ml-3 flex items-center justify-center rounded-full border-[3px] border-background bg-surface-overlay font-semibold text-foreground transition-[margin] duration-300 group-hover:-ml-1",
+            "-ms-3 flex items-center justify-center rounded-full border-[3px] border-background bg-surface-overlay font-semibold text-foreground transition-[margin] duration-300 group-hover:-ms-1",
             sizes[size],
           )}
         >

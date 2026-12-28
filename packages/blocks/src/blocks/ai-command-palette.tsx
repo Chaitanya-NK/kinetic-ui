@@ -26,7 +26,7 @@ function Answer({ q }: { q: string }) {
         <span className="text-xs text-subtle">Answer for “{q}”</span>
         <p>
           {text.split(/(`[^`]+`)/g).map((p, i) => (p.startsWith("`") && p.endsWith("`") ? <code key={i} className="rounded bg-surface-overlay px-1 font-mono text-[12px]">{p.slice(1, -1)}</code> : p))}
-          {!done ? <span className="ml-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-accent animate-kn-caret" /> : null}
+          {!done ? <span className="ms-0.5 inline-block h-3.5 w-1.5 translate-y-0.5 bg-accent animate-kn-caret" /> : null}
         </p>
         {done ? <span className="text-xs text-subtle">Sources: Docs › Installation</span> : null}
       </div>
@@ -137,7 +137,7 @@ export function AiCommandPalette({ defaultOpen = true }: { defaultOpen?: boolean
             <div className="flex items-center gap-4 border-t border-border px-4 py-2 text-[11px] text-subtle">
               <span className="flex items-center gap-1"><Kbd>↑</Kbd><Kbd>↓</Kbd> navigate</span>
               <span className="flex items-center gap-1"><Kbd>↵</Kbd> {rows[active]?.type === "ai" ? "ask" : "open"}</span>
-              <span className="ml-auto flex items-center gap-1"><SparkleIcon size={12} className="text-accent" /> Type a question to ask AI</span>
+              <span className="ms-auto flex items-center gap-1"><SparkleIcon size={12} className="text-accent" /> Type a question to ask AI</span>
             </div>
           </DialogPrimitive.Content>
         </DialogPrimitive.Portal>

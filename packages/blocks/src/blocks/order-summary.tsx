@@ -55,7 +55,7 @@ export function OrderSummary() {
         <div className="flex flex-wrap gap-2">
           <AnimatePresence>
             {applied.map((c) => (
-              <motion.span key={c} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} className="flex items-center gap-1.5 rounded-full bg-accent-soft py-1 pl-2.5 pr-1.5 font-mono text-xs text-accent">
+              <motion.span key={c} initial={{ scale: 0.6, opacity: 0 }} animate={{ scale: 1, opacity: 1 }} exit={{ scale: 0.6, opacity: 0 }} className="flex items-center gap-1.5 rounded-full bg-accent-soft py-1 ps-2.5 pe-1.5 font-mono text-xs text-accent">
                 {c} · {coupons[c]!.label}
                 <button type="button" aria-label={`Remove ${c}`} onClick={() => setApplied((a) => a.filter((x) => x !== c))}><XIcon size={12} /></button>
               </motion.span>

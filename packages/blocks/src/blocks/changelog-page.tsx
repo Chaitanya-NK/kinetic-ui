@@ -51,7 +51,7 @@ export function ChangelogPage() {
               <div className="flex flex-col gap-5">
                 <div className="relative aspect-[16/6] overflow-hidden rounded-2xl border border-border bg-surface">
                   <div className="absolute inset-0" style={{ background: `radial-gradient(circle at 25% 50%, ${r.hue}, transparent 55%)` }} />
-                  <span className="absolute bottom-4 left-5 font-display text-3xl font-semibold text-foreground">{r.title}</span>
+                  <span className="absolute bottom-4 inset-s-5 font-display text-3xl font-semibold text-foreground">{r.title}</span>
                 </div>
                 <p className="text-muted">{r.summary}</p>
                 <ul className="flex flex-col gap-2.5">

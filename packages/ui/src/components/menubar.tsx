@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Menubar as MenubarPrimitive } from "radix-ui";
+import { useResolvedDirection } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { CheckIcon, ChevronRightIcon } from "@kineticui/icons";
 
@@ -12,9 +13,12 @@ const item =
 
 /** Desktop-style application menu bar (File, Edit, View…). Arrow keys move between menus. */
 export const Menubar = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.Root>, React.ComponentPropsWithoutRef<typeof MenubarPrimitive.Root>>(
-  ({ className, ...props }, ref) => (
-    <MenubarPrimitive.Root ref={ref} className={cn("inline-flex h-10 items-center gap-0.5 rounded-xl border border-border bg-surface p-1", className)} {...props} />
-  ),
+  ({ className, ...props }, ref) => {
+    const dir = useResolvedDirection();
+    return (
+    <MenubarPrimitive.Root ref={ref} dir={dir} className={cn("inline-flex h-10 items-center gap-0.5 rounded-xl border border-border bg-surface p-1", className)} {...props} />
+    );
+  },
 );
 Menubar.displayName = "Menubar";
 
@@ -52,15 +56,15 @@ export const MenubarItem = React.forwardRef<
 >(({ className, shortcut, destructive, children, ...props }, ref) => (
   <MenubarPrimitive.Item ref={ref} className={cn(item, destructive && "text-danger [&_svg]:text-danger", className)} {...props}>
     {children}
-    {shortcut ? <span className="ml-auto pl-6 font-mono text-[11px] text-subtle">{shortcut}</span> : null}
+    {shortcut ? <span className="ms-auto ps-6 font-mono text-[11px] text-subtle">{shortcut}</span> : null}
   </MenubarPrimitive.Item>
 ));
 MenubarItem.displayName = "MenubarItem";
 
 export const MenubarCheckboxItem = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.CheckboxItem>, React.ComponentPropsWithoutRef<typeof MenubarPrimitive.CheckboxItem>>(
   ({ className, children, ...props }, ref) => (
-    <MenubarPrimitive.CheckboxItem ref={ref} className={cn(item, "pl-8", className)} {...props}>
-      <span className="absolute left-2.5 flex size-4 items-center justify-center">
+    <MenubarPrimitive.CheckboxItem ref={ref} className={cn(item, "ps-8", className)} {...props}>
+      <span className="absolute inset-s-2.5 flex size-4 items-center justify-center">
         <MenubarPrimitive.ItemIndicator>
           <CheckIcon size={13} strokeWidth={3} className="!text-accent" />
         </MenubarPrimitive.ItemIndicator>
@@ -73,8 +77,8 @@ MenubarCheckboxItem.displayName = "MenubarCheckboxItem";
 
 export const MenubarRadioItem = React.forwardRef<React.ElementRef<typeof MenubarPrimitive.RadioItem>, React.ComponentPropsWithoutRef<typeof MenubarPrimitive.RadioItem>>(
   ({ className, children, ...props }, ref) => (
-    <MenubarPrimitive.RadioItem ref={ref} className={cn(item, "pl-8", className)} {...props}>
-      <span className="absolute left-3 flex size-2 items-center justify-center">
+    <MenubarPrimitive.RadioItem ref={ref} className={cn(item, "ps-8", className)} {...props}>
+      <span className="absolute inset-s-3 flex size-2 items-center justify-center">
         <MenubarPrimitive.ItemIndicator className="size-2 rounded-full bg-accent" />
       </span>
       {children}
@@ -95,7 +99,7 @@ export const MenubarSubTrigger = React.forwardRef<React.ElementRef<typeof Menuba
   ({ className, children, ...props }, ref) => (
     <MenubarPrimitive.SubTrigger ref={ref} className={cn(item, "data-[state=open]:bg-surface-overlay", className)} {...props}>
       {children}
-      <ChevronRightIcon className="ml-auto" />
+      <ChevronRightIcon className="ms-auto" />
     </MenubarPrimitive.SubTrigger>
   ),
 );

@@ -221,7 +221,7 @@ export const navigationDemos: Record<string, () => React.ReactNode> = {
   ),
   sidebar: () => <SidebarDemo />,
   "mega-menu": () => (
-    <div className="flex h-[380px] w-full justify-center pt-2 pr-[min(560px,40vw)]">
+    <div className="flex h-[380px] w-full justify-center pt-2 pe-[min(560px,40vw)]">
       <MegaMenu
         items={[
           {
@@ -345,7 +345,7 @@ export const navigationDemos: Record<string, () => React.ReactNode> = {
   "back-to-top": () => (
     <div className="relative h-48 w-72 rounded-2xl border border-border bg-surface">
       <p className="p-5 text-sm text-muted">Appears after you scroll past the threshold. The ring shows reading progress.</p>
-      <BackToTop threshold={-1} className="absolute bottom-4 right-4" />
+      <BackToTop threshold={-1} className="absolute bottom-4 inset-e-4" />
     </div>
   ),
   "context-menu": () => (
@@ -445,7 +445,7 @@ export const navigationDemos: Record<string, () => React.ReactNode> = {
   countdown: () => <CountdownDemo />,
   "copy-button": () => (
     <S className="w-full max-w-md">
-      <div className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1.5 pl-4 pr-1.5 font-mono text-sm">
+      <div className="flex items-center gap-2 rounded-xl border border-border bg-surface py-1.5 ps-4 pe-1.5 font-mono text-sm">
         <span className="flex-1 truncate text-muted">npx @kineticui/cli add button</span>
         <CopyButton value="npx @kineticui/cli add button" />
       </div>

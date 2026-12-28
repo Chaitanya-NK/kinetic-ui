@@ -87,7 +87,7 @@ export function CurrencyInput({
   return (
     <div className={cn("flex flex-col gap-2", className)}>
       <div className={cn("flex h-14 items-center overflow-hidden rounded-xl border bg-surface transition-colors focus-within:border-accent", invalid || out ? "border-danger" : "border-border")}>
-        <span className="pl-4 pr-1 font-display text-2xl text-subtle">{symbol}</span>
+        <span className="ps-4 pe-1 font-display text-2xl text-subtle">{symbol}</span>
         <input
           inputMode="decimal"
           value={text}
@@ -103,7 +103,7 @@ export function CurrencyInput({
           <Select
             size="sm"
             variant="ghost"
-            className="mr-2 h-10 w-auto shrink-0 font-mono"
+            className="me-2 h-10 w-auto shrink-0 font-mono"
             contentClassName="font-mono"
             value={cur.code}
             aria-label="Currency"
@@ -114,7 +114,7 @@ export function CurrencyInput({
             options={currencies.map((c) => ({ value: c.code, label: c.code }))}
           />
         ) : (
-          <span className="pr-4 font-mono text-sm text-subtle">{cur.code}</span>
+          <span className="pe-4 font-mono text-sm text-subtle">{cur.code}</span>
         )}
       </div>
       <div className="flex items-center justify-between gap-3 text-xs">

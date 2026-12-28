@@ -357,6 +357,11 @@
 }
 
 /* Keyframes used through arbitrary animate-[…] classes */
+/* Right-to-left: directional icons (data-kn-flip, set by @kineticui/icons) point the other way. */
+/* Attribute selectors rather than :dir(), which CSS tooling rewrites to :lang() for older browsers. */
+[dir="rtl"] [data-kn-flip="true"] { scale: -1 1; }
+[dir="rtl"] [dir="ltr"] [data-kn-flip="true"] { scale: none; }
+
 @keyframes kn-draw { from { stroke-dashoffset: 12; } to { stroke-dashoffset: 0; } }
 @keyframes kn-fade { from { opacity: 0; } to { opacity: 1; } }
 @keyframes kn-pop { from { opacity: 0; transform: translateY(4px) scale(0.96); } to { opacity: 1; transform: none; } }

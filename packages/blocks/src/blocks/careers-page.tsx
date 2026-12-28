@@ -59,7 +59,7 @@ export function CareersPage() {
           <AnimatePresence initial={false}>
             {list.map((j) => (
               <motion.li key={j.title} layout initial={{ opacity: 0 }} animate={{ opacity: 1 }} exit={{ opacity: 0 }} className="bg-surface">
-                <button type="button" aria-expanded={open === j.title} onClick={() => setOpen(open === j.title ? null : j.title)} className="flex w-full flex-wrap items-center gap-x-6 gap-y-2 p-5 text-left hover:bg-surface-raised">
+                <button type="button" aria-expanded={open === j.title} onClick={() => setOpen(open === j.title ? null : j.title)} className="flex w-full flex-wrap items-center gap-x-6 gap-y-2 p-5 text-start hover:bg-surface-raised">
                   <span className="min-w-56 flex-1 font-semibold">{j.title}</span>
                   <span className="text-sm text-muted">{j.team}</span>
                   <span className="flex items-center gap-1 text-sm text-muted">{j.location.startsWith("Remote") ? <GlobeIcon size={13} /> : <MapPinIcon size={13} />}{j.location}</span>

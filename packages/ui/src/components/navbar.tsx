@@ -46,7 +46,7 @@ export function Navbar({ logo, items, actions, hideOnScroll = true, renderLink, 
           scrolled && "p-1",
         )}
       >
-        {logo ? <span className="flex items-center gap-2 pl-2.5 pr-3 font-display font-semibold">{logo}</span> : null}
+        {logo ? <span className="flex items-center gap-2 ps-2.5 pe-3 font-display font-semibold">{logo}</span> : null}
         <ul className="hidden items-center sm:flex" onPointerLeave={() => setHover(null)}>
           {items.map((it) => {
             const highlight = hover ? hover === it.href : it.active;
@@ -75,7 +75,7 @@ export function Navbar({ logo, items, actions, hideOnScroll = true, renderLink, 
             );
           })}
         </ul>
-        {actions ? <span className="ml-1 flex items-center gap-1.5">{actions}</span> : null}
+        {actions ? <span className="ms-1 flex items-center gap-1.5">{actions}</span> : null}
       </nav>
     </motion.header>
   );

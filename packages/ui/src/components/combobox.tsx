@@ -70,7 +70,7 @@ export function Combobox(props: ComboboxProps) {
         role="combobox"
         aria-label={props["aria-label"]}
         className={cn(
-          "flex min-h-11 w-full items-center gap-2 rounded-xl border border-border bg-background px-2 py-1.5 text-left text-sm outline-none transition-[border-color,box-shadow]",
+          "flex min-h-11 w-full items-center gap-2 rounded-xl border border-border bg-background px-2 py-1.5 text-start text-sm outline-none transition-[border-color,box-shadow]",
           "focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent disabled:opacity-50",
           className,
         )}
@@ -99,7 +99,7 @@ export function Combobox(props: ComboboxProps) {
               ? <span className="truncate text-foreground">{labelOf(selected[0])}</span>
               : null}
         </span>
-        <ChevronDownIcon size={15} className="mr-1.5 shrink-0 text-subtle" />
+        <ChevronDownIcon size={15} className="me-1.5 shrink-0 text-subtle" />
       </PopoverPrimitive.Trigger>
       <PopoverPrimitive.Portal>
         <PopoverPrimitive.Content

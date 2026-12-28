@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { Slider as SliderPrimitive } from "radix-ui";
+import { useResolvedDirection } from "./locale-provider";
 import { cn } from "@kineticui/core";
 
 export type SliderProps = React.ComponentPropsWithoutRef<typeof SliderPrimitive.Root> & {
@@ -14,9 +15,11 @@ export const Slider = React.forwardRef<React.ElementRef<typeof SliderPrimitive.R
   ({ className, showValue, formatValue = String, value, defaultValue, onValueChange, "aria-label": ariaLabel, ...props }, ref) => {
     const [internal, setInternal] = React.useState<number[]>(defaultValue ?? [0]);
     const current = value ?? internal;
+    const dir = useResolvedDirection();
     return (
       <SliderPrimitive.Root
         ref={ref}
+        dir={dir}
         value={value}
         defaultValue={defaultValue}
         onValueChange={(v) => {

@@ -24,7 +24,7 @@ export function MaintenancePage({ backAt }: { backAt?: Date | string }) {
           <span className="font-mono text-[11px] uppercase tracking-widest text-subtle">Back in about</span>
           <Countdown to={until} compact />
         </div>
-        <div className="w-full rounded-2xl border border-border bg-surface p-5 text-left">
+        <div className="w-full rounded-2xl border border-border bg-surface p-5 text-start">
           <Progress value={62} label="Migrating databases" showValue striped />
           <Timeline
             className="mt-5"

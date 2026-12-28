@@ -132,7 +132,7 @@ export function ColumnChooser({ api, columns, value, onValueChange, storageKey, 
         </DialogHeader>
         <TransferList className="mt-2" items={items} value={safeDraft} onValueChange={setDraft} availableTitle="Hidden" chosenTitle="Shown" height={260} />
         <DialogFooter className="mt-4 items-center">
-          <Button variant="ghost" size="sm" onClick={resetToDefault} className="sm:mr-auto">
+          <Button variant="ghost" size="sm" onClick={resetToDefault} className="sm:me-auto">
             Reset to default
           </Button>
           <Button variant="outline" size="sm" onClick={() => setOpen(false)}>

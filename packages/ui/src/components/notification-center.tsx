@@ -47,7 +47,7 @@ export function NotificationCenter({ notifications, onChange, onOpenSettings, cl
               initial={{ scale: 0.4 }}
               animate={{ scale: 1 }}
               exit={{ scale: 0 }}
-              className="absolute right-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 font-mono text-[9px] font-bold text-accent-foreground ring-2 ring-background"
+              className="absolute inset-e-1 top-1 flex h-4 min-w-4 items-center justify-center rounded-full bg-accent px-1 font-mono text-[9px] font-bold text-accent-foreground ring-2 ring-background"
             >
               {unread > 9 ? "9+" : unread}
             </motion.span>
@@ -60,11 +60,11 @@ export function NotificationCenter({ notifications, onChange, onOpenSettings, cl
             {(["all", "unread"] as const).map((t) => (
               <button key={t} type="button" onClick={() => setTab(t)} className={cn("relative px-2.5 pb-2.5 text-sm capitalize", tab === t ? "text-foreground" : "text-subtle hover:text-foreground")}>
                 {t}
-                {t === "unread" && unread ? <span className="ml-1.5 rounded-full bg-surface-overlay px-1.5 font-mono text-[10px]">{unread}</span> : null}
+                {t === "unread" && unread ? <span className="ms-1.5 rounded-full bg-surface-overlay px-1.5 font-mono text-[10px]">{unread}</span> : null}
                 {tab === t ? <motion.span layoutId={`kn-notif-${id}`} className="absolute inset-x-2 bottom-0 h-0.5 rounded-full bg-accent" /> : null}
               </button>
             ))}
-            <button type="button" disabled={!unread} onClick={() => onChange(notifications.map((n) => ({ ...n, read: true })))} className="ml-auto pb-2.5 text-xs text-accent disabled:text-subtle">
+            <button type="button" disabled={!unread} onClick={() => onChange(notifications.map((n) => ({ ...n, read: true })))} className="ms-auto pb-2.5 text-xs text-accent disabled:text-subtle">
               Mark all read
             </button>
           </div>
@@ -99,7 +99,7 @@ export function NotificationCenter({ notifications, onChange, onOpenSettings, cl
                         e.stopPropagation();
                         onChange(notifications.filter((x) => x.id !== n.id));
                       }}
-                      className="absolute right-2 top-2 hidden size-6 items-center justify-center rounded-md text-subtle hover:bg-surface-overlay hover:text-foreground group-hover:flex"
+                      className="absolute inset-e-2 top-2 hidden size-6 items-center justify-center rounded-md text-subtle hover:bg-surface-overlay hover:text-foreground group-hover:flex"
                     >
                       ✕
                     </button>

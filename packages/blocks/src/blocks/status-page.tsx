@@ -45,11 +45,11 @@ export function StatusPage() {
       </motion.div>
       {incidents.map((inc) => (
         <div key={inc.title} className="flex flex-col gap-4 rounded-2xl border border-warning/30 bg-surface p-5">
-          <div className="flex flex-wrap items-center gap-2"><span className="font-semibold">{inc.title}</span><Badge variant="warning" size="sm" dot="pulse">{inc.status}</Badge><span className="ml-auto text-xs text-subtle">{inc.time}</span></div>
-          <ol className="flex flex-col gap-3 border-l border-border pl-4">
+          <div className="flex flex-wrap items-center gap-2"><span className="font-semibold">{inc.title}</span><Badge variant="warning" size="sm" dot="pulse">{inc.status}</Badge><span className="ms-auto text-xs text-subtle">{inc.time}</span></div>
+          <ol className="flex flex-col gap-3 border-s border-border ps-4">
             {inc.updates.map(([s, t], i) => (
               <li key={s} className="relative text-sm">
-                <span className={`absolute -left-[21px] top-1.5 size-2 rounded-full ${i === 0 ? "bg-warning" : "bg-border-strong"}`} />
+                <span className={`absolute -inset-s-[21px] top-1.5 size-2 rounded-full ${i === 0 ? "bg-warning" : "bg-border-strong"}`} />
                 <b className="text-foreground">{s}</b> <span className="text-muted">— {t}</span>
               </li>
             ))}

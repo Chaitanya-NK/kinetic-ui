@@ -52,9 +52,9 @@ export function CrmContact() {
           </div>
           <div className="flex gap-1">
             {stages.map((s, i) => (
-              <button key={s} type="button" onClick={() => setStage(i)} className="group flex flex-1 flex-col gap-1.5 text-left">
+              <button key={s} type="button" onClick={() => setStage(i)} className="group flex flex-1 flex-col gap-1.5 text-start">
                 <span className="relative h-2 overflow-hidden rounded-full bg-surface-overlay">
-                  <motion.span initial={false} animate={{ width: i <= stage ? "100%" : "0%" }} transition={{ delay: Math.abs(i - stage) * 0.05 }} className={`absolute inset-y-0 left-0 ${stage === 4 ? "bg-success" : "bg-accent"}`} />
+                  <motion.span initial={false} animate={{ width: i <= stage ? "100%" : "0%" }} transition={{ delay: Math.abs(i - stage) * 0.05 }} className={`absolute inset-y-0 inset-s-0 ${stage === 4 ? "bg-success" : "bg-accent"}`} />
                 </span>
                 <span className={`text-[11px] ${i === stage ? "font-medium text-foreground" : "text-subtle group-hover:text-muted"}`}>{s}</span>
               </button>
@@ -66,8 +66,8 @@ export function CrmContact() {
           <input value={note} onChange={(e) => setNote(e.target.value)} onKeyDown={(e) => e.key === "Enter" && add()} placeholder="Log a note…" aria-label="Note" className="flex-1 bg-transparent px-2 text-sm outline-none placeholder:text-subtle" />
           <Button size="sm" onClick={add} disabled={!note.trim()}><PlusIcon size={14} /> Log</Button>
         </div>
-        <ol className="relative flex flex-col gap-1 pl-2">
-          <li aria-hidden className="absolute bottom-4 left-[23px] top-4 w-px bg-border" />
+        <ol className="relative flex flex-col gap-1 ps-2">
+          <li aria-hidden className="absolute bottom-4 inset-s-[23px] top-4 w-px bg-border" />
           <AnimatePresence initial={false}>
             {acts.filter((a) => tab === "activity" || a.kind === "note").map((a) => {
               const I = icon[a.kind];

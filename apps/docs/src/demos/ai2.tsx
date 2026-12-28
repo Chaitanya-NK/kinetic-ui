@@ -212,7 +212,7 @@ function ArtifactDemo() {
         <ChatMessage
           role="assistant"
           content={
-            <button type="button" onClick={() => setOpen(true)} className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface p-3 text-left hover:border-accent">
+            <button type="button" onClick={() => setOpen(true)} className="flex w-full items-center gap-3 rounded-xl border border-border bg-surface p-3 text-start hover:border-accent">
               <span className="flex size-9 items-center justify-center rounded-lg bg-accent-soft"><CodeIcon size={16} /></span>
               <span className="flex flex-col"><b className="text-sm text-foreground">PricingCard</b><span className="text-xs text-subtle">Click to open component</span></span>
             </button>

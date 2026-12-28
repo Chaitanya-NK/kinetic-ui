@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { cn } from "@kineticui/core";
+import { cn, logicalKey } from "@kineticui/core";
 import { ChevronRightIcon, FileIcon, FolderIcon } from "@kineticui/icons";
 
 export type TreeNode = { id: string; label: string; icon?: React.ReactNode; children?: TreeNode[]; meta?: React.ReactNode };
@@ -60,9 +60,10 @@ export function TreeView({ data, selected, onSelect, defaultExpanded = [], class
       Enter: () => (hasKids ? toggle(cur.node.id) : onSelect?.(cur.node)),
       " ": () => (hasKids ? toggle(cur.node.id) : onSelect?.(cur.node)),
     };
-    if (map[e.key]) {
+    const key = logicalKey(e.key, e.currentTarget);
+    if (map[key]) {
       e.preventDefault();
-      map[e.key]!();
+      map[key]!();
     }
   };
 
@@ -88,11 +89,11 @@ export function TreeView({ data, selected, onSelect, defaultExpanded = [], class
             onClick={() => (kids ? toggle(n.id) : onSelect?.(n))}
             style={{ paddingLeft: 8 + depth * 16 }}
             className={cn(
-              "flex h-8 cursor-pointer items-center gap-1.5 rounded-lg pr-2 text-sm outline-none group-focus-visible/ti:ring-2 group-focus-visible/ti:ring-accent",
+              "flex h-8 cursor-pointer items-center gap-1.5 rounded-lg pe-2 text-sm outline-none group-focus-visible/ti:ring-2 group-focus-visible/ti:ring-accent",
               selected === n.id ? "bg-accent-soft text-foreground" : "text-muted hover:bg-surface-raised hover:text-foreground",
             )}
           >
-            <ChevronRightIcon size={13} className={cn("shrink-0 transition-transform duration-200", open && "rotate-90", !kids && "invisible")} />
+            <ChevronRightIcon size={13} className={cn("shrink-0 transition-transform duration-200", open && "rotate-90 rtl:-rotate-90", !kids && "invisible")} />
             <span className={cn("shrink-0 [&_svg]:size-4", kids ? "text-accent" : "text-subtle")}>{n.icon ?? (kids ? <FolderIcon /> : <FileIcon />)}</span>
             <span className="flex-1 truncate">{n.label}</span>
             {n.meta ? <span className="font-mono text-[10px] text-subtle">{n.meta}</span> : null}

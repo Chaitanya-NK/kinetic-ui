@@ -120,6 +120,7 @@ import { signature2Demos } from "./signature2";
 import { playfulDemos } from "./playful";
 import { appsDemos } from "./apps";
 import { essentialDemos } from "./essentials";
+import { i18nDemos } from "./i18n";
 
 const team = [
   { alt: "Maya Kapoor", color: "#7C8CFF" },
@@ -213,6 +214,7 @@ function OtpDemo() {
 
 export const demos: Record<string, () => React.ReactNode> = {
   ...essentialDemos,
+  ...i18nDemos,
   ...formDemos,
   ...navigationDemos,
   ...dataDemos,
@@ -253,7 +255,7 @@ export const demos: Record<string, () => React.ReactNode> = {
       <Spinner size="sm" />
       <Spinner />
       <Spinner size="lg" />
-      <span className="rounded-2xl rounded-bl-sm bg-surface-overlay px-4 py-3 text-muted"><DotsLoader /></span>
+      <span className="rounded-2xl rounded-es-sm bg-surface-overlay px-4 py-3 text-muted"><DotsLoader /></span>
     </Row>
   ),
   input: () => (

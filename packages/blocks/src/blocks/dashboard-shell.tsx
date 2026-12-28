@@ -53,7 +53,7 @@ export function DashboardShell() {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex h-16 shrink-0 items-center gap-3 border-b border-border px-5">
           <h1 className="font-display text-lg font-semibold">{active}</h1>
-          <SearchInput className="ml-auto hidden w-64 sm:flex" placeholder="Search…" />
+          <SearchInput className="ms-auto hidden w-64 sm:flex" placeholder="Search…" />
           <NotificationCenter notifications={notes} onChange={setNotes} />
           <Avatar alt="Maya Kapoor" size="sm" status="online" />
         </header>
@@ -104,7 +104,7 @@ export function DashboardShell() {
                       <td className="px-5 py-3">
                         <Badge variant={tone[o.status as keyof typeof tone]} dot size="sm">{o.status}</Badge>
                       </td>
-                      <td className="px-5 py-3 text-right font-medium tabular-nums">{o.total}</td>
+                      <td className="px-5 py-3 text-end font-medium tabular-nums">{o.total}</td>
                     </tr>
                   ))}
                 </tbody>

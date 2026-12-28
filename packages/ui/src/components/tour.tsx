@@ -3,7 +3,7 @@
 import * as React from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
-import { cn, useMounted } from "@kineticui/core";
+import { cn, useMounted, logicalKey } from "@kineticui/core";
 
 export type TourStep = {
   /** CSS selector of the element to highlight. */
@@ -58,8 +58,9 @@ export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape") onOpenChange(false);
-      if (e.key === "ArrowRight") next();
-      if (e.key === "ArrowLeft") setIndex((i) => Math.max(0, i - 1));
+      const key = logicalKey(e.key);
+      if (key === "ArrowRight") next();
+      if (key === "ArrowLeft") setIndex((i) => Math.max(0, i - 1));
     };
     window.addEventListener("keydown", onKey);
     return () => window.removeEventListener("keydown", onKey);
@@ -124,7 +125,7 @@ export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
               <span key={i} className={cn("h-1.5 rounded-full transition-all", i === index ? "w-4 bg-accent" : "w-1.5 bg-border-strong")} />
             ))}
           </div>
-          <button type="button" onClick={() => onOpenChange(false)} className="ml-auto px-2 text-xs text-subtle hover:text-foreground">
+          <button type="button" onClick={() => onOpenChange(false)} className="ms-auto px-2 text-xs text-subtle hover:text-foreground">
             Skip
           </button>
           {index > 0 ? (

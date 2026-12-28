@@ -94,7 +94,7 @@ export function TableHeader({ className, ...p }: React.ThHTMLAttributes<HTMLTabl
   return (
     <th
       scope="col"
-      className={cn("border-b border-border text-left font-mono text-[10px] font-medium uppercase tracking-wider text-subtle", pad[density], withColumnBorders && "border-r last:border-r-0", className)}
+      className={cn("border-b border-border text-start font-mono text-[10px] font-medium uppercase tracking-wider text-subtle", pad[density], withColumnBorders && "border-e last:border-e-0", className)}
       {...p}
     />
   );
@@ -102,9 +102,9 @@ export function TableHeader({ className, ...p }: React.ThHTMLAttributes<HTMLTabl
 
 export function TableCell({ className, ...p }: React.TdHTMLAttributes<HTMLTableCellElement>) {
   const { density, withColumnBorders } = React.useContext(Ctx);
-  return <td className={cn("border-b border-border align-middle", pad[density], withColumnBorders && "border-r last:border-r-0", className)} {...p} />;
+  return <td className={cn("border-b border-border align-middle", pad[density], withColumnBorders && "border-e last:border-e-0", className)} {...p} />;
 }
 
 export function TableCaption({ className, ...p }: React.HTMLAttributes<HTMLTableCaptionElement>) {
-  return <caption className={cn("caption-bottom px-4 py-3 text-left text-xs text-subtle", className)} {...p} />;
+  return <caption className={cn("caption-bottom px-4 py-3 text-start text-xs text-subtle", className)} {...p} />;
 }

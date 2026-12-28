@@ -107,7 +107,7 @@ export function RichTextEditor({ defaultValue = "", onChange, placeholder = "Sta
         )}
       </div>
       <div className="relative">
-        {empty ? <span className="pointer-events-none absolute left-4 top-3.5 text-subtle">{placeholder}</span> : null}
+        {empty ? <span className="pointer-events-none absolute inset-s-4 top-3.5 text-subtle">{placeholder}</span> : null}
         <div
           ref={ref}
           contentEditable
@@ -135,9 +135,9 @@ export function RichTextEditor({ defaultValue = "", onChange, placeholder = "Sta
           className={cn(
             "px-4 py-3 text-[15px] leading-relaxed outline-none",
             "[&_h2]:mb-2 [&_h2]:mt-3 [&_h2]:font-display [&_h2]:text-xl [&_h2]:font-semibold",
-            "[&_blockquote]:my-2 [&_blockquote]:border-l-2 [&_blockquote]:border-accent [&_blockquote]:pl-3 [&_blockquote]:text-muted",
+            "[&_blockquote]:my-2 [&_blockquote]:border-s-2 [&_blockquote]:border-accent [&_blockquote]:ps-3 [&_blockquote]:text-muted",
             "[&_pre]:my-2 [&_pre]:rounded-lg [&_pre]:bg-background [&_pre]:p-3 [&_pre]:font-mono [&_pre]:text-[13px]",
-            "[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_a]:text-accent [&_a]:underline",
+            "[&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_a]:text-accent [&_a]:underline",
           )}
         />
       </div>

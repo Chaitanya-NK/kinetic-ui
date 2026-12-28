@@ -45,8 +45,8 @@ export function MacWindow({ title, tone = "auto", actions, mono, onClose, onMini
           {light("#FEBC2E", "Minimize", onMinimize, "−")}
           {light("#28C840", "Zoom", onZoom, "+")}
         </div>
-        {title ? <span className="pointer-events-none ml-3 truncate font-mono text-[13px]">{title}</span> : null}
-        {actions ? <div className="ml-auto flex items-center gap-1">{actions}</div> : null}
+        {title ? <span className="pointer-events-none ms-3 truncate font-mono text-[13px]">{title}</span> : null}
+        {actions ? <div className="ms-auto flex items-center gap-1">{actions}</div> : null}
       </div>
       <div className={cn("flex-1", mono && "font-mono", bodyClassName)}>{children}</div>
     </div>

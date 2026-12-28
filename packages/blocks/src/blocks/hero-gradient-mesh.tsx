@@ -6,9 +6,9 @@ import { ShinyText } from "@kineticui/motion";
 import { ArrowRightIcon, PlayIcon } from "@kineticui/icons";
 
 const blobs = [
-  { c: "var(--kn-accent)", x: ["-10%", "15%", "-10%"], y: ["-10%", "10%", "-10%"], s: 520, d: 18, pos: "left-[10%] top-[5%]" },
-  { c: "#7C8CFF", x: ["10%", "-15%", "10%"], y: ["0%", "15%", "0%"], s: 480, d: 22, pos: "right-[5%] top-[15%]" },
-  { c: "#F0A3D0", x: ["0%", "10%", "0%"], y: ["10%", "-10%", "10%"], s: 420, d: 20, pos: "bottom-[0%] left-[30%]" },
+  { c: "var(--kn-accent)", x: ["-10%", "15%", "-10%"], y: ["-10%", "10%", "-10%"], s: 520, d: 18, pos: "inset-s-[10%] top-[5%]" },
+  { c: "#7C8CFF", x: ["10%", "-15%", "10%"], y: ["0%", "15%", "0%"], s: 480, d: 22, pos: "inset-e-[5%] top-[15%]" },
+  { c: "#F0A3D0", x: ["0%", "10%", "0%"], y: ["10%", "-10%", "10%"], s: 420, d: 20, pos: "bottom-[0%] inset-s-[30%]" },
 ];
 
 /** Hero over a slowly drifting, blurred gradient mesh with a shimmering headline. */

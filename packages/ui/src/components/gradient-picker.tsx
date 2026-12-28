@@ -77,7 +77,7 @@ export function GradientPicker({ value, defaultValue = presets[0]!, onChange, cl
               const a = (Math.atan2(e.clientY - (r.top + r.height / 2), e.clientX - (r.left + r.width / 2)) * 180) / Math.PI + 90;
               set({ ...g, angle: Math.round((a + 360) % 360) });
             }}
-            className="relative ml-auto size-9 cursor-grab rounded-full border border-border-strong bg-background outline-none focus-visible:ring-2 focus-visible:ring-accent"
+            className="relative ms-auto size-9 cursor-grab rounded-full border border-border-strong bg-background outline-none focus-visible:ring-2 focus-visible:ring-accent"
           >
             <span className="absolute left-1/2 top-1/2 h-3.5 w-0.5 origin-bottom -translate-x-1/2 -translate-y-full rounded-full bg-accent" style={{ transform: `translate(-50%,-100%) rotate(${g.angle}deg)` }} />
           </div>
@@ -118,7 +118,7 @@ export function GradientPicker({ value, defaultValue = presets[0]!, onChange, cl
         <ColorPickerPopover value={selected.color} onValueChange={(c) => updateStop(selected.id, { color: c })} aria-label="Stop colour" size={36} />
         <input value={selected.color} onChange={(e) => updateStop(selected.id, { color: e.target.value })} aria-label="Hex" className="h-9 w-24 rounded-lg border border-border bg-background px-2 font-mono text-xs uppercase outline-none focus:border-accent" />
         <span className="font-mono text-xs text-subtle">{Math.round(selected.pos)}%</span>
-        <button type="button" aria-label="Add stop" onClick={() => { const id = Math.random().toString(36).slice(2, 7); set({ ...g, stops: [...g.stops, { id, color: "#ffffff", pos: 50 }] }); setSel(id); }} className="ml-auto flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-raised hover:text-foreground">
+        <button type="button" aria-label="Add stop" onClick={() => { const id = Math.random().toString(36).slice(2, 7); set({ ...g, stops: [...g.stops, { id, color: "#ffffff", pos: 50 }] }); setSel(id); }} className="ms-auto flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-raised hover:text-foreground">
           <PlusIcon size={15} />
         </button>
         <button type="button" aria-label="Remove stop" disabled={g.stops.length <= 2} onClick={() => { const rest = g.stops.filter((s) => s.id !== selected.id); set({ ...g, stops: rest }); setSel(rest[0]!.id); }} className="flex size-8 items-center justify-center rounded-lg text-muted hover:bg-danger-soft hover:text-danger disabled:opacity-30">
@@ -137,7 +137,7 @@ export function GradientPicker({ value, defaultValue = presets[0]!, onChange, cl
           setCopied(true);
           setTimeout(() => setCopied(false), 1400);
         }}
-        className="flex items-center gap-2 rounded-lg bg-background p-2.5 text-left font-mono text-[11px] text-muted hover:text-foreground"
+        className="flex items-center gap-2 rounded-lg bg-background p-2.5 text-start font-mono text-[11px] text-muted hover:text-foreground"
       >
         <span className="flex-1 truncate">background: {css};</span>
         {copied ? <CheckIcon size={14} className="text-success" /> : <CopyIcon size={14} />}

@@ -34,7 +34,7 @@ export function SpeedDial({ actions, fixed, label = "Actions", className }: Spee
   }, [open]);
 
   return (
-    <div ref={ref} className={cn("flex flex-col items-end gap-3", fixed && "fixed bottom-6 right-6 z-40", className)}>
+    <div ref={ref} className={cn("flex flex-col items-end gap-3", fixed && "fixed bottom-6 inset-e-6 z-40", className)}>
       <AnimatePresence>
         {open
           ? actions.map((a, i) => (
@@ -53,7 +53,7 @@ export function SpeedDial({ actions, fixed, label = "Actions", className }: Spee
                     a.onClick();
                     setOpen(false);
                   }}
-                  className="mr-1.5 flex size-11 items-center justify-center rounded-full border border-border-strong bg-surface-overlay text-foreground shadow-overlay outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-foreground [&_svg]:size-[18px]"
+                  className="me-1.5 flex size-11 items-center justify-center rounded-full border border-border-strong bg-surface-overlay text-foreground shadow-overlay outline-none hover:bg-surface-raised focus-visible:ring-2 focus-visible:ring-foreground [&_svg]:size-[18px]"
                 >
                   {a.icon}
                 </button>

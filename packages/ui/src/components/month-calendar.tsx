@@ -64,7 +64,7 @@ export function MonthCalendar({ events, month, weekStartsOn = 1, maxPerDay = 3, 
         <h3 className="font-display text-lg font-semibold">
           {MONTHS[cursor.getMonth()]} <span className="text-subtle">{cursor.getFullYear()}</span>
         </h3>
-        <div className="ml-auto flex gap-1">
+        <div className="ms-auto flex gap-1">
           <button type="button" onClick={() => { const n = new Date(); setDir(1); setCursor(new Date(n.getFullYear(), n.getMonth(), 1)); }} className="h-8 rounded-lg border border-border px-3 text-xs hover:bg-surface-raised">Today</button>
           <button type="button" aria-label="Previous month" onClick={() => go(-1)} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-raised"><ChevronLeftIcon size={15} /></button>
           <button type="button" aria-label="Next month" onClick={() => go(1)} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-raised"><ChevronRightIcon size={15} /></button>
@@ -87,7 +87,7 @@ export function MonthCalendar({ events, month, weekStartsOn = 1, maxPerDay = 3, 
               <div
                 key={k}
                 onClick={() => onDayClick?.(d)}
-                className={cn("relative flex min-h-24 flex-col gap-1 border-b border-r border-border p-1.5 last:border-r-0 [&:nth-child(7n)]:border-r-0", !inMonth && "bg-background/40", onDayClick && "cursor-pointer hover:bg-surface-raised/50")}
+                className={cn("relative flex min-h-24 flex-col gap-1 border-b border-e border-border p-1.5 last:border-e-0 [&:nth-child(7n)]:border-e-0", !inMonth && "bg-background/40", onDayClick && "cursor-pointer hover:bg-surface-raised/50")}
               >
                 <span className={cn("flex size-6 items-center justify-center self-end rounded-full font-mono text-xs", isToday ? "bg-accent font-bold text-accent-foreground" : inMonth ? "text-foreground" : "text-subtle")}>{d.getDate()}</span>
                 {(expanded === k ? list : list.slice(0, maxPerDay)).map((e) => (
@@ -98,15 +98,15 @@ export function MonthCalendar({ events, month, weekStartsOn = 1, maxPerDay = 3, 
                       ev.stopPropagation();
                       onEventClick?.(e);
                     }}
-                    className="truncate rounded-md px-1.5 py-0.5 text-left text-[11px] font-medium"
+                    className="truncate rounded-md px-1.5 py-0.5 text-start text-[11px] font-medium"
                     style={{ background: `color-mix(in oklab, ${e.color ?? "var(--kn-accent)"} 22%, transparent)`, color: "var(--kn-foreground)", boxShadow: `inset 2px 0 0 ${e.color ?? "var(--kn-accent)"}` }}
                   >
-                    {!e.allDay && !e.end ? <span className="mr-1 opacity-60">{e.date.getHours() % 12 || 12}{e.date.getMinutes() ? `:${String(e.date.getMinutes()).padStart(2, "0")}` : ""}{e.date.getHours() < 12 ? "a" : "p"}</span> : null}
+                    {!e.allDay && !e.end ? <span className="me-1 opacity-60">{e.date.getHours() % 12 || 12}{e.date.getMinutes() ? `:${String(e.date.getMinutes()).padStart(2, "0")}` : ""}{e.date.getHours() < 12 ? "a" : "p"}</span> : null}
                     {e.title}
                   </button>
                 ))}
                 {more > 0 && expanded !== k ? (
-                  <button type="button" onClick={(ev) => { ev.stopPropagation(); setExpanded(k); }} className="px-1.5 text-left text-[11px] text-muted hover:text-foreground">
+                  <button type="button" onClick={(ev) => { ev.stopPropagation(); setExpanded(k); }} className="px-1.5 text-start text-[11px] text-muted hover:text-foreground">
                     +{more} more
                   </button>
                 ) : null}

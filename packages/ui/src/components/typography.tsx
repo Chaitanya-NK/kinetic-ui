@@ -116,7 +116,7 @@ export const Anchor = React.forwardRef<HTMLAnchorElement, AnchorProps>(({ underl
       {children}
       {ext && (
         <>
-          <svg aria-hidden viewBox="0 0 12 12" className="ml-0.5 inline size-[0.7em] align-baseline" fill="none" stroke="currentColor" strokeWidth="1.6">
+          <svg aria-hidden viewBox="0 0 12 12" className="ms-0.5 inline size-[0.7em] align-baseline" fill="none" stroke="currentColor" strokeWidth="1.6">
             <path d="M4.5 2.5h5v5M9.5 2.5l-7 7" />
           </svg>
           <span className="sr-only"> (opens in a new tab)</span>
@@ -197,9 +197,9 @@ const iconTones = { accent: "bg-accent text-accent-foreground", info: "bg-info t
 /** A quotation with a coloured bar, an optional source and a corner icon. */
 export function Blockquote({ cite, icon, tone = "accent", className, children, ...props }: BlockquoteProps) {
   return (
-    <figure className={cn("relative rounded-r-2xl border-l-[3px] bg-surface py-5 pl-6 pr-5", barTones[tone], className)}>
+    <figure className={cn("relative rounded-e-2xl border-s-[3px] bg-surface py-5 ps-6 pe-5", barTones[tone], className)}>
       {icon !== null && (
-        <span aria-hidden className={cn("absolute -left-[15px] -top-3.5 grid size-7 place-items-center rounded-full", iconTones[tone])}>
+        <span aria-hidden className={cn("absolute -inset-s-[15px] -top-3.5 grid size-7 place-items-center rounded-full", iconTones[tone])}>
           {icon ?? (
             <svg viewBox="0 0 24 24" className="size-3.5" fill="currentColor">
               <path d="M9.6 6C6.5 7.4 4.5 10.2 4.5 13.6V18h6v-6H7.7c.2-1.9 1.4-3.4 3.3-4.3L9.6 6zm9 0c-3.1 1.4-5.1 4.2-5.1 7.6V18h6v-6h-2.8c.2-1.9 1.4-3.4 3.3-4.3L18.6 6z" />
@@ -238,7 +238,7 @@ export function List({ type = "unordered", icon, spacing = "sm", size = "md", cl
           "flex flex-col text-muted",
           listSpacing[spacing],
           size === "sm" ? "text-sm" : size === "lg" ? "text-lg" : "text-base",
-          icon ? "list-none" : type === "ordered" ? "list-decimal pl-5 marker:font-mono marker:text-subtle" : "list-disc pl-5 marker:text-accent",
+          icon ? "list-none" : type === "ordered" ? "list-decimal ps-5 marker:font-mono marker:text-subtle" : "list-disc ps-5 marker:text-accent",
           className,
         )}
         {...props}
@@ -254,7 +254,7 @@ export function ListItem({ icon, className, children, ...props }: React.LiHTMLAt
   const inherited = React.useContext(ListIcon);
   const shown = icon ?? inherited;
   return (
-    <li className={cn(shown ? "flex items-start gap-2.5" : "pl-1", className)} {...props}>
+    <li className={cn(shown ? "flex items-start gap-2.5" : "ps-1", className)} {...props}>
       {shown && <span aria-hidden className="mt-[0.2em] flex shrink-0 text-accent [&_svg]:size-[1.1em]">{shown}</span>}
       <span className="min-w-0">{children}</span>
     </li>
@@ -279,13 +279,13 @@ export function Typography({ className, ...props }: React.HTMLAttributes<HTMLDiv
         "[&_h4]:mt-6 [&_h4]:font-semibold [&_h4]:text-foreground",
         "[&_strong]:font-semibold [&_strong]:text-foreground",
         "[&_a]:font-medium [&_a]:text-accent [&_a]:underline [&_a]:decoration-accent/40 [&_a]:underline-offset-4 hover:[&_a]:decoration-accent",
-        "[&_ul]:list-disc [&_ul]:pl-6 [&_ol]:list-decimal [&_ol]:pl-6 [&_li]:mt-1.5 [&_li]:pl-1 [&_ul_li]:marker:text-accent [&_ol_li]:marker:font-mono [&_ol_li]:marker:text-subtle",
+        "[&_ul]:list-disc [&_ul]:ps-6 [&_ol]:list-decimal [&_ol]:ps-6 [&_li]:mt-1.5 [&_li]:ps-1 [&_ul_li]:marker:text-accent [&_ol_li]:marker:font-mono [&_ol_li]:marker:text-subtle",
         "[&_:not(pre)>code]:rounded-md [&_:not(pre)>code]:border [&_:not(pre)>code]:border-border [&_:not(pre)>code]:bg-surface-raised [&_:not(pre)>code]:px-1.5 [&_:not(pre)>code]:py-0.5 [&_:not(pre)>code]:font-mono [&_:not(pre)>code]:text-[0.85em] [&_:not(pre)>code]:text-foreground",
         "[&_pre]:overflow-x-auto [&_pre]:rounded-xl [&_pre]:border [&_pre]:border-border [&_pre]:bg-surface-raised [&_pre]:p-4 [&_pre]:font-mono [&_pre]:text-[13px] [&_pre]:leading-relaxed [&_pre]:text-foreground",
-        "[&_blockquote]:border-l-[3px] [&_blockquote]:border-accent [&_blockquote]:pl-5 [&_blockquote]:italic [&_blockquote]:text-foreground",
+        "[&_blockquote]:border-s-[3px] [&_blockquote]:border-accent [&_blockquote]:ps-5 [&_blockquote]:italic [&_blockquote]:text-foreground",
         "[&_hr]:my-10 [&_hr]:border-border",
         "[&_img]:rounded-xl [&_img]:border [&_img]:border-border",
-        "[&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_th]:border-b [&_th]:border-border-strong [&_th]:px-3 [&_th]:py-2 [&_th]:text-left [&_th]:font-semibold [&_th]:text-foreground [&_td]:border-b [&_td]:border-border [&_td]:px-3 [&_td]:py-2",
+        "[&_table]:w-full [&_table]:border-collapse [&_table]:text-sm [&_th]:border-b [&_th]:border-border-strong [&_th]:px-3 [&_th]:py-2 [&_th]:text-start [&_th]:font-semibold [&_th]:text-foreground [&_td]:border-b [&_td]:border-border [&_td]:px-3 [&_td]:py-2",
         className,
       )}
       {...props}

@@ -38,7 +38,7 @@ export function HelpCenter() {
             </div>
             <AnimatePresence>
               {focus && q ? (
-                <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-2xl border border-border-strong bg-surface-raised p-1.5 text-left shadow-overlay">
+                <motion.ul initial={{ opacity: 0, y: -6 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -6 }} className="absolute inset-x-0 top-full z-10 mt-2 overflow-hidden rounded-2xl border border-border-strong bg-surface-raised p-1.5 text-start shadow-overlay">
                   {hits.length ? hits.map((h) => (
                     <li key={h}><a href="#" className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm hover:bg-surface-overlay"><BookIcon size={14} className="text-subtle" />{h}</a></li>
                   )) : <li className="px-3 py-4 text-sm text-subtle">No articles for &ldquo;{q}&rdquo;. Try contacting support.</li>}

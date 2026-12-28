@@ -42,7 +42,7 @@ export function SkeletonCard({ media = true, className }: { media?: boolean; cla
       <div className="flex items-center gap-3 pt-1">
         <Bone className="size-8 rounded-full" />
         <Bone className="h-3 w-24" />
-        <Bone className="ml-auto h-8 w-20 rounded-lg" />
+        <Bone className="ms-auto h-8 w-20 rounded-lg" />
       </div>
     </Wrap>
   );

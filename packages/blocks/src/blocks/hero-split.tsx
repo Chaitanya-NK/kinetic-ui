@@ -43,7 +43,7 @@ export function HeroSplit({
       <motion.div initial={{ opacity: 0, scale: 0.96 }} animate={{ opacity: 1, scale: 1 }} transition={{ delay: 0.15, type: "spring", stiffness: 100, damping: 20 }}>
         <TiltCard max={8}>
           <div className="relative flex flex-col gap-5 overflow-hidden rounded-3xl border border-border-strong bg-surface p-6 shadow-overlay">
-            <div className="absolute -right-20 -top-20 size-56 rounded-full bg-accent/15 blur-3xl" />
+            <div className="absolute -inset-e-20 -top-20 size-56 rounded-full bg-accent/15 blur-3xl" />
             <div className="flex items-center justify-between">
               <span className="text-sm text-muted">Cash balance</span>
               <Badge size="sm" variant="success">+8.2%</Badge>
@@ -66,7 +66,7 @@ export function HeroSplit({
                   <span className="flex items-center gap-1.5 text-xs text-success">
                     <CheckIcon size={12} /> Matched
                   </span>
-                  <span className={`w-24 text-right font-mono ${r.c}`}>{r.a}</span>
+                  <span className={`w-24 text-end font-mono ${r.c}`}>{r.a}</span>
                 </motion.div>
               ))}
             </div>

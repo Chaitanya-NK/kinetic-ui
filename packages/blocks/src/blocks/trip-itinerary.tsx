@@ -34,7 +34,7 @@ export function TripItinerary() {
       <div className="grid w-full max-w-4xl gap-4 md:grid-cols-[1fr_260px]">
         <div className="overflow-hidden rounded-3xl border border-border bg-surface">
           <div className="relative h-36 bg-[linear-gradient(135deg,#4a2a12,#1d2a4a)] p-5">
-            <Badge variant="solid" className="absolute right-4 top-4">3 days</Badge>
+            <Badge variant="solid" className="absolute inset-e-4 top-4">3 days</Badge>
             <span className="font-mono text-xs uppercase tracking-widest text-white/60">Weekend in</span>
             <h2 className="font-display text-4xl font-semibold text-white">Lisbon</h2>
             <span className="flex items-center gap-1 text-sm text-white/70"><MapPinIcon size={13} /> Portugal · Dec 12–14</span>
@@ -50,10 +50,10 @@ export function TripItinerary() {
           </div>
           <AnimatePresence mode="wait">
             <motion.ol key={day} initial={{ opacity: 0, y: 8 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0 }} className="relative flex flex-col gap-1 p-5">
-              <span className="absolute bottom-8 left-[94px] top-8 w-px border-l-2 border-dashed border-border-strong" aria-hidden />
+              <span className="absolute bottom-8 inset-s-[94px] top-8 w-px border-s-2 border-dashed border-border-strong" aria-hidden />
               {days[day]!.stops.map((s, i) => (
                 <motion.li key={s.title} initial={{ opacity: 0, x: -10 }} animate={{ opacity: 1, x: 0 }} transition={{ delay: i * 0.06 }} className="relative flex items-start gap-4 rounded-xl p-2 hover:bg-surface-raised">
-                  <span className="w-14 pt-0.5 text-right font-mono text-xs text-subtle">{s.time}</span>
+                  <span className="w-14 pt-0.5 text-end font-mono text-xs text-subtle">{s.time}</span>
                   <span className="relative z-[1] mt-1 size-3.5 shrink-0 rounded-full ring-4 ring-surface" style={{ background: kindColor[s.kind] }} />
                   <span className="flex flex-col">
                     <span className="font-medium">{s.title}</span>

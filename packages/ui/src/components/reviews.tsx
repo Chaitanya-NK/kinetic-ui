@@ -68,7 +68,7 @@ export function Reviews({ reviews, className }: { reviews: Review[]; className?:
               <span className="h-2 flex-1 overflow-hidden rounded-full bg-surface-raised">
                 <motion.span className="block h-full rounded-full bg-[#F5C451]" initial={{ width: 0 }} animate={{ width: `${(n / Math.max(1, reviews.length)) * 100}%` }} transition={{ type: "spring", stiffness: 90, damping: 20 }} />
               </span>
-              <span className="w-6 text-right font-mono text-subtle">{n}</span>
+              <span className="w-6 text-end font-mono text-subtle">{n}</span>
             </button>
           ))}
         </div>
@@ -92,7 +92,7 @@ export function Reviews({ reviews, className }: { reviews: Review[]; className?:
                 </span>
                 <span className="text-xs text-subtle">{r.date}</span>
               </div>
-              <span className="ml-auto">
+              <span className="ms-auto">
                 <Stars value={r.rating} />
               </span>
             </div>

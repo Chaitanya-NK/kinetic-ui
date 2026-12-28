@@ -21,7 +21,7 @@ export function DocsLayout() {
 
   return (
     <div className="mx-auto grid min-h-[760px] max-w-6xl md:grid-cols-[240px_1fr] lg:grid-cols-[240px_1fr_200px]">
-      <aside className="hidden flex-col gap-6 border-r border-border p-5 md:flex">
+      <aside className="hidden flex-col gap-6 border-e border-border p-5 md:flex">
         <SearchInput value={q} onValueChange={setQ} placeholder="Search docs" />
         {nav.map((g) => {
           const items = g.items.filter((x) => x.toLowerCase().includes(q.toLowerCase()));
@@ -29,9 +29,9 @@ export function DocsLayout() {
             <div key={g.group} className="flex flex-col gap-1">
               <span className="mb-1 font-mono text-[10px] uppercase tracking-widest text-subtle">{g.group}</span>
               {items.map((it) => (
-                <button key={it} type="button" onClick={() => setActive(it)} className="relative flex h-8 items-center rounded-lg px-3 text-left text-sm">
+                <button key={it} type="button" onClick={() => setActive(it)} className="relative flex h-8 items-center rounded-lg px-3 text-start text-sm">
                   {active === it ? <motion.span layoutId="kn-docs-nav" className="absolute inset-0 rounded-lg bg-surface-raised" /> : null}
-                  {active === it ? <motion.span layoutId="kn-docs-bar" className="absolute left-0 top-1.5 h-5 w-0.5 rounded-full bg-accent" /> : null}
+                  {active === it ? <motion.span layoutId="kn-docs-bar" className="absolute inset-s-0 top-1.5 h-5 w-0.5 rounded-full bg-accent" /> : null}
                   <span className={`relative ${active === it ? "font-medium text-foreground" : "text-muted hover:text-foreground"}`}>{it}</span>
                 </button>
               ))}
@@ -68,12 +68,12 @@ export function DocsLayout() {
         </div>
         <div className="grid gap-3 sm:grid-cols-2">
           {i > 0 ? (
-            <button type="button" onClick={() => setActive(flat[i - 1]!)} className="group flex flex-col items-start gap-1 rounded-xl border border-border p-4 text-left hover:border-accent">
+            <button type="button" onClick={() => setActive(flat[i - 1]!)} className="group flex flex-col items-start gap-1 rounded-xl border border-border p-4 text-start hover:border-accent">
               <span className="flex items-center gap-1 text-xs text-subtle"><ArrowLeftIcon size={12} /> Previous</span><span className="font-medium">{flat[i - 1]}</span>
             </button>
           ) : <span />}
           {i < flat.length - 1 ? (
-            <button type="button" onClick={() => setActive(flat[i + 1]!)} className="group flex flex-col items-end gap-1 rounded-xl border border-border p-4 text-right hover:border-accent">
+            <button type="button" onClick={() => setActive(flat[i + 1]!)} className="group flex flex-col items-end gap-1 rounded-xl border border-border p-4 text-end hover:border-accent">
               <span className="flex items-center gap-1 text-xs text-subtle">Next <ArrowRightIcon size={12} /></span><span className="font-medium">{flat[i + 1]}</span>
             </button>
           ) : null}

@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { cn, useControllableState } from "@kineticui/core";
+import { cn, useControllableState, logicalKey } from "@kineticui/core";
 
 /**
  * A row of controls that's one Tab stop, moved through with the arrow keys (the WAI-ARIA toolbar
@@ -46,12 +46,13 @@ export const Toolbar = React.forwardRef<HTMLDivElement, ToolbarProps>(({ orienta
         if (e.defaultPrevented) return;
         const next = orientation === "horizontal" ? "ArrowRight" : "ArrowDown";
         const prev = orientation === "horizontal" ? "ArrowLeft" : "ArrowUp";
-        if (![next, prev, "Home", "End"].includes(e.key)) return;
+        const key = logicalKey(e.key, e.currentTarget);
+        if (![next, prev, "Home", "End"].includes(key)) return;
         const list = items();
         const i = list.indexOf(document.activeElement as HTMLElement);
         if (i < 0) return;
         e.preventDefault();
-        let j = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : i + (e.key === next ? 1 : -1);
+        let j = e.key === "Home" ? 0 : e.key === "End" ? list.length - 1 : i + (key === next ? 1 : -1);
         if (loop) j = (j + list.length) % list.length;
         else j = Math.max(0, Math.min(list.length - 1, j));
         list[j]!.focus();

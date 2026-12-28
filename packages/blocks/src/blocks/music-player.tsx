@@ -89,7 +89,7 @@ export function MusicPlayer() {
           <div className="mb-2 font-mono text-[10px] uppercase tracking-wider text-subtle">Up next</div>
           {tracks.map((x, k) =>
             k === i ? null : (
-              <button key={x.title} type="button" onClick={() => { setI(k); setPos(0); }} className="flex w-full items-center gap-3 rounded-xl p-2 text-left text-sm hover:bg-surface-raised">
+              <button key={x.title} type="button" onClick={() => { setI(k); setPos(0); }} className="flex w-full items-center gap-3 rounded-xl p-2 text-start text-sm hover:bg-surface-raised">
                 <span className="size-9 rounded-lg" style={{ background: `linear-gradient(135deg, ${x.a}, ${x.b})` }} />
                 <span className="flex-1">
                   <span className="block font-medium">{x.title}</span>

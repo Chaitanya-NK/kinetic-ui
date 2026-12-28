@@ -46,9 +46,9 @@ export function BulkActionBar({ count, total, actions, onClear, onSelectAll, nou
           animate={{ y: 0, opacity: 1, x: fixed ? "-50%" : 0 }}
           exit={{ y: 80, opacity: 0, x: fixed ? "-50%" : 0 }}
           transition={{ type: "spring", stiffness: 380, damping: 32 }}
-          className={cn("flex w-fit max-w-[calc(100vw-2rem)] items-center gap-1 rounded-2xl border border-border-strong bg-surface-overlay/95 p-1.5 pl-2 shadow-overlay backdrop-blur-xl", fixed && "fixed bottom-6 left-1/2 z-40", className)}
+          className={cn("flex w-fit max-w-[calc(100vw-2rem)] items-center gap-1 rounded-2xl border border-border-strong bg-surface-overlay/95 p-1.5 ps-2 shadow-overlay backdrop-blur-xl", fixed && "fixed bottom-6 left-1/2 z-40", className)}
         >
-          <span className="flex items-center gap-2 pl-1 pr-2 text-sm">
+          <span className="flex items-center gap-2 ps-1 pe-2 text-sm">
             <span className="relative flex h-6 min-w-6 items-center justify-center overflow-hidden rounded-md bg-accent px-1.5 font-mono text-xs font-bold text-accent-foreground">
               <AnimatePresence mode="popLayout" initial={false}>
                 <motion.span key={count} initial={{ y: -14 }} animate={{ y: 0 }} exit={{ y: 14 }}>{count}</motion.span>

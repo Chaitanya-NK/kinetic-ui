@@ -39,7 +39,7 @@ export function BillingPage() {
         <div className="flex flex-col gap-4 rounded-2xl border border-border bg-surface p-5">
           <span className="text-xs text-subtle">Payment method</span>
           <div className="relative aspect-[1.6] overflow-hidden rounded-2xl bg-gradient-to-br from-[#1f2937] to-[#0b0c0e] p-5 text-white">
-            <div className="absolute -right-10 -top-10 size-40 rounded-full bg-accent/30 blur-2xl" />
+            <div className="absolute -inset-e-10 -top-10 size-40 rounded-full bg-accent/30 blur-2xl" />
             <div className="relative flex h-full flex-col justify-between">
               <div className="flex justify-between"><CardIcon size={22} /><span className="font-semibold italic">VISA</span></div>
               <div className="font-mono tracking-[0.2em]">•••• •••• •••• 4242</div>
@@ -57,7 +57,7 @@ export function BillingPage() {
         <div className="grid gap-3 md:grid-cols-3">
           {plans.map((p) => (
             <motion.div key={p.id} layout className={`relative flex flex-col gap-3 rounded-2xl border p-5 ${plan === p.id ? "border-accent bg-accent-soft/20" : "border-border bg-surface"}`}>
-              {plan === p.id ? <motion.span layoutId="kn-bill-cur" className="absolute -top-2.5 left-4 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground">CURRENT</motion.span> : null}
+              {plan === p.id ? <motion.span layoutId="kn-bill-cur" className="absolute -top-2.5 inset-s-4 rounded-full bg-accent px-2 py-0.5 text-[10px] font-bold text-accent-foreground">CURRENT</motion.span> : null}
               <span className="font-semibold">{p.name}</span>
               <span className="font-display text-3xl font-semibold">${price(p.m)}<span className="text-sm font-normal text-subtle">/mo</span></span>
               <ul className="flex flex-1 flex-col gap-1.5 text-sm text-muted">{p.features.map((f) => <li key={f} className="flex items-center gap-2"><CheckIcon size={13} className="text-accent" />{f}</li>)}</ul>

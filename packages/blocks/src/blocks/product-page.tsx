@@ -45,8 +45,8 @@ export function ProductPage() {
                 {shoe([-8, 0, 12, -20][view]!)}
               </motion.div>
             </AnimatePresence>
-            <Badge variant="solid" className="absolute left-4 top-4">New</Badge>
-            <button type="button" aria-label="Save" aria-pressed={fav} onClick={() => setFav(!fav)} className="absolute right-4 top-4 flex size-10 items-center justify-center rounded-full bg-background/70 backdrop-blur">
+            <Badge variant="solid" className="absolute inset-s-4 top-4">New</Badge>
+            <button type="button" aria-label="Save" aria-pressed={fav} onClick={() => setFav(!fav)} className="absolute inset-e-4 top-4 flex size-10 items-center justify-center rounded-full bg-background/70 backdrop-blur">
               <HeartIcon size={18} className={fav ? "fill-danger text-danger" : ""} />
             </button>
           </div>

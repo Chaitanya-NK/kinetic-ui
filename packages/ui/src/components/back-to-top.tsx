@@ -32,7 +32,7 @@ export function BackToTop({ threshold = 600, showProgress = true, className }: B
           exit={{ opacity: 0, scale: 0.6, y: 20 }}
           onClick={() => window.scrollTo({ top: 0, behavior: "smooth" })}
           className={cn(
-            "fixed bottom-6 right-6 z-40 flex size-[52px] items-center justify-center rounded-full bg-surface-overlay text-foreground shadow-overlay outline-none focus-visible:ring-2 focus-visible:ring-foreground",
+            "fixed bottom-6 inset-e-6 z-40 flex size-[52px] items-center justify-center rounded-full bg-surface-overlay text-foreground shadow-overlay outline-none focus-visible:ring-2 focus-visible:ring-foreground",
             className,
           )}
         >

@@ -50,7 +50,7 @@ export function CartScreen() {
                     <span className="font-mono text-sm">{usd(l.price)}</span>
                   </div>
                   <NumberInput value={l.qty} min={1} max={9} onValueChange={(v) => setLines((ls) => ls.map((x) => (x.id === l.id ? { ...x, qty: v } : x)))} />
-                  <span className="hidden w-20 text-right font-mono font-semibold sm:block">{usd(l.price * l.qty)}</span>
+                  <span className="hidden w-20 text-end font-mono font-semibold sm:block">{usd(l.price * l.qty)}</span>
                   <Button variant="ghost" size="icon-sm" aria-label={`Remove ${l.name}`} onClick={() => remove(l)}>
                     <TrashIcon size={15} />
                   </Button>

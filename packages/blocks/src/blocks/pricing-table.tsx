@@ -73,7 +73,7 @@ export function PricingTable({ tiers = defaultTiers, yearlyDiscount = 0.2 }: { t
         <table className="w-full min-w-[560px] text-sm">
           <thead>
             <tr className="border-b border-border">
-              <th className="p-4 text-left font-medium text-muted">Compare plans</th>
+              <th className="p-4 text-start font-medium text-muted">Compare plans</th>
               {tiers.map((t) => (
                 <th key={t.name} className={cn("p-4 text-center font-semibold", t.featured && "text-accent")}>{t.name}</th>
               ))}

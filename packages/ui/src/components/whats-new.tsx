@@ -3,7 +3,7 @@
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { AnimatePresence, motion } from "motion/react";
-import { cn } from "@kineticui/core";
+import { cn, logicalKey } from "@kineticui/core";
 import { XIcon } from "@kineticui/icons";
 
 export type WhatsNewSlide = { title: string; body: React.ReactNode; media?: React.ReactNode; tag?: string };
@@ -66,12 +66,13 @@ export function WhatsNew({ slides, version, open: controlled, onOpenChange, auto
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/60 backdrop-blur-[2px] data-[state=open]:animate-[kn-fade_0.2s]" />
         <DialogPrimitive.Content
           onKeyDown={(e) => {
-            if (e.key === "ArrowRight") go(i + 1);
-            if (e.key === "ArrowLeft") go(i - 1);
+            const key = logicalKey(e.key, e.currentTarget);
+            if (key === "ArrowRight") go(i + 1);
+            if (key === "ArrowLeft") go(i - 1);
           }}
           className="fixed left-1/2 top-1/2 z-50 w-[min(480px,calc(100vw-2rem))] -translate-x-1/2 -translate-y-1/2 overflow-hidden rounded-3xl border border-border-strong bg-surface-raised shadow-overlay outline-none data-[state=open]:animate-[kn-dialog-in_0.3s_var(--ease-kn-spring)]"
         >
-          <DialogPrimitive.Close aria-label="Close" className="absolute right-3 top-3 z-10 flex size-8 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur hover:bg-black/50">
+          <DialogPrimitive.Close aria-label="Close" className="absolute inset-e-3 top-3 z-10 flex size-8 items-center justify-center rounded-full bg-black/30 text-white backdrop-blur hover:bg-black/50">
             <XIcon size={15} />
           </DialogPrimitive.Close>
           <AnimatePresence mode="popLayout" custom={dir} initial={false}>
@@ -105,7 +106,7 @@ export function WhatsNew({ slides, version, open: controlled, onOpenChange, auto
                 <button key={k} type="button" aria-label={`Slide ${k + 1}`} onClick={() => go(k)} className={cn("h-1.5 rounded-full transition-all", k === i ? "w-6 bg-accent" : "w-1.5 bg-border-strong")} />
               ))}
             </div>
-            <div className="ml-auto flex gap-2">
+            <div className="ms-auto flex gap-2">
               {i > 0 ? <button type="button" onClick={() => go(i - 1)} className="h-9 rounded-lg px-3 text-sm text-muted hover:text-foreground">Back</button> : null}
               <button
                 type="button"

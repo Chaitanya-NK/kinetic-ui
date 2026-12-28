@@ -149,12 +149,12 @@ export function ArtifactPanel({ open, onOpenChange, title, kind, icon, versions,
                 <span className="font-mono tabular-nums text-foreground">v{v + 1}</span>
                 <span className="font-mono">/ {versions.length}</span>
                 <button type="button" className={btn} onClick={() => setV((x) => Math.min(versions.length - 1, x + 1))} disabled={v === versions.length - 1} aria-label="Next version"><ChevronRightIcon size={14} /></button>
-                {cur?.label ? <span className="truncate pl-1">{cur.label}</span> : null}
+                {cur?.label ? <span className="truncate ps-1">{cur.label}</span> : null}
               </div>
             ) : (
               <span className="text-xs text-subtle">{cur?.label}</span>
             )}
-            <div className="ml-auto flex items-center gap-1">
+            <div className="ms-auto flex items-center gap-1">
               {actions}
               <button type="button" onClick={copy} disabled={!cur?.code} className="flex h-8 items-center gap-1.5 rounded-lg px-2.5 text-xs font-medium text-muted transition-colors hover:bg-surface-overlay hover:text-foreground disabled:opacity-30">
                 <AnimatePresence mode="popLayout" initial={false}>

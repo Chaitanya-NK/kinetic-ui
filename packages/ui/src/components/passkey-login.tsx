@@ -65,7 +65,7 @@ export function PasskeyLogin({ onPasskey, onMagicLink, brand = "Kinetic", classN
                 <h2 className="font-display text-2xl font-semibold tracking-tight">Sign in to {brand}</h2>
                 <p className="text-sm text-muted">No passwords to remember.</p>
               </div>
-              <button type="button" onClick={() => void passkey()} disabled={mounted && !supported} className="group flex w-full items-center gap-4 rounded-2xl bg-accent p-4 text-left text-accent-foreground transition-transform active:scale-[0.98] disabled:opacity-40">
+              <button type="button" onClick={() => void passkey()} disabled={mounted && !supported} className="group flex w-full items-center gap-4 rounded-2xl bg-accent p-4 text-start text-accent-foreground transition-transform active:scale-[0.98] disabled:opacity-40">
                 <span className="flex size-11 items-center justify-center rounded-xl bg-accent-foreground/10"><FingerprintIcon size={24} /></span>
                 <span className="flex flex-col">
                   <span className="font-semibold">Continue with passkey</span>
@@ -93,7 +93,7 @@ export function PasskeyLogin({ onPasskey, onMagicLink, brand = "Kinetic", classN
               <button type="button" onClick={() => setView("choose")} className="text-sm text-subtle hover:text-foreground">Cancel</button>
             </>
           ) : view === "email" ? (
-            <form onSubmit={(e) => void magic(e)} className="flex w-full flex-col gap-4 text-left" noValidate>
+            <form onSubmit={(e) => void magic(e)} className="flex w-full flex-col gap-4 text-start" noValidate>
               <button type="button" onClick={() => setView("choose")} className="flex w-fit items-center gap-1 text-xs text-subtle hover:text-foreground"><ArrowLeftIcon size={13} /> Back</button>
               <div className="flex flex-col gap-1">
                 <h2 className="font-display text-xl font-semibold">Get a magic link</h2>

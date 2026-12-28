@@ -25,7 +25,7 @@ const label = (names: string[]) =>
 export function TypingIndicator({ names = [], variant = "inline", className }: TypingIndicatorProps) {
   if (variant === "bubble")
     return (
-      <span role="status" aria-label={names.length ? label(names) : "Typing"} className={cn("inline-flex h-9 items-center rounded-[18px] rounded-bl-md bg-surface-overlay px-3.5 text-muted", className)}>
+      <span role="status" aria-label={names.length ? label(names) : "Typing"} className={cn("inline-flex h-9 items-center rounded-[18px] rounded-es-md bg-surface-overlay px-3.5 text-muted", className)}>
         <Dots />
       </span>
     );

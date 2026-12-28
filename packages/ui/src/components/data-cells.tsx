@@ -113,7 +113,7 @@ function PopupCell({ trigger, content, label, width = 280 }: { trigger: React.Re
       <PopoverTrigger
         onClick={(e) => e.stopPropagation()}
         aria-label={label}
-        className="inline-flex max-w-full items-center gap-1 rounded-md text-left underline decoration-dotted decoration-subtle underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring"
+        className="inline-flex max-w-full items-center gap-1 rounded-md text-start underline decoration-dotted decoration-subtle underline-offset-4 outline-none hover:decoration-foreground focus-visible:ring-2 focus-visible:ring-ring"
       >
         {trigger}
       </PopoverTrigger>
@@ -197,7 +197,7 @@ function HistoryCell({ entries, locale, title = "History" }: { entries: HistoryE
     <Popover>
       <PopoverTrigger
         onClick={(e) => e.stopPropagation()}
-        className="group inline-flex max-w-full items-center gap-2 rounded-md text-left outline-none focus-visible:ring-2 focus-visible:ring-ring"
+        className="group inline-flex max-w-full items-center gap-2 rounded-md text-start outline-none focus-visible:ring-2 focus-visible:ring-ring"
       >
         <HistoryIcon size={14} aria-hidden className="shrink-0 text-subtle group-hover:text-foreground" />
         <span className="min-w-0">
@@ -215,7 +215,7 @@ function HistoryCell({ entries, locale, title = "History" }: { entries: HistoryE
             const d = toDate(e.at)!;
             return (
               <li key={i} className="relative flex gap-3 pb-4 last:pb-0">
-                {i < sorted.length - 1 && <span aria-hidden className="absolute left-[5px] top-4 h-full w-px bg-border" />}
+                {i < sorted.length - 1 && <span aria-hidden className="absolute inset-s-[5px] top-4 h-full w-px bg-border" />}
                 <span aria-hidden className={cn("mt-1.5 size-[11px] shrink-0 rounded-full border-2", i === 0 ? "border-accent bg-accent" : "border-border-strong bg-surface")} />
                 <span className="min-w-0 text-sm">
                   <span className="block text-foreground">{e.label}</span>
