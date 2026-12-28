@@ -4,6 +4,7 @@ import * as React from "react";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn, useControllableState, logicalKey } from "@kineticui/core";
 import { CheckIcon, ChevronDownIcon, ChevronRightIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type CascaderOption = {
   value: string;
@@ -50,7 +51,7 @@ export function Cascader({
   value: valueProp,
   defaultValue = [],
   onValueChange,
-  placeholder = "Select…",
+  placeholder: placeholderProp,
   changeOnSelect,
   expandOnHover = true,
   separator = " / ",
@@ -60,6 +61,8 @@ export function Cascader({
   id,
   "aria-label": ariaLabel,
 }: CascaderProps) {
+  const { t } = useLocale();
+  const placeholder = placeholderProp ?? t("select");
   const [value, setValue] = useControllableState({ value: valueProp, defaultValue });
   const [open, setOpen] = React.useState(false);
   // The path being browsed (may differ from the committed value until a leaf is picked).

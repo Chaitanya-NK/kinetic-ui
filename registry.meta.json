@@ -1733,6 +1733,6 @@
   "locale-provider": {
     "title": "Locale & Direction Provider",
     "category": "foundations",
-    "description": "Right-to-left direction for Kinetic UI and Radix, with portalled content following along."
+    "description": "Language, formats and direction for every component: built-in labels in English, Hindi, Arabic, German and Japanese, locale dates and numbers, and right to left."
   }
 }

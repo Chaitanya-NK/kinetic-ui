@@ -10,13 +10,13 @@ export function generateStaticParams() {
 
 export const metadata: Metadata = { title: "Test harness", robots: { index: false, follow: false } };
 
-export default async function HarnessPage({ params, searchParams }: { params: Promise<{ fixture: string }>; searchParams: Promise<{ dir?: string }> }) {
+export default async function HarnessPage({ params, searchParams }: { params: Promise<{ fixture: string }>; searchParams: Promise<{ dir?: string; locale?: string }> }) {
   const { fixture } = await params;
-  const { dir } = await searchParams;
+  const { dir, locale } = await searchParams;
   if (!(harnessNames as readonly string[]).includes(fixture)) notFound();
   return (
     <main id="main">
-      <HarnessFixture name={fixture as HarnessName} dir={dir === "rtl" ? "rtl" : "ltr"} />
+      <HarnessFixture name={fixture as HarnessName} dir={dir === "rtl" ? "rtl" : "ltr"} locale={locale} />
     </main>
   );
 }

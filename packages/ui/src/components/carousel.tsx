@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn, arrowIntent, inlineOffset, scrollStart, scrollToStart, useReducedMotion } from "@kineticui/core";
 import { ChevronLeftIcon, ChevronRightIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type CarouselProps = {
   children: React.ReactNode[];
@@ -19,7 +20,9 @@ export type CarouselProps = {
 };
 
 /** Scroll-snap carousel: native touch swiping, arrows, dots and optional autoplay. */
-export function Carousel({ children, perView = 1, autoplay, loop = true, showArrows = true, showDots = true, gap = 16, label = "Carousel", className }: CarouselProps) {
+export function Carousel({ children, perView = 1, autoplay, loop = true, showArrows = true, showDots = true, gap = 16, label: labelProp, className }: CarouselProps) {
+  const { t } = useLocale();
+  const label = labelProp ?? t("carousel");
   const track = React.useRef<HTMLDivElement>(null);
   const [index, setIndex] = React.useState(0);
   const [paused, setPaused] = React.useState(false);
@@ -71,7 +74,7 @@ export function Carousel({ children, perView = 1, autoplay, loop = true, showArr
         if (intent) go(index + (intent === "next" ? 1 : -1));
       }}
     >
-      <div ref={track} tabIndex={0} role="group" aria-label="Slides" className="flex snap-x snap-mandatory overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ gap }}>
+      <div ref={track} tabIndex={0} role="group" aria-label={t("slides")} className="flex snap-x snap-mandatory overflow-x-auto outline-none focus-visible:ring-2 focus-visible:ring-ring overscroll-x-contain [scrollbar-width:none] [&::-webkit-scrollbar]:hidden" style={{ gap }}>
         {children.map((child, i) => (
           <div
             key={i}
@@ -87,10 +90,10 @@ export function Carousel({ children, perView = 1, autoplay, loop = true, showArr
       </div>
       {showArrows ? (
         <>
-          <button type="button" aria-label="Previous slide" disabled={!loop && index === 0} onClick={() => go(index - 1)} className={cn(arrow, "-inset-s-3")}>
+          <button type="button" aria-label={t("previousSlide")} disabled={!loop && index === 0} onClick={() => go(index - 1)} className={cn(arrow, "-inset-s-3")}>
             <ChevronLeftIcon size={18} />
           </button>
-          <button type="button" aria-label="Next slide" disabled={!loop && index >= maxIndex} onClick={() => go(index + 1)} className={cn(arrow, "-inset-e-3")}>
+          <button type="button" aria-label={t("nextSlide")} disabled={!loop && index >= maxIndex} onClick={() => go(index + 1)} className={cn(arrow, "-inset-e-3")}>
             <ChevronRightIcon size={18} />
           </button>
         </>
@@ -101,7 +104,7 @@ export function Carousel({ children, perView = 1, autoplay, loop = true, showArr
             <button
               key={i}
               type="button"
-              aria-label={`Go to slide ${i + 1}`}
+              aria-label={t("goToSlide", { n: i + 1 })}
               aria-current={i === index}
               onClick={() => go(i)}
               className={cn("h-1.5 rounded-full transition-all duration-300", i === index ? "w-6 bg-accent" : "w-1.5 bg-border-strong hover:bg-muted")}

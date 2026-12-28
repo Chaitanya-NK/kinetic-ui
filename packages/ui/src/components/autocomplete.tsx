@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@kineticui/core";
 import { SearchIcon, XIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type AutocompleteItem = {
   value: string;
@@ -45,7 +46,7 @@ export function Autocomplete({
   items,
   onSearch,
   onSelect,
-  placeholder = "Search…",
+  placeholder: placeholderProp,
   emptyItems,
   leading = <SearchIcon size={16} />,
   minChars = 1,
@@ -53,6 +54,8 @@ export function Autocomplete({
   className,
   ...rest
 }: AutocompleteProps) {
+  const { t } = useLocale();
+  const placeholder = placeholderProp ?? t("search");
   const [query, setQuery] = React.useState("");
   const [open, setOpen] = React.useState(false);
   const [active, setActive] = React.useState(0);
@@ -127,7 +130,7 @@ export function Autocomplete({
           className="h-full min-w-0 flex-1 bg-transparent text-sm text-foreground outline-none placeholder:text-subtle"
         />
         {query ? (
-          <button type="button" aria-label="Clear" onClick={() => setQuery("")} className="hover:text-foreground">
+          <button type="button" aria-label={t("clear")} onClick={() => setQuery("")} className="hover:text-foreground">
             <XIcon size={14} />
           </button>
         ) : null}

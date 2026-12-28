@@ -6,6 +6,7 @@ import { cn, useControllableState, useMounted } from "@kineticui/core";
 import { CalendarIcon } from "@kineticui/icons";
 import { Calendar } from "./calendar";
 import { TimePicker, type TimeValue } from "./time-picker";
+import { useLocale } from "./locale-provider";
 
 export type DateTimePickerProps = {
   value?: Date | null;
@@ -62,18 +63,22 @@ export function DateTimePicker({
   value: valueProp,
   defaultValue = null,
   onValueChange,
-  placeholder = "Pick a date and time",
-  hour12 = true,
+  placeholder: placeholderProp,
+  hour12: hour12Prop,
   minuteStep = 5,
   disabled,
   defaultTime = { hours: 9, minutes: 0 },
-  locale = "en-US",
+  locale: localeProp,
   weekStartsOn,
   shortcuts,
   className,
   id,
   "aria-label": ariaLabel,
 }: DateTimePickerProps) {
+  const lc = useLocale();
+  const placeholder = placeholderProp ?? lc.t("pickDateTime");
+  const hour12 = hour12Prop ?? lc.hour12;
+  const locale = localeProp ?? lc.locale;
   const [value, setValue] = useControllableState<Date | null>({
     value: valueProp,
     defaultValue,

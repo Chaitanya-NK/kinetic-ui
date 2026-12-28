@@ -5,6 +5,7 @@ import { Command } from "cmdk";
 import { Dialog as DialogPrimitive } from "radix-ui";
 import { cn } from "@kineticui/core";
 import { SearchIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type CommandItem = {
   id: string;
@@ -31,10 +32,13 @@ export function CommandPalette({
   items,
   open: controlled,
   onOpenChange,
-  placeholder = "Search or run a command…",
+  placeholder: placeholderProp,
   hotkey = true,
-  emptyText = "No results.",
+  emptyText: emptyTextProp,
 }: CommandPaletteProps) {
+  const { t } = useLocale();
+  const placeholder = placeholderProp ?? t("commandPlaceholder");
+  const emptyText = emptyTextProp ?? t("noResults");
   const [internal, setInternal] = React.useState(false);
   const open = controlled ?? internal;
   // Remember what had focus when the palette opened (a button, or anything for the hotkey) and return to it.
@@ -74,7 +78,7 @@ export function CommandPalette({
       <DialogPrimitive.Portal>
         <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-[kn-fade_0.15s_ease-out]" />
         <DialogPrimitive.Content
-          aria-label="Command palette"
+          aria-label={t("commandPalette")}
           onCloseAutoFocus={(e) => {
             const el = returnTo.current;
             returnTo.current = null;
@@ -85,7 +89,7 @@ export function CommandPalette({
           }}
           className="fixed left-1/2 top-[15vh] z-50 w-[min(600px,calc(100vw-2rem))] -translate-x-1/2 overflow-hidden rounded-[20px] border border-border-strong bg-surface-raised shadow-overlay data-[state=open]:animate-[kn-pop_0.2s_var(--ease-kn-out)] focus:outline-none"
         >
-          <DialogPrimitive.Title className="sr-only">Command palette</DialogPrimitive.Title>
+          <DialogPrimitive.Title className="sr-only">{t("commandPalette")}</DialogPrimitive.Title>
           <Command loop className="flex flex-col">
             <div className="flex items-center gap-3 border-b border-border px-4">
               <SearchIcon size={17} className="text-subtle" />

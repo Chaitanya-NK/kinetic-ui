@@ -49,6 +49,7 @@ const index = [
   `- [Getting started](${site}/docs): installation, theming, motion and accessibility`,
   `- [AI tools and MCP](${site}/docs/ai): connect Claude, Cursor or VS Code to the registry`,
   `- [Every icon and brand logo](${site}/docs/iconify): render any Iconify icon or Simple Icons logo with <Icon>/<BrandIcon> from @kineticui/icons/iconify, or copy them in with \`npx @kineticui/cli icons add tabler:rocket\``,
+  `- [Languages and right to left](${site}/docs/i18n): <LocaleProvider locale messages> from @kineticui/ui translates built-in labels (catalogs in @kineticui/ui/locales: en, hi, ar, de, ja), formats dates and numbers, and mirrors components for RTL; useLocale() gives t, formatNumber, formatCurrency, formatDate`,
   `- [Figma kit](${site}/docs/figma): a Figma plugin that builds the kit (variables, styles, icons, components) from the same tokens`,
   `- [Updating components](${site}/docs/updating): kinetic diff and kinetic update merge upstream fixes into copied components`,
   `- [Emotion theming](${site}/docs/emotion): KineticEmotionProvider and a typed Kinetic theme for the css prop and styled (@kineticui/core/emotion)`,

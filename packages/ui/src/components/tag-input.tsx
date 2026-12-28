@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn, useControllableState } from "@kineticui/core";
 import { XIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type TagInputProps = {
   value?: string[];
@@ -24,13 +25,15 @@ export function TagInput({
   value,
   defaultValue = [],
   onValueChange,
-  placeholder = "Add tag…",
+  placeholder: placeholderProp,
   max = Infinity,
   suggestions,
   validate,
   className,
   ...rest
 }: TagInputProps) {
+  const { t } = useLocale();
+  const placeholder = placeholderProp ?? t("addTag");
   const [tags, setTags] = useControllableState({ value, defaultValue, onChange: onValueChange });
   const [text, setText] = React.useState("");
   const [armed, setArmed] = React.useState(false);

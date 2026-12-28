@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@kineticui/core";
 import { CheckIcon, EyeIcon, EyeOffIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type PasswordRule = { label: string; test: (value: string) => boolean };
 
@@ -26,6 +27,7 @@ const colors = ["bg-danger", "bg-danger", "bg-warning", "bg-accent", "bg-accent"
 /** Password field with show/hide and an optional live strength meter. */
 export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputProps>(
   ({ showStrength, rules = defaultPasswordRules, invalid, className, onChange, value, defaultValue, ...props }, ref) => {
+    const { t } = useLocale();
     const [visible, setVisible] = React.useState(false);
     const [text, setText] = React.useState(String(value ?? defaultValue ?? ""));
     const current = value !== undefined ? String(value) : text;
@@ -55,7 +57,7 @@ export const PasswordInput = React.forwardRef<HTMLInputElement, PasswordInputPro
           />
           <button
             type="button"
-            aria-label={visible ? "Hide password" : "Show password"}
+            aria-label={visible ? t("hidePassword") : t("showPassword")}
             aria-pressed={visible}
             onClick={() => setVisible((v) => !v)}
             className="flex size-8 items-center justify-center rounded-lg text-subtle hover:text-foreground"

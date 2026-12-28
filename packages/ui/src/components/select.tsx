@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Select as SelectPrimitive } from "radix-ui";
-import { useResolvedDirection } from "./locale-provider";
+import { useResolvedDirection, useLocale } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { CheckIcon, ChevronDownIcon } from "@kineticui/icons";
 
@@ -49,7 +49,7 @@ export function Select({
   value,
   defaultValue,
   onValueChange,
-  placeholder = "Select…",
+  placeholder: placeholderProp,
   disabled,
   invalid,
   className,
@@ -60,6 +60,8 @@ export function Select({
   variant = "default",
   ...rest
 }: SelectProps) {
+  const { t } = useLocale();
+  const placeholder = placeholderProp ?? t("select");
   const dir = useResolvedDirection();
   const groups = React.useMemo(() => {
     const map = new Map<string, SelectOption[]>();

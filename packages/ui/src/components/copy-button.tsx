@@ -4,6 +4,7 @@ import * as React from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { CheckIcon, CopyIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type CopyButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>, "value"> & {
   value: string;
@@ -14,7 +15,9 @@ export type CopyButtonProps = Omit<React.ButtonHTMLAttributes<HTMLButtonElement>
 };
 
 /** Copies text to the clipboard with an animated check confirmation. */
-export function CopyButton({ value, label, copiedLabel = "Copied", onCopied, className, ...props }: CopyButtonProps) {
+export function CopyButton({ value, label, copiedLabel: copiedProp, onCopied, className, ...props }: CopyButtonProps) {
+  const { t } = useLocale();
+  const copiedLabel = copiedProp ?? t("copied");
   const [copied, setCopied] = React.useState(false);
   React.useEffect(() => {
     if (!copied) return;
@@ -25,7 +28,7 @@ export function CopyButton({ value, label, copiedLabel = "Copied", onCopied, cla
   return (
     <button
       type="button"
-      aria-label={label ? undefined : copied ? copiedLabel : "Copy"}
+      aria-label={label ? undefined : copied ? copiedLabel : t("copy")}
       onClick={async () => {
         try {
           await navigator.clipboard.writeText(value);

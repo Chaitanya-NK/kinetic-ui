@@ -4,6 +4,7 @@ import * as React from "react";
 import { createPortal } from "react-dom";
 import { motion } from "motion/react";
 import { cn, useMounted, logicalKey } from "@kineticui/core";
+import { useLocale } from "./locale-provider";
 
 export type TourStep = {
   /** CSS selector of the element to highlight. */
@@ -25,6 +26,7 @@ const PAD = 6;
 
 /** Product tour: spotlights an element and explains it, step by step. */
 export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
+  const { t } = useLocale();
   const mounted = useMounted();
   const [index, setIndex] = React.useState(0);
   const [rect, setRect] = React.useState<Rect | null>(null);
@@ -134,7 +136,7 @@ export function Tour({ steps, open, onOpenChange, onFinish }: TourProps) {
             </button>
           ) : null}
           <button type="button" onClick={next} className="h-8 rounded-lg bg-accent px-3 text-xs font-semibold text-accent-foreground">
-            {index === steps.length - 1 ? "Done" : "Next"}
+            {index === steps.length - 1 ? t("done") : t("next")}
           </button>
         </div>
       </motion.div>

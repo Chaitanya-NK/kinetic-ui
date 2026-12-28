@@ -1,8 +1,9 @@
 import { expect, type Page } from "@playwright/test";
 
 /** Opens a fixture from apps/docs/src/components/harness and waits for it to hydrate. */
-export async function go(page: Page, name: string, opts: { dir?: "rtl" } = {}) {
-  await page.goto(`/harness/${name}${opts.dir ? `?dir=${opts.dir}` : ""}`);
+export async function go(page: Page, name: string, opts: { dir?: "rtl"; locale?: string } = {}) {
+  const q = opts.locale ? `?locale=${opts.locale}` : opts.dir ? `?dir=${opts.dir}` : "";
+  await page.goto(`/harness/${name}${q}`);
   await expect(page.getByTestId("fixture")).toBeVisible();
   // Wait for hydration: React attaches handlers after the HTML paints.
   await page.waitForFunction(() => {

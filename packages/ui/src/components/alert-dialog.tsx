@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { AlertDialog as AlertPrimitive } from "radix-ui";
-import { useDirectionContext } from "./locale-provider";
+import { useDirectionContext, useLocale } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { AlertIcon, TrashIcon } from "@kineticui/icons";
 
@@ -33,8 +33,8 @@ export function ConfirmDialog({
   trigger,
   title,
   description,
-  confirmLabel = "Confirm",
-  cancelLabel = "Cancel",
+  confirmLabel: confirmProp,
+  cancelLabel: cancelProp,
   tone = "default",
   confirmText,
   onConfirm,
@@ -42,6 +42,9 @@ export function ConfirmDialog({
   onOpenChange,
 }: ConfirmDialogProps) {
   const dir = useDirectionContext();
+  const { t: tr } = useLocale();
+  const confirmLabel = confirmProp ?? tr("confirm");
+  const cancelLabel = cancelProp ?? tr("cancel");
   const [typed, setTyped] = React.useState("");
   const [busy, setBusy] = React.useState(false);
   const t = toneStyles[tone];

@@ -11,7 +11,7 @@
 import * as React from "react";
 import { renderToString } from "react-dom/server";
 
-const entries = ["@kineticui/core", "@kineticui/core/theme", "@kineticui/core/emotion", "@kineticui/icons", "@kineticui/icons/iconify", "@kineticui/icons/brands", "@kineticui/motion", "@kineticui/ui", "@kineticui/ui/form", "@kineticui/blocks"];
+const entries = ["@kineticui/core", "@kineticui/core/theme", "@kineticui/core/emotion", "@kineticui/icons", "@kineticui/icons/iconify", "@kineticui/icons/brands", "@kineticui/motion", "@kineticui/ui", "@kineticui/ui/form", "@kineticui/ui/locales", "@kineticui/blocks"];
 
 const mods = {};
 for (const e of entries) {
@@ -50,3 +50,18 @@ for (const text of ["Save", "Paid", "Maya Kapoor", "<svg"]) {
   }
 }
 console.log(`✓ Server-rendered ${html.length} characters of HTML`);
+
+// LocaleProvider: German strings and Monday-first weeks render on the server.
+const localized = renderToString(
+  h(ui.LocaleProvider, { locale: "de-DE", messages: mods["@kineticui/ui/locales"].de },
+    h(ui.Select, { options: [{ value: "a", label: "A" }] }),
+    h(ui.Pagination, { page: 1, totalPages: 3, onPageChange: () => {} }),
+  ),
+);
+for (const text of ["Auswählen…", "Nächste Seite"]) {
+  if (!localized.includes(text)) {
+    console.error(`✗ Localized server render is missing "${text}"`);
+    process.exit(1);
+  }
+}
+console.log("✓ LocaleProvider renders German on the server");

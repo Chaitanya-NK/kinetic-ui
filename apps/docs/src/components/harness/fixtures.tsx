@@ -19,6 +19,8 @@ import {
   ConfirmDialog,
   DataTable,
   DirectionProvider,
+  LocaleProvider,
+  localeDirection,
   Dialog,
   DialogContent,
   DialogDescription,
@@ -59,6 +61,7 @@ import {
   TreeView,
   toast,
 } from "@kineticui/ui";
+import { ar, de, en, hi, ja, type KineticMessages } from "@kineticui/ui/locales";
 import type { HarnessName } from "./names";
 
 function Out({ v }: { v: unknown }) {
@@ -489,8 +492,21 @@ const fixtures: Record<HarnessName, () => React.ReactNode> = {
   },
 };
 
-export function HarnessFixture({ name, dir = "ltr" }: { name: HarnessName; dir?: "ltr" | "rtl" }) {
+const catalogs: Record<string, KineticMessages> = { en, hi, ar, de, ja };
+
+export function HarnessFixture({ name, dir = "ltr", locale }: { name: HarnessName; dir?: "ltr" | "rtl"; locale?: string }) {
   const F = fixtures[name];
+  if (locale) {
+    // ?locale=de-DE: the LocaleProvider sets strings, formats and direction.
+    const d = localeDirection(locale);
+    return (
+      <LocaleProvider locale={locale} messages={catalogs[locale.slice(0, 2)]}>
+        <div dir={d} lang={locale} className="mx-auto max-w-2xl p-10 outline-none" data-testid="fixture" tabIndex={-1}>
+          <F />
+        </div>
+      </LocaleProvider>
+    );
+  }
   return (
     <DirectionProvider dir={dir}>
       <div dir={dir} className="mx-auto max-w-2xl p-10 outline-none" data-testid="fixture" tabIndex={-1}>

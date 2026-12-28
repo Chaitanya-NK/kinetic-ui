@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { AnimatePresence, motion } from "motion/react";
 import { cn, logicalKey } from "@kineticui/core";
 import { CheckIcon, ChevronDownIcon, ChevronRightIcon, MinusIcon, SearchIcon, XIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type TreeSelectNode = { id: string; label: string; icon?: React.ReactNode; children?: TreeSelectNode[] };
 
@@ -32,13 +33,16 @@ export function TreeSelect({
   value,
   onValueChange,
   multiple = true,
-  placeholder = "Select…",
-  searchPlaceholder = "Search",
+  placeholder: placeholderProp,
+  searchPlaceholder: searchProp,
   maxChips = 3,
   className,
   disabled,
   "aria-label": label,
 }: TreeSelectProps) {
+  const { t } = useLocale();
+  const placeholder = placeholderProp ?? t("select");
+  const searchPlaceholder = searchProp ?? t("search");
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [expanded, setExpanded] = React.useState<Set<string>>(() => new Set(data.map((d) => d.id)));

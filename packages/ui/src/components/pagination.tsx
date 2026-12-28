@@ -2,6 +2,7 @@
 
 import { cn } from "@kineticui/core";
 import { ChevronLeftIcon, ChevronRightIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type PaginationProps = {
   page: number;
@@ -24,13 +25,14 @@ function range(page: number, total: number, siblings: number): (number | "gap")[
 }
 
 export function Pagination({ page, totalPages, onPageChange, siblings = 1, className }: PaginationProps) {
+  const { t } = useLocale();
   const btn =
     "flex size-9 items-center justify-center rounded-[10px] text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground disabled:opacity-40";
   return (
-    <nav aria-label="Pagination" className={cn("flex items-center gap-1", className)}>
+    <nav aria-label={t("pagination")} className={cn("flex items-center gap-1", className)}>
       <button
         type="button"
-        aria-label="Previous page"
+        aria-label={t("previousPage")}
         disabled={page <= 1}
         onClick={() => onPageChange(page - 1)}
         className={cn(btn, "border border-border text-muted hover:text-foreground")}
@@ -56,7 +58,7 @@ export function Pagination({ page, totalPages, onPageChange, siblings = 1, class
       )}
       <button
         type="button"
-        aria-label="Next page"
+        aria-label={t("nextPage")}
         disabled={page >= totalPages}
         onClick={() => onPageChange(page + 1)}
         className={cn(btn, "border border-border text-muted hover:text-foreground")}

@@ -5,6 +5,7 @@ import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn, useMounted } from "@kineticui/core";
 import { CalendarIcon, CheckIcon, ClockIcon } from "@kineticui/icons";
 import { Calendar, type DateRange } from "./calendar";
+import { useLocale } from "./locale-provider";
 
 /* ================================================================== parsing */
 
@@ -192,11 +193,13 @@ export function RelativeDateRangePicker({
   onValueChange,
   presets = relativePresets,
   placeholder = "Select a time range",
-  locale = "en-US",
+  locale: localeProp,
   weekStartsOn = 1,
   now,
   className,
 }: RelativeDateRangePickerProps) {
+  const lc = useLocale();
+  const locale = localeProp ?? lc.locale;
   const opts = { now, weekStartsOn };
   // Relative ranges depend on the viewer's clock and time zone, so resolve them only in the browser.
   // The server renders the preset label (or the placeholder) and the dates fill in after mount.

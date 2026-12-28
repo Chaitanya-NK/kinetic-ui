@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@kineticui/core";
 import { CheckIcon, UploadIcon, XIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type FileDropzoneProps = {
   /** Called with accepted files. */
@@ -44,11 +45,13 @@ export function FileDropzone({
   multiple = true,
   maxSize,
   onReject,
-  title = "Drop files here or click to browse",
+  title: titleProp,
   hint,
   disabled,
   className,
 }: FileDropzoneProps) {
+  const { t } = useLocale();
+  const title = titleProp ?? t("dropFiles");
   const [over, setOver] = React.useState(false);
   const inputRef = React.useRef<HTMLInputElement>(null);
 
@@ -110,7 +113,7 @@ export function FileDropzone({
       multiple={multiple}
       disabled={disabled}
       aria-hidden
-      aria-label="Choose files"
+      aria-label={t("chooseFiles")}
       className="sr-only"
       tabIndex={-1}
       onChange={(e) => {

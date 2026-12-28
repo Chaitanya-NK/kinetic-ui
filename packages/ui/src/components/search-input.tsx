@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn } from "@kineticui/core";
 import { SearchIcon, XIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>, "type" | "onChange"> & {
   value?: string;
@@ -17,7 +18,9 @@ export type SearchInputProps = Omit<React.InputHTMLAttributes<HTMLInputElement>,
 
 /** Search field with clear button, focus shortcut and an optional result count. */
 export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
-  ({ value, onValueChange, shortcut = "/", pill, meta, className, placeholder = "Search…", ...props }, ref) => {
+  ({ value, onValueChange, shortcut = "/", pill, meta, className, placeholder: placeholderProp, ...props }, ref) => {
+    const { t } = useLocale();
+    const placeholder = placeholderProp ?? t("search");
     const [internal, setInternal] = React.useState("");
     const current = value ?? internal;
     const inner = React.useRef<HTMLInputElement>(null);
@@ -67,7 +70,7 @@ export const SearchInput = React.forwardRef<HTMLInputElement, SearchInputProps>(
         />
         {meta ? <span className="shrink-0 font-mono text-[11px]">{meta}</span> : null}
         {current ? (
-          <button type="button" aria-label="Clear search" onClick={() => set("")} className="flex size-6 items-center justify-center rounded-md bg-border text-muted hover:text-foreground">
+          <button type="button" aria-label={t("clearSearch")} onClick={() => set("")} className="flex size-6 items-center justify-center rounded-md bg-border text-muted hover:text-foreground">
             <XIcon size={12} />
           </button>
         ) : shortcut ? (

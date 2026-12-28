@@ -5,6 +5,7 @@ import { Command } from "cmdk";
 import { Popover as PopoverPrimitive } from "radix-ui";
 import { cn } from "@kineticui/core";
 import { CheckIcon, ChevronDownIcon, PlusIcon, XIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type ComboboxOption = { value: string; label: string; group?: string };
 
@@ -26,7 +27,8 @@ export type ComboboxProps =
 
 /** Searchable select. Set `multiple` for tag-style multi-select. */
 export function Combobox(props: ComboboxProps) {
-  const { options, placeholder = "Select…", searchPlaceholder = "Search…", emptyText = "No results.", onCreate, disabled, className } = props;
+  const { t } = useLocale();
+  const { options, placeholder = t("select"), searchPlaceholder = t("search"), emptyText = t("noResults"), onCreate, disabled, className } = props;
   const [open, setOpen] = React.useState(false);
   const [query, setQuery] = React.useState("");
   const [internal, setInternal] = React.useState<string[]>(

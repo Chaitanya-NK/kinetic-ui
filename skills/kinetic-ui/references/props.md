@@ -54,7 +54,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `value?`: `string`
 - `defaultValue?`: `string`
 - `onValueChange?`: `((value: string) => void)`
-- `placeholder?`: `string` = "Select…"
+- `placeholder?`: `string`
 - `disabled?`: `boolean`
 - `invalid?`: `boolean`
 - `className?`: `string`
@@ -216,7 +216,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `columns`: `DataTableColumn<T>[]`
 - `getRowId`: `(row: T) => string`. Unique id per row.
 - `searchable?`: `boolean` = true. Show a search box that filters across columns.
-- `searchPlaceholder?`: `string` = "Search…"
+- `searchPlaceholder?`: `string`
 - `selectable?`: `boolean`. Row checkboxes plus a bulk-action bar.
 - `bulkActions?`: `((selected: T[], clear: () => void) => ReactNode)`
 - `pageSize?`: `number` = 8. Rows per page, or per batch in infinite mode.
@@ -234,7 +234,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `onColumnStateChange?`: `((state: DataTableColumnState) => void)`
 - `storageKey?`: `string`. Save column order, widths, visibility and pins in localStorage under this key.
 - `toolbar?`: `ReactNode | ((api: DataTableColumnApi<T>) => ReactNode)`. Extra controls next to the search box. Receives the column API for building your own controls.
-- `emptyMessage?`: `ReactNode` = "No results."
+- `emptyMessage?`: `ReactNode`
 - `onRowClick?`: `((row: T) => void)`
 - `className?`: `string`
 
@@ -245,9 +245,9 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `items`: `CommandItem[]`
 - `open?`: `boolean`
 - `onOpenChange?`: `((open: boolean) => void)`
-- `placeholder?`: `string` = "Search or run a command…"
+- `placeholder?`: `string`
 - `hotkey?`: `boolean` = true. Open with ⌘K / Ctrl+K. Default true.
-- `emptyText?`: `string` = "No results."
+- `emptyText?`: `string`
 
 ## progress
 

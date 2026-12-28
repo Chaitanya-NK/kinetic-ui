@@ -3,6 +3,7 @@
 import * as React from "react";
 import { cn, useControllableState } from "@kineticui/core";
 import { ArrowDownIcon, ArrowUpIcon, ChevronLeftIcon, ChevronRightIcon, ChevronsLeftIcon, ChevronsRightIcon, GripVerticalIcon, LockIcon, SearchIcon } from "@kineticui/icons";
+import { useLocale } from "./locale-provider";
 
 export type TransferItem = {
   value: string;
@@ -177,6 +178,7 @@ type PaneProps = {
 };
 
 function Pane({ side, title, list, picked, onPick, onPickAll, onActivate, onReorder, indexOf, searchable, height }: PaneProps) {
+  const { t } = useLocale();
   const [q, setQ] = React.useState("");
   const [focus, setFocus] = React.useState(0);
   const [dragging, setDragging] = React.useState<string | null>(null);
@@ -265,7 +267,7 @@ function Pane({ side, title, list, picked, onPick, onPickAll, onActivate, onReor
           <input
             value={q}
             onChange={(e) => setQ(e.target.value)}
-            placeholder="Filter"
+            placeholder={t("filter")}
             aria-label={`Filter ${typeof title === "string" ? title : side === "left" ? "available" : "chosen"}`}
             className="min-w-0 flex-1 bg-transparent outline-none placeholder:text-subtle"
           />

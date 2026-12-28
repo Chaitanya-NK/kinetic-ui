@@ -2,7 +2,7 @@
 
 import * as React from "react";
 import { Dialog as DialogPrimitive } from "radix-ui";
-import { useDirectionContext } from "./locale-provider";
+import { useDirectionContext, useLocale } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { XIcon } from "@kineticui/icons";
 
@@ -24,6 +24,7 @@ export const DialogContent = React.forwardRef<
 >(({ className, children, size = "md", hideClose, ...props }, ref) => {
   // Portalled content sits outside any dir="rtl" wrapper: carry the direction across.
   const dir = useDirectionContext();
+  const { t } = useLocale();
   return (
   <DialogPrimitive.Portal>
     <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-[kn-fade_0.2s_ease-out] data-[state=closed]:animate-[kn-fade_0.15s_ease-in_reverse]" />
@@ -42,7 +43,7 @@ export const DialogContent = React.forwardRef<
       {children}
       {hideClose ? null : (
         <DialogPrimitive.Close
-          aria-label="Close"
+          aria-label={t("close")}
           className="absolute inset-e-4 top-4 flex size-8 items-center justify-center rounded-lg bg-surface-overlay text-muted transition-colors hover:text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground"
         >
           <XIcon size={15} />
@@ -91,6 +92,7 @@ export const SheetContent = React.forwardRef<
 >(({ className, children, side = "end", ...props }, ref) => {
   // Portalled content sits outside any dir="rtl" wrapper: carry the direction across.
   const dir = useDirectionContext();
+  const { t } = useLocale();
   return (
   <DialogPrimitive.Portal>
     <DialogPrimitive.Overlay className="fixed inset-0 z-50 bg-black/60 data-[state=open]:animate-[kn-fade_0.2s_ease-out]" />
@@ -111,7 +113,7 @@ export const SheetContent = React.forwardRef<
       {side === "bottom" ? <span aria-hidden className="mx-auto -mt-2 h-1 w-10 rounded-full bg-border-strong" /> : null}
       {children}
       <DialogPrimitive.Close
-        aria-label="Close"
+        aria-label={t("close")}
         className="absolute inset-e-4 top-4 flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-overlay hover:text-foreground"
       >
         <XIcon size={15} />

@@ -19,6 +19,7 @@ import {
 import { ColumnChooser } from "./column-chooser";
 import { DropdownMenu, DropdownMenuContent, DropdownMenuItem, DropdownMenuSeparator, DropdownMenuTrigger } from "./dropdown-menu";
 import { InfiniteScrollLoader, useInfiniteScroll } from "./infinite-scroll";
+import { useLocale } from "./locale-provider";
 
 /* ------------------------------------------------------------------ types */
 
@@ -164,7 +165,7 @@ export function DataTable<T>({
   columns,
   getRowId,
   searchable = true,
-  searchPlaceholder = "Search…",
+  searchPlaceholder: searchPlaceholderProp,
   selectable,
   bulkActions,
   pageSize = 8,
@@ -182,7 +183,7 @@ export function DataTable<T>({
   onColumnStateChange,
   storageKey,
   toolbar,
-  emptyMessage = "No results.",
+  emptyMessage: emptyMessageProp,
   onRowClick,
   className,
 }: DataTableProps<T>) {
@@ -229,7 +230,7 @@ export function DataTable<T>({
         localStorage.removeItem(storageId);
       } catch {}
     }
-    setAnnounce("Columns reset");
+    setAnnounce(t("columnsReset"));
   }, [setStateRaw, storageId, defaultColumnState]);
 
   const byKey = React.useMemo(() => new Map(columns.map((c) => [c.key, c])), [columns]);
@@ -258,6 +259,9 @@ export function DataTable<T>({
 
   /* ---- widths and pinned offsets */
   const tableRef = React.useRef<HTMLTableElement>(null);
+  const { t } = useLocale();
+  const searchPlaceholder = searchPlaceholderProp ?? t("search");
+  const emptyMessage = emptyMessageProp ?? t("noResults");
   const scrollRef = React.useRef<HTMLDivElement>(null);
   // Pins and moves are logical (start/end); labels name the side the user sees.
   const rtl = useDirection(scrollRef) === "rtl";
@@ -425,7 +429,7 @@ export function DataTable<T>({
                   setPage(0);
                 }}
                 placeholder={searchPlaceholder}
-                aria-label="Search table"
+                aria-label={t("searchTable")}
                 className="flex-1 bg-transparent outline-none placeholder:text-subtle"
               />
             </label>
@@ -440,7 +444,7 @@ export function DataTable<T>({
           ref={scrollRef}
           tabIndex={height !== undefined ? 0 : undefined}
           role={height !== undefined ? "region" : undefined}
-          aria-label={height !== undefined ? "Table rows" : undefined}
+          aria-label={height !== undefined ? t("tableRows") : undefined}
           className="overflow-auto outline-none focus-visible:ring-2 focus-visible:ring-inset focus-visible:ring-ring"
           style={{ maxHeight: height }}
         >
@@ -465,7 +469,7 @@ export function DataTable<T>({
                     style={{ width: SELECT_W, insetInlineStart: left.length ? 0 : undefined }}
                   >
                     <Check
-                      label={infinite ? "Select all loaded rows" : "Select page"}
+                      label={infinite ? t("selectAllLoaded") : t("selectPage")}
                       checked={allOnPage}
                       indeterminate={!allOnPage && someOnPage}
                       onChange={() =>
@@ -532,7 +536,7 @@ export function DataTable<T>({
                       )}
                     >
                       <span className={cn("flex min-w-0 items-center gap-1.5", c.align === "right" && "justify-end", c.align === "center" && "justify-center")}>
-                        {p && (c.lockPin ? <LockIcon size={11} aria-label="Locked column" className="shrink-0" /> : <PinIcon size={11} aria-label={`Pinned ${p}`} className="shrink-0" />)}
+                        {p && (c.lockPin ? <LockIcon size={11} aria-label={t("lockedColumn")} className="shrink-0" /> : <PinIcon size={11} aria-label={t((p === "left") !== rtl ? "pinnedLeft" : "pinnedRight")} className="shrink-0" />)}
                         {c.sortable ? (
                           <button type="button" onClick={() => cycleSort(c.key)} className={cn("inline-flex min-w-0 items-center gap-1 uppercase hover:text-foreground", active && "text-foreground")}>
                             <span className="truncate">{c.header}</span>
@@ -553,12 +557,12 @@ export function DataTable<T>({
                               {c.sortable && (
                                 <>
                                   <DropdownMenuItem onSelect={() => setSortTo(c.key, "asc")}>
-                                    <ChevronUpIcon size={14} aria-hidden /> Sort ascending
+                                    <ChevronUpIcon size={14} aria-hidden /> {t("sortAscending")}
                                   </DropdownMenuItem>
                                   <DropdownMenuItem onSelect={() => setSortTo(c.key, "desc")}>
-                                    <ChevronDownIcon size={14} aria-hidden /> Sort descending
+                                    <ChevronDownIcon size={14} aria-hidden /> {t("sortDescending")}
                                   </DropdownMenuItem>
-                                  {active && <DropdownMenuItem onSelect={() => setSortTo(c.key, null)}>Clear sort</DropdownMenuItem>}
+                                  {active && <DropdownMenuItem onSelect={() => setSortTo(c.key, null)}>{t("clearSort")}</DropdownMenuItem>}
                                   <DropdownMenuSeparator />
                                 </>
                               )}
@@ -566,31 +570,31 @@ export function DataTable<T>({
                                 <>
                                   {p !== "left" && (
                                     <DropdownMenuItem onSelect={() => pin(c.key, "left")}>
-                                      <PinIcon size={14} aria-hidden /> {rtl ? "Pin right" : "Pin left"}
+                                      <PinIcon size={14} aria-hidden /> {rtl ? t("pinRight") : t("pinLeft")}
                                     </DropdownMenuItem>
                                   )}
                                   {p !== "right" && (
                                     <DropdownMenuItem onSelect={() => pin(c.key, "right")}>
-                                      <PinIcon size={14} aria-hidden /> {rtl ? "Pin left" : "Pin right"}
+                                      <PinIcon size={14} aria-hidden /> {rtl ? t("pinLeft") : t("pinRight")}
                                     </DropdownMenuItem>
                                   )}
-                                  {p && <DropdownMenuItem onSelect={() => pin(c.key, "none")}>Unpin</DropdownMenuItem>}
+                                  {p && <DropdownMenuItem onSelect={() => pin(c.key, "none")}>{t("unpin")}</DropdownMenuItem>}
                                 </>
                               )}
                               {reorder && (
                                 <>
                                   <DropdownMenuItem disabled={gi <= 0} onSelect={() => shift(c.key, -1)}>
-                                    <ArrowLeftIcon size={14} aria-hidden /> {rtl ? "Move right" : "Move left"}
+                                    <ArrowLeftIcon size={14} aria-hidden /> {rtl ? t("moveRight") : t("moveLeft")}
                                   </DropdownMenuItem>
                                   <DropdownMenuItem disabled={gi >= group.length - 1} onSelect={() => shift(c.key, 1)}>
-                                    <ArrowRightIcon size={14} aria-hidden /> {rtl ? "Move left" : "Move right"}
+                                    <ArrowRightIcon size={14} aria-hidden /> {rtl ? t("moveLeft") : t("moveRight")}
                                   </DropdownMenuItem>
                                 </>
                               )}
-                              {resizable && state.widths?.[c.key] !== undefined && <DropdownMenuItem onSelect={() => resetWidth(c.key)}>Reset width</DropdownMenuItem>}
+                              {resizable && state.widths?.[c.key] !== undefined && <DropdownMenuItem onSelect={() => resetWidth(c.key)}>{t("resetWidth")}</DropdownMenuItem>}
                               {c.hideable !== false && visibleCols.length > 1 && (
                                 <DropdownMenuItem onSelect={() => hide(c.key)}>
-                                  <EyeOffIcon size={14} aria-hidden /> Hide column
+                                  <EyeOffIcon size={14} aria-hidden /> {t("hideColumn")}
                                 </DropdownMenuItem>
                               )}
                               <DropdownMenuSeparator />
@@ -609,7 +613,7 @@ export function DataTable<T>({
                           data-resize-handle
                           role="separator"
                           aria-orientation="vertical"
-                          aria-label={`Resize ${label}`}
+                          aria-label={t("resize", { label })}
                           aria-valuenow={Math.round(w)}
                           aria-valuemin={c.minWidth ?? 60}
                           aria-valuemax={c.maxWidth ?? 800}
@@ -690,7 +694,7 @@ export function DataTable<T>({
                     >
                       {selectable ? (
                         <td className={cn("border-b border-border px-4 py-3", left.length > 0 && cn("sticky inset-s-0 z-[1]", pinnedCellBg))}>
-                          <Check label="Select row" checked={isSel} onChange={() => toggle(id)} />
+                          <Check label={t("selectRow")} checked={isSel} onChange={() => toggle(id)} />
                         </td>
                       ) : null}
                       {display.map((c) => {
@@ -739,7 +743,7 @@ export function DataTable<T>({
 
         {selectable && selected.size > 0 ? (
           <div className="flex items-center gap-3 border-t border-border-strong bg-surface-overlay px-4 py-2.5 text-sm animate-[kn-slide-up_0.2s_var(--ease-kn-out)]">
-            <span className="font-medium">{selected.size} selected</span>
+            <span className="font-medium">{t("selectedCount", { n: selected.size })}</span>
             <button type="button" onClick={clear} className="text-xs text-subtle hover:text-foreground">
               Clear
             </button>
@@ -750,15 +754,15 @@ export function DataTable<T>({
 
       {pagination === "pages" ? (
         <div className="flex items-center justify-between text-xs text-subtle">
-          <span>{rows.length ? `${current * pageSize + 1}–${Math.min(rows.length, (current + 1) * pageSize)} of ${rows.length}` : "0 rows"}</span>
+          <span>{t("rowsShown", { shown: rows.length ? `${current * pageSize + 1}–${Math.min(rows.length, (current + 1) * pageSize)}` : 0, total: rows.length })}</span>
           <div className="flex items-center gap-1">
-            <button type="button" aria-label="Previous page" disabled={current === 0} onClick={() => setPage(current - 1)} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-raised disabled:opacity-30">
+            <button type="button" aria-label={t("previousPage")} disabled={current === 0} onClick={() => setPage(current - 1)} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-raised disabled:opacity-30">
               <ChevronLeftIcon size={15} />
             </button>
             <span className="px-2 tabular-nums">
               {current + 1} / {pages}
             </span>
-            <button type="button" aria-label="Next page" disabled={current >= pages - 1} onClick={() => setPage(current + 1)} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-raised disabled:opacity-30">
+            <button type="button" aria-label={t("nextPage")} disabled={current >= pages - 1} onClick={() => setPage(current + 1)} className="flex size-8 items-center justify-center rounded-lg hover:bg-surface-raised disabled:opacity-30">
               <ChevronRightIcon size={15} />
             </button>
           </div>
@@ -766,7 +770,7 @@ export function DataTable<T>({
       ) : (
         <div className="flex items-center justify-between text-xs text-subtle">
           <span aria-live="polite">
-            {server ? `${visible.length} loaded${more ? "" : " · all rows loaded"}` : `${visible.length} of ${rows.length}`}
+            {server ? `${t("rowsLoaded", { n: visible.length })}${more ? "" : ` · ${t("allRowsLoaded")}`}` : t("rowsShown", { shown: visible.length, total: rows.length })}
           </span>
           {infinite && more && !loading && (
             <button
@@ -774,7 +778,7 @@ export function DataTable<T>({
               onClick={() => (server ? void onLoadMore!() : setShown((s) => s + pageSize))}
               className="rounded-lg px-2 py-1 font-medium text-muted hover:bg-surface-raised hover:text-foreground"
             >
-              Load more
+              {t("loadMore")}
             </button>
           )}
         </div>

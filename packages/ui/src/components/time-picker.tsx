@@ -2,6 +2,7 @@
 
 import * as React from "react";
 import { cn } from "@kineticui/core";
+import { useLocale } from "./locale-provider";
 
 export type TimeValue = { hours: number; minutes: number };
 
@@ -89,9 +90,12 @@ export function TimePicker({
   defaultValue = { hours: 10, minutes: 30 },
   onValueChange,
   minuteStep = 5,
-  hour12 = true,
+  hour12: hour12Prop,
   className,
 }: TimePickerProps) {
+  const lc = useLocale();
+  // 12- or 24-hour from the locale unless set (en-US: 12-hour; de, ja, hi-IN: 24-hour).
+  const hour12 = hour12Prop ?? lc.hour12;
   const [internal, setInternal] = React.useState(defaultValue);
   const t = value ?? internal;
   const set = (next: TimeValue) => {
@@ -110,14 +114,14 @@ export function TimePicker({
       <span aria-hidden className="pointer-events-none absolute inset-x-0 top-0 h-16 rounded-t-2xl bg-gradient-to-b from-background to-transparent" />
       <span aria-hidden className="pointer-events-none absolute inset-x-0 bottom-0 h-16 rounded-b-2xl bg-gradient-to-t from-background to-transparent" />
       <Wheel
-        label="Hours"
+        label={lc.t("hours")}
         items={hours}
         index={hourIndex}
         onIndex={(i) => set({ ...t, hours: hour12 ? ((i + 1) % 12) + (pm ? 12 : 0) : i })}
       />
-      <Wheel label="Minutes" items={minutes} index={Math.round(t.minutes / minuteStep) % minutes.length} onIndex={(i) => set({ ...t, minutes: i * minuteStep })} />
+      <Wheel label={lc.t("minutes")} items={minutes} index={Math.round(t.minutes / minuteStep) % minutes.length} onIndex={(i) => set({ ...t, minutes: i * minuteStep })} />
       {hour12 ? (
-        <Wheel label="AM or PM" items={["AM", "PM"]} index={pm ? 1 : 0} onIndex={(i) => set({ ...t, hours: (t.hours % 12) + (i ? 12 : 0) })} />
+        <Wheel label={lc.t("amPm")} items={["AM", "PM"]} index={pm ? 1 : 0} onIndex={(i) => set({ ...t, hours: (t.hours % 12) + (i ? 12 : 0) })} />
       ) : null}
     </div>
   );

@@ -199,7 +199,7 @@
 - **copy-button**: Copy to clipboard with an animated check confirmation. `import { CopyButton } from "@kineticui/ui"`
 - **focus-trap**: Keeps Tab inside a custom panel while it's open, then returns focus where it was. `import { FocusTrap } from "@kineticui/ui"`
 - **layout**: Container, Stack, Group, SimpleGrid, Center, AspectRatio and Spacer on one spacing scale. `import { Container, Stack, Group, SimpleGrid, Center, AspectRatio, … } from "@kineticui/ui"`
-- **locale-provider**: Right-to-left direction for Kinetic UI and Radix, with portalled content following along. `import { DirectionProvider } from "@kineticui/ui"`
+- **locale-provider**: Language, formats and direction for every component: built-in labels in English, Hindi, Arabic, German and Japanese, locale dates and numbers, and right to left. `import { DirectionProvider, LocaleProvider } from "@kineticui/ui"`
 - **theme-icon**: An icon in a coloured tile: soft, solid, outline or gradient. `import { ThemeIcon } from "@kineticui/ui"`
 - **theme-switch**: Animated sun/moon toggle or Light/Dark/System segmented control. `import { ThemeSwitch } from "@kineticui/ui"`
 - **typography**: Title, Text, Anchor, Code, Mark, Highlight, Blockquote and List, plus a wrapper that styles plain HTML from Markdown or a CMS. `import { Title, Text, Anchor, Code, Mark, Highlight, … } from "@kineticui/ui"`
