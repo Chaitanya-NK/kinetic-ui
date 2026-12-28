@@ -32,6 +32,8 @@ export default defineConfig({
   projects: [
     { name: "a11y", testMatch: /a11y\.spec\.ts/ },
     { name: "visual", testMatch: /visual\.spec\.ts/ },
+    // With reduced motion on, nothing keeps moving after a demo loads.
+    { name: "motion", testMatch: /motion\.spec\.ts/ },
     // Keyboard, focus and state tests against the fixtures at /harness/<name>.
     { name: "behaviour", testDir: "tests/behaviour", testMatch: /\.spec\.ts/ },
   ],

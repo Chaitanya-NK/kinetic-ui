@@ -1,4 +1,5 @@
 import * as React from "react";
+import { MotionConfig } from "motion/react";
 import { themePresets } from "./themes";
 
 export type ThemeMode = "dark" | "light" | "system";
@@ -25,6 +26,11 @@ export type ThemeProviderProps = {
   defaultTheme?: ThemeName;
   /** localStorage key used to remember the choice. Set to null to disable. */
   storageKey?: string | null;
+  /**
+   * How motion responds to the OS "reduce motion" setting. "user" (default) skips movement for people
+   * who ask for less of it, while fades and colour changes still run; "always" and "never" force it.
+   */
+  reducedMotion?: "user" | "always" | "never";
 };
 
 function readStored<T extends string>(key: string | null, fallback: T): T {
@@ -46,6 +52,7 @@ export function ThemeProvider({
   defaultAccent = "lime",
   defaultTheme = "default",
   storageKey = "kinetic-theme",
+  reducedMotion = "user",
 }: ThemeProviderProps) {
   const [mode, setModeState] = React.useState<ThemeMode>(defaultMode);
   const [accent, setAccentState] = React.useState<ThemeAccent>(defaultAccent);
@@ -108,7 +115,11 @@ export function ThemeProvider({
     [mode, resolvedMode, accent, theme],
   );
 
-  return <ThemeContext.Provider value={value}>{children}</ThemeContext.Provider>;
+  return (
+    <ThemeContext.Provider value={value}>
+      <MotionConfig reducedMotion={reducedMotion}>{children}</MotionConfig>
+    </ThemeContext.Provider>
+  );
 }
 
 export function useTheme(): ThemeContextValue {

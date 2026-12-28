@@ -55,6 +55,9 @@ jobs:
       - name: Keyboard and focus behaviour
         if: ${{ !cancelled() }}
         run: npx playwright test --project=behaviour
+      - name: Still with reduced motion
+        if: ${{ !cancelled() }}
+        run: npx playwright test --project=motion
       - name: Visual snapshots
         if: ${{ !cancelled() }}
         run: npx playwright test --project=visual

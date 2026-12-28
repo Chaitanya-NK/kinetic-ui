@@ -101,7 +101,8 @@ export function WebPreview({ url, onUrlChange, logs = [], loading = false, sandb
                 animate={{ scaleX: 0.85 }}
                 exit={{ scaleX: 1, opacity: 0 }}
                 transition={{ duration: 1.6, ease: [0.22, 1, 0.36, 1] }}
-                className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent"
+                data-kn-motion="essential"
+                className="absolute inset-x-0 bottom-0 h-0.5 origin-left bg-accent rtl:origin-right"
               />
             ) : null}
           </AnimatePresence>

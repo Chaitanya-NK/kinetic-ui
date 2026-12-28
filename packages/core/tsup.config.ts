@@ -16,7 +16,7 @@ export default defineConfig([
     format: ["esm"],
     dts: true,
     sourcemap: true,
-    external: ["react"],
+    external: ["react", "motion", "motion/react"],
     banner: { js: '"use client";' },
   },
   {

@@ -395,9 +395,24 @@
   }
 }
 
+/*
+ * Reduced motion: when the OS asks for less movement, CSS animations and transitions finish at once
+ * (so animated elements still land in their end state). Loading indicators keep turning, slowly,
+ * because they tell people something is happening: spinners (animate-kn-spin) and anything marked
+ * data-kn-motion="essential".
+ * Motion (motion/react) animations follow ThemeProvider's reducedMotion setting.
+ */
 @media (prefers-reduced-motion: reduce) {
-  [data-kn-motion] {
-    animation: none !important;
-    transition: none !important;
+  *:not([data-kn-motion="essential"], .animate-kn-spin),
+  *:not([data-kn-motion="essential"], .animate-kn-spin)::before,
+  *:not([data-kn-motion="essential"], .animate-kn-spin)::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  [data-kn-motion="essential"],
+  .animate-kn-spin {
+    animation-duration: 1.5s !important;
   }
 }

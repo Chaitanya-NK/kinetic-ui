@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { useChartSize } from "./charts";
 
@@ -24,6 +24,7 @@ const maColors = ["#7C8CFF", "#F4A86A", "#F0A3D0"];
 
 /** OHLC candlestick chart with volume, moving averages, a crosshair and a price readout. */
 export function CandlestickChart({ data, height = 340, volume = true, movingAverages = [], upColor = "var(--kn-success)", downColor = "var(--kn-danger)", format = (v) => v.toFixed(2), className }: CandlestickChartProps) {
+  const still = useReducedMotion() ?? false;
   const [ref, w] = useChartSize<HTMLDivElement>();
   const [hi, setHi] = React.useState<number | null>(null);
   const [mouseY, setMouseY] = React.useState<number | null>(null);
@@ -87,7 +88,7 @@ export function CandlestickChart({ data, height = 340, volume = true, movingAver
             const col = isUp ? upColor : downColor;
             const bTop = Y(Math.max(d.open, d.close)), bBot = Y(Math.min(d.open, d.close));
             return (
-              <motion.g key={i} initial={{ opacity: 0, scaleY: 0 }} animate={{ opacity: hi != null && hi !== i ? 0.55 : 1, scaleY: 1 }} transition={{ delay: i * 0.008, type: "spring", stiffness: 200, damping: 22 }} style={{ originY: `${(bTop + bBot) / 2}px` }}>
+              <motion.g key={i} initial={{ opacity: 0, scaleY: 0 }} animate={{ opacity: hi != null && hi !== i ? 0.55 : 1, scaleY: 1 }} transition={still ? { duration: 0 } : { delay: i * 0.008, type: "spring", stiffness: 200, damping: 22 }} style={{ originY: `${(bTop + bBot) / 2}px` }}>
                 <line x1={X(i)} x2={X(i)} y1={Y(d.high)} y2={Y(d.low)} stroke={col} strokeWidth={1} />
                 <rect x={X(i) - cw / 2} y={bTop} width={cw} height={Math.max(1, bBot - bTop)} rx={Math.min(2, cw / 4)} fill={isUp ? col : col} fillOpacity={isUp ? 0.9 : 0.9} />
                 {volume && d.volume != null ? <rect x={X(i) - cw / 2} y={height - P.bottom - (d.volume / vMax) * volH} width={cw} height={(d.volume / vMax) * volH} fill={col} fillOpacity={0.3} /> : null}
@@ -96,7 +97,7 @@ export function CandlestickChart({ data, height = 340, volume = true, movingAver
           })}
           {ma.map((series, j) => {
             const pts = series.map((v, i) => (v == null ? null : `${X(i)},${Y(v)}`)).filter(Boolean);
-            return <motion.polyline key={j} points={pts.join(" ")} fill="none" stroke={maColors[j % 3]} strokeWidth={1.5} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={{ duration: 1.2, delay: 0.3 }} />;
+            return <motion.polyline key={j} points={pts.join(" ")} fill="none" stroke={maColors[j % 3]} strokeWidth={1.5} initial={{ pathLength: 0 }} animate={{ pathLength: 1 }} transition={still ? { duration: 0 } : { duration: 1.2, delay: 0.3 }} />;
           })}
           {/* last price tag */}
           <line x1={P.left} x2={P.left + iw} y1={Y(last.close)} y2={Y(last.close)} stroke={last.close >= last.open ? upColor : downColor} strokeDasharray="1 3" />

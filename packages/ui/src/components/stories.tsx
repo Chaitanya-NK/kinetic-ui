@@ -206,7 +206,8 @@ export function StoryPlayer({ stories, initialStory = 0, onSeen, onClose, classN
             {story.items.map((it, k) => (
               <div key={it.id} className="h-[3px] flex-1 overflow-hidden rounded-full bg-white/30">
                 <div
-                  className="h-full origin-left rounded-full bg-white"
+                  data-kn-motion="essential"
+                  className="h-full origin-left rounded-full bg-white rtl:origin-right"
                   style={{ transform: k < i ? "scaleX(1)" : k > i ? "scaleX(0)" : "scaleX(var(--p, 0))" }}
                 />
               </div>

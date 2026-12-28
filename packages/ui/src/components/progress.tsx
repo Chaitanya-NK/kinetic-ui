@@ -35,7 +35,7 @@ export function Progress({ value, label, showValue, size = "md", striped, classN
         className={cn("w-full overflow-hidden rounded-full bg-border", heights[size])}
       >
         <div
-          data-kn-motion={indeterminate || striped || undefined}
+          data-kn-motion={indeterminate ? "essential" : striped || undefined}
           className={cn(
             "h-full rounded-full bg-accent transition-[width] duration-500 ease-kn-out",
             indeterminate && "w-[35%] animate-kn-indeterminate",

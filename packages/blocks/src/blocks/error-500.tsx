@@ -1,12 +1,14 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Button, CopyButton } from "@kineticui/ui";
 import { AlertIcon, RefreshIcon } from "@kineticui/icons";
 
 /** 500 page: glitching status code, retry with countdown, and a copyable error reference for support. */
 export function Error500({ errorId = "err_7Q2k9xL4", onRetry }: { errorId?: string; onRetry?: () => void }) {
+  // Reduced motion: no glitch flicker.
+  const still = useReducedMotion() ?? false;
   const [seconds, setSeconds] = React.useState(15);
   React.useEffect(() => {
     if (seconds <= 0) return;
@@ -22,8 +24,8 @@ export function Error500({ errorId = "err_7Q2k9xL4", onRetry }: { errorId?: stri
       </span>
       <div className="relative font-display text-8xl font-bold tracking-tighter" aria-hidden>
         <span>500</span>
-        <motion.span className="absolute inset-0 text-danger mix-blend-screen" animate={{ x: [0, -3, 2, 0, 0], opacity: [0, 0.8, 0.6, 0, 0] }} transition={{ duration: 2.4, repeat: Infinity, times: [0, 0.05, 0.1, 0.15, 1] }}>500</motion.span>
-        <motion.span className="absolute inset-0 text-info mix-blend-screen" animate={{ x: [0, 3, -2, 0, 0], opacity: [0, 0.8, 0.6, 0, 0] }} transition={{ duration: 2.4, repeat: Infinity, times: [0, 0.05, 0.1, 0.15, 1], delay: 0.05 }}>500</motion.span>
+        <motion.span className="absolute inset-0 text-danger mix-blend-screen" initial={{ opacity: 0 }} animate={still ? undefined : { x: [0, -3, 2, 0, 0], opacity: [0, 0.8, 0.6, 0, 0] }} transition={still ? undefined : { duration: 2.4, repeat: Infinity, times: [0, 0.05, 0.1, 0.15, 1] }}>500</motion.span>
+        <motion.span className="absolute inset-0 text-info mix-blend-screen" initial={{ opacity: 0 }} animate={still ? undefined : { x: [0, 3, -2, 0, 0], opacity: [0, 0.8, 0.6, 0, 0] }} transition={still ? undefined : { duration: 2.4, repeat: Infinity, times: [0, 0.05, 0.1, 0.15, 1], delay: 0.05 }}>500</motion.span>
       </div>
       <div className="flex max-w-md flex-col gap-3">
         <h1 className="font-display text-3xl font-semibold tracking-tight">Something broke on our end</h1>

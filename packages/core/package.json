@@ -40,7 +40,8 @@
   },
   "peerDependencies": {
     "@emotion/react": ">=11",
-    "react": ">=18"
+    "react": ">=18",
+    "motion": ">=12"
   },
   "devDependencies": {
     "@emotion/react": "^11.14.0",
@@ -59,6 +60,9 @@
   "bugs": "https://github.com/Chaitanya-NK/kinetic-ui/issues",
   "peerDependenciesMeta": {
     "@emotion/react": {
+      "optional": true
+    },
+    "motion": {
       "optional": true
     }
   }

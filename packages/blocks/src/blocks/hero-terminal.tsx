@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { Button, CopyButton } from "@kineticui/ui";
 import { TextScramble } from "@kineticui/motion";
 import { ArrowRightIcon, TerminalIcon } from "@kineticui/icons";
@@ -14,7 +14,13 @@ const script = [
 function Terminal() {
   const [lines, setLines] = React.useState<{ text: string; kind: "cmd" | "out" }[]>([]);
   const [typing, setTyping] = React.useState("");
+  const reduced = useReducedMotion() ?? false;
   React.useEffect(() => {
+    // Reduced motion: show the finished session instead of typing it out on a loop.
+    if (reduced) {
+      setLines(script.flatMap((step) => [{ text: step.cmd, kind: "cmd" as const }, ...step.out.map((o) => ({ text: o, kind: "out" as const }))]));
+      return;
+    }
     let cancelled = false;
     const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
     (async () => {
@@ -41,7 +47,7 @@ function Terminal() {
     return () => {
       cancelled = true;
     };
-  }, []);
+  }, [reduced]);
   return (
     <div className="overflow-hidden rounded-2xl border border-white/10 bg-[#0b0c0e] font-mono text-[13px] leading-6 text-[#E8E8E3] shadow-[0_30px_80px_-20px_rgba(0,0,0,0.7)]">
       <div className="flex items-center gap-2 border-b border-white/10 px-4 py-2.5">

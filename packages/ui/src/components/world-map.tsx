@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@kineticui/core";
 
 /* 100×50 land mask (equirectangular, lat 82°N → 56°S), one hex row per line. Generated from public land-mask data. */
@@ -86,6 +86,14 @@ export type WorldMapProps = {
 /** Dotted world map with pulsing markers, tooltips and animated arcs. No map library or tiles needed. */
 export function WorldMap({ markers = [], arcs = [], dotColor = "var(--kn-border-strong)", onMarkerClick, className }: WorldMapProps) {
   const [hover, setHover] = React.useState<MapMarker | null>(null);
+  // Reduced motion: arcs appear drawn and markers don't pulse.
+  const reduced = useReducedMotion() ?? false;
+  const svgRef = React.useRef<SVGSVGElement>(null);
+  React.useEffect(() => {
+    // SMIL pulses ignore CSS, so stop them directly.
+    if (reduced) svgRef.current?.pauseAnimations();
+    else svgRef.current?.unpauseAnimations();
+  }, [reduced]);
   const dots = React.useMemo(() => {
     const d: string[] = [];
     for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (isLand(x, y)) d.push(`M${x + 0.5} ${y + 0.5}h0`);
@@ -94,7 +102,7 @@ export function WorldMap({ markers = [], arcs = [], dotColor = "var(--kn-border-
 
   return (
     <div className={cn("relative w-full", className)}>
-      <svg viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="World map">
+      <svg ref={svgRef} viewBox={`0 0 ${W} ${H}`} className="w-full" role="img" aria-label="World map">
         <path d={dots} stroke={dotColor} strokeWidth={0.55} strokeLinecap="round" />
         {arcs.map((a, i) => {
           const p = projectLatLng(...a.from);
@@ -111,7 +119,7 @@ export function WorldMap({ markers = [], arcs = [], dotColor = "var(--kn-border-
               strokeLinecap="round"
               initial={{ pathLength: 0, opacity: 0 }}
               animate={{ pathLength: 1, opacity: 1 }}
-              transition={{ duration: 1.4, delay: i * 0.25, ease: "easeInOut" }}
+              transition={reduced ? { duration: 0 } : { duration: 1.4, delay: i * 0.25, ease: "easeInOut" }}
             />
           );
         })}
