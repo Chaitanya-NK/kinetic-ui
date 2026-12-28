@@ -95,6 +95,22 @@ const css = themeToCss(createTheme({ mode: "dark", background: "#0b1020", foregr
 
 The preset CSS in `packages/core/styles.css` is generated from `packages/core/src/themes.ts` by `scripts/gen-theme-css.mjs` during `npm run build:packages`.
 
+
+### Languages, right to left and reduced motion
+
+```tsx
+import { LocaleProvider, localeDirection } from "@kineticui/ui";
+import { ar } from "@kineticui/ui/locales";
+
+<html lang="ar-EG" dir={localeDirection("ar-EG")}>
+  <body>
+    <LocaleProvider locale="ar-EG" messages={ar}>{children}</LocaleProvider>
+  </body>
+</html>
+```
+
+Built-in labels come in English, Hindi, Arabic, German and Japanese (any other language takes a partial set of strings), dates and numbers follow the locale, and every component mirrors for right-to-left languages. `ThemeProvider` honours the OS reduce-motion setting by default. See the **Languages & RTL** and **Accessibility** guides on the docs site.
+
 ## Repository layout
 
 ```

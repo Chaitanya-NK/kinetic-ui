@@ -60,6 +60,7 @@ export function SiteHeader() {
     { id: "emotion", label: "Emotion theming", group: "Pages", icon: <BoltIcon />, onSelect: () => router.push("/docs/emotion") },
     { id: "iconify", label: "Every icon & brand logo", group: "Pages", keywords: ["iconify", "brands", "logos", "tabler", "lucide"], icon: <BoltIcon />, onSelect: () => router.push("/docs/iconify") },
     { id: "i18n", label: "Languages & right to left", group: "Pages", keywords: ["i18n", "locale", "rtl", "arabic", "translation", "language"], icon: <BoltIcon />, onSelect: () => router.push("/docs/i18n") },
+    { id: "accessibility", label: "Accessibility report", group: "Pages", keywords: ["a11y", "axe", "keyboard", "wcag", "screen reader", "reduced motion"], icon: <BoltIcon />, onSelect: () => router.push("/docs/accessibility") },
     ...blocks.map((e) => ({
       id: `block-${e.name}`,
       label: e.title,

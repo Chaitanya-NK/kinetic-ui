@@ -63,41 +63,41 @@ type Highlight = { icon: IconName; title: string; body: string; links: [string, 
 
 const highlights: Highlight[] = [
   {
-    icon: "sparkle",
-    title: "2,000+ icons, every one drawn by us",
-    body: "906 drawn icons across 27 categories, from household and food to health, sports and tools, plus 1,175 variants with a badge. Each is its own tree-shakeable component, about half a kilobyte.",
-    links: [["Browse icons", "/icons"]],
+    icon: "languages",
+    title: "Every language, every direction",
+    body: "Wrap your app in LocaleProvider and components speak the language: built-in labels in English, Hindi, Arabic, German and Japanese, local dates, numbers and first day of the week, and right to left for Arabic, Hebrew, Persian and Urdu.",
+    links: [["Guide", "/docs/i18n"], ["Live demo", "/components/locale-provider"]],
     span: true,
   },
   {
-    icon: "globe",
-    title: "Any icon, any brand",
-    body: "<Icon icon=\"tabler:rocket\" /> for 200,000+ open-source icons, and <BrandIcon name=\"github\" /> for 3,700+ logos.",
-    links: [["Guide", "/docs/iconify"]],
+    icon: "arrow-left-right",
+    title: "Right to left, done properly",
+    body: "Logical spacing, mirrored arrows and chevrons, and arrow keys that follow what you see. Try the RTL button on any preview.",
+    links: [["How it works", "/docs/i18n#rtl"]],
   },
   {
-    icon: "terminal",
-    title: "Copy icons in with the CLI",
-    body: "kinetic icons add copies any icon into your project as a component, with its licence. No runtime fetch.",
-    links: [["How it works", "/docs/iconify#cli"]],
+    icon: "keyboard",
+    title: "Tested by keyboard",
+    body: "78 tests drive 32 components by keyboard on every commit. They found and fixed six bugs before release.",
+    links: [["What is tested", "/docs/accessibility"]],
   },
   {
-    icon: "folder-lock",
-    title: "Badges built in",
-    body: "FolderLockIcon, UserClockIcon, CartCheckIcon: a cut-out keeps the badge clear of the icon.",
-    links: [["See variants", "/icons"]],
+    icon: "pause",
+    title: "Holds still when asked",
+    body: "With the OS reduce-motion setting on, every demo stops moving after it loads. Spinners keep turning, slowly.",
+    links: [["Accessibility", "/docs/accessibility#ci"]],
   },
   {
-    icon: "shield-check",
-    title: "Checked on every commit",
-    body: "CI compares every icon with ~9,400 Lucide and Tabler drawings, so the set stays original.",
-    links: [["Icons", "/icons"]],
+    icon: "accessibility",
+    title: "An accessibility report",
+    body: "Axe results, named controls, tab stops and focus for every component, published with each release.",
+    links: [["See the report", "/docs/accessibility#report"]],
   },
   {
-    icon: "columns",
-    title: "New in 0.5: data grid, dates and 31 essentials",
-    body: "Resizable, pinnable DataTable columns with a column chooser, relative date ranges, a date-time picker, PieChart, Saffron theme and Emotion theming.",
-    links: [["Data Table", "/components/data-table"], ["Relative Date Range", "/components/relative-date-range"], ["Saffron", "/themes"]],
+    icon: "sparkle",
+    title: "New in 0.6: an icon for everything",
+    body: "2,081 icons drawn by us, 439 brand logos from AWS to Slack, and any Iconify icon through <Icon> or the CLI.",
+    links: [["Browse icons", "/icons"], ["Every icon & brand", "/docs/iconify"]],
     wide: true,
   },
 ];
@@ -110,7 +110,7 @@ export function ReleaseHighlights({ version }: { version: string }) {
         <div className="flex flex-col gap-3">
           <Kicker>NEW IN V{version}</Kicker>
           <h2 className="font-display text-4xl font-semibold tracking-tight sm:text-5xl">
-            An icon for <span className="text-accent">everything.</span>
+            Works for <span className="text-accent">everyone.</span>
           </h2>
         </div>
         <Link href="https://github.com/Chaitanya-NK/kinetic-ui/blob/main/CHANGELOG.md" className="group flex items-center gap-1.5 text-sm text-muted hover:text-foreground">

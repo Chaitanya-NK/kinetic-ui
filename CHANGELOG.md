@@ -2,6 +2,40 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`) share one version number.
 
+## [0.7.0] - 2026-12-28
+
+### Added
+- `LocaleProvider` and `useLocale()` in `@kineticui/ui`: set `locale` (and optional `messages`, `currency`, `timeZone`, `dir`) once and components follow it. About 70 built-in strings (placeholders, close and pagination buttons, DataTable menus and counts, Calendar, Carousel, TimePicker and more) are translatable plain strings with `{name}` placeholders; missing keys fall back to English. `useLocale()` gives `t`, `formatNumber`, `formatCurrency`, `formatDate`, `firstDayOfWeek` and `hour12`. `defaultMessages` and `localeDirection` are exported.
+- `@kineticui/ui/locales`: ready-made strings for English, Hindi, Arabic, German and Japanese, each tree-shaken on its own.
+- Calendar, DatePicker, DateRangePicker and DateTimePicker follow the locale's month and weekday names, digits and first day of the week; TimePicker and DateTimePicker choose 12- or 24-hour time from it.
+- Right-to-left support: components mirror inside `dir="rtl"` with no other setup. `DirectionProvider` covers a right-to-left section of a page; Radix-based components follow `<html dir>` without it, and popovers, dialogs and tooltips follow the provider.
+- Directional icons (left/right arrows and chevrons, undo, redo, reply, forward) carry `data-kn-flip` and mirror in right-to-left layouts.
+- `ThemeProvider` honours the OS reduce-motion setting: a new `reducedMotion` prop (`"user"` by default, or `"always"`/`"never"`) sets Motion's behaviour, and `@kineticui/core/styles.css` ends CSS animations at once for people who ask for less motion. Spinners and anything marked `data-kn-motion="essential"` keep turning, slowly.
+- `Sheet` gains `side="start"` and `side="end"` (the new default, the same as `right` in left-to-right layouts).
+- `@kineticui/core`: `getDirection`, `isRtl`, `arrowIntent`, `logicalKey`, `scrollStart`, `scrollToStart`, `inlineOffset` and `useDirection`.
+- Docs: "Languages & RTL" and "Accessibility" guides, a per-component accessibility report, a five-language demo, and an RTL toggle on every component preview.
+- CI: 78 keyboard, focus and state tests for 32 components (in left-to-right, right-to-left and five locales), a check that every demo holds still with reduced motion, and `npm run check:rtl`, which keeps styles on logical properties.
+
+### Changed
+- Styles use logical properties throughout (`ms-`/`me-`, `ps-`/`pe-`, `inset-s-`/`inset-e-`, `rounded-ss-`, `text-start`…), 485 classes in all. They render the same in left-to-right layouts. Charts, code, media timelines and drawing canvases stay left to right on purpose.
+- Arrow keys follow the reading direction in Calendar, TreeView, TreeSelect, Cascader, SegmentedControl, Toolbar, Chip, Kanban, SortableList, Carousel, Lightbox, Stories, Tour and What's new; DataTable column resizing and the Resizable panels do too. Carousel, Scroller, Resizable and DataTable (pinned columns, column drag) measure from the inline start.
+- Code blocks, editors, logs, terminals, JSON views and one-time-code inputs are always left to right.
+- `DropdownMenu` and `ContextMenu` are now function components (same props) so they can pass the direction to Radix.
+
+### Fixed
+- SegmentedControl: arrow keys, Home and End move and select, and the group is a single tab stop.
+- TreeView: the tree item itself takes focus (with `aria-level`), and an empty `selected` no longer leaves the tree with no tab stop.
+- Calendar: keyboard focus starts on the selected day; Home/End, PageUp/PageDown and Shift+PageUp/PageDown work; the grid keeps a tab stop after the month buttons change the view, and is labelled with its month.
+- DataTable: rows with `onRowClick` can be reached with Tab and opened with Enter.
+- CommandPalette: focus returns to whatever opened it.
+- Combobox: exposed as a combobox with its label, and its search box is labelled.
+- SplitCompare: the divider has an accessible name. Donut chart slices show a focus outline.
+
+### Upgrading from 0.6
+- Copied components: `npx @kineticui/cli diff` will show changes in most files, because classes moved to logical properties. `kinetic update` merges them with your edits.
+- Your own styles render the same; switch them to logical utilities when you add right-to-left support (see /docs/i18n).
+- If an animation must keep running for people who ask for less motion (a loading indicator of your own), add `data-kn-motion="essential"` to it.
+
 ## [0.6.0] - 2026-12-27
 
 ### Added

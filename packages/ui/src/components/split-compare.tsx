@@ -46,6 +46,7 @@ export function SplitCompare({ left, right, leftLabel, rightLabel, syncScroll = 
       {pane(a, b, leftLabel, left)}
       <div
         role="separator"
+        aria-label="Resize panes"
         aria-orientation="vertical"
         aria-valuenow={Math.round(split)}
         aria-valuemin={15}

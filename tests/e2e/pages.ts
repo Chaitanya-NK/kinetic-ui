@@ -9,7 +9,7 @@ export const components = index.items.filter((e) => e.type !== "registry:block" 
 export const blocks = index.items.filter((e) => e.type === "registry:block").map((e) => e.name);
 export const templates = index.items.filter((e) => e.type === "registry:item").map((e) => e.name);
 export const docsPages = ["/", "/docs", "/docs/ai", "/docs/updating", "/docs/emotion", "/docs/figma", "/docs/iconify",
-  "/docs/i18n", "/components", "/blocks", "/templates", "/themes", "/icons"];
+  "/docs/i18n", "/docs/accessibility", "/components", "/blocks", "/templates", "/themes", "/icons"];
 
 /**
  * Make a page render the same way every run: a fixed date, repeatable Math.random,

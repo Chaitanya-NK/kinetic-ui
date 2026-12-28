@@ -34,6 +34,8 @@ export default defineConfig({
     { name: "visual", testMatch: /visual\.spec\.ts/ },
     // With reduced motion on, nothing keeps moving after a demo loads.
     { name: "motion", testMatch: /motion\.spec\.ts/ },
+    // Writes the per-component accessibility report for /docs/accessibility (npm run audit:a11y).
+    { name: "audit", testMatch: /audit\.spec\.ts/ },
     // Keyboard, focus and state tests against the fixtures at /harness/<name>.
     { name: "behaviour", testDir: "tests/behaviour", testMatch: /\.spec\.ts/ },
   ],

@@ -1,4 +1,4 @@
-# Kinetic UI components (v0.6.0)
+# Kinetic UI components (v0.7.0)
 
 247 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
