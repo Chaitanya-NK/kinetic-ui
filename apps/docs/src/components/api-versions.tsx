@@ -24,7 +24,7 @@ function PropsTable({ comp, compare }: { comp: ApiComp; compare?: ApiComp }) {
           const now = compare ? latest.get(p.name) : p;
           const note = !now ? "removed later" : now.type !== p.type || now.default !== p.default || now.required !== p.required ? "changed later" : null;
           return (
-            <div key={p.name} className={`grid gap-1.5 px-4 py-3 text-sm md:gap-4 ${grid}`}>
+            <div key={p.name} id={`prop-${comp.name}-${p.name}`} className={`grid scroll-mt-24 gap-1.5 px-4 py-3 text-sm transition-colors target:bg-accent-soft/40 md:gap-4 ${grid}`}>
               <div className="flex flex-wrap items-start gap-1.5">
                 <code data-prop={p.name} className="font-mono text-[13px] text-accent">{p.name}</code>
                 {p.required ? <span className="rounded bg-warning-soft px-1 font-mono text-[10px] text-warning">required</span> : null}

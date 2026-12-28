@@ -7,10 +7,13 @@ import { usePathname, useRouter } from "next/navigation";
 import type { ThemeAccent } from "@kineticui/core/theme";
 import { cn } from "@kineticui/core";
 import { Button, CommandPalette, DropdownMenu, DropdownMenuContent, DropdownMenuLabel, DropdownMenuRadioGroup, DropdownMenuRadioItem, DropdownMenuSeparator, DropdownMenuTrigger, Kbd, MobileMenu, useThemeRipple } from "@kineticui/ui";
-import { BoltIcon, CodeIcon, GridIcon, LayersIcon, HomeIcon, MoonIcon, SearchIcon, SunIcon } from "@kineticui/icons";
+import { BoltIcon, CodeIcon, GridIcon, LayersIcon, HomeIcon, MoonIcon, SearchIcon, SparkleIcon, SunIcon } from "@kineticui/icons";
 import { useState } from "react";
 import { Logo } from "./logo";
 import { blocks, entries, site } from "@/lib/site";
+import { recipes } from "@/recipes";
+import { search } from "@/lib/search";
+import type { SearchRow } from "@/app/search-index.json/route";
 
 const nav = [
   { href: "/docs", label: "Docs" },
@@ -63,6 +66,15 @@ export function SiteHeader() {
     { id: "accessibility", label: "Accessibility report", group: "Pages", keywords: ["a11y", "axe", "keyboard", "wcag", "screen reader", "reduced motion"], icon: <BoltIcon />, onSelect: () => router.push("/docs/accessibility") },
     { id: "recipes", label: "Recipes", group: "Pages", keywords: ["patterns", "examples", "form", "settings", "sign in", "upload", "wizard"], icon: <BoltIcon />, onSelect: () => router.push("/docs/recipes") },
     { id: "migrate", label: "Migrate from shadcn/ui, MUI or Mantine", group: "Pages", keywords: ["migration", "shadcn", "mui", "material", "mantine", "switch"], icon: <BoltIcon />, onSelect: () => router.push("/docs/migrate") },
+    { id: "create-app", label: "Create an app (npm create)", group: "Pages", keywords: ["starter", "next", "vite", "scaffold", "new project"], icon: <BoltIcon />, onSelect: () => router.push("/docs/create-app") },
+    ...recipes.map((r) => ({
+      id: `recipe-${r.slug}`,
+      label: r.title,
+      group: "Recipes",
+      keywords: ["recipe", "example", ...r.uses],
+      icon: <BoltIcon />,
+      onSelect: () => router.push(`/docs/recipes/${r.slug}`),
+    })),
     ...blocks.map((e) => ({
       id: `block-${e.name}`,
       label: e.title,
@@ -79,6 +91,31 @@ export function SiteHeader() {
       onSelect: () => setModeFrom(resolvedMode === "dark" ? "light" : "dark"),
     },
   ];
+
+  // Typing searches everything, including every prop and icon from /search-index.json (loaded on first open).
+  const [query, setQuery] = useState("");
+  const [index, setIndex] = useState<SearchRow[] | null>(null);
+  React.useEffect(() => {
+    if (!open || index) return;
+    fetch("/search-index.json").then((r) => r.json()).then(setIndex, () => setIndex([]));
+  }, [open, index]);
+  const extra = React.useMemo(
+    () =>
+      (index ?? []).map(([kind, label, href, description, keywords], i) => ({
+        id: `${kind}-${i}`,
+        label: kind === "prop" ? label.replace(" ", " › ") : label,
+        description: kind === "prop" ? description : `Icon${description ? ` · ${description}` : ""}`,
+        keywords: [keywords],
+        group: kind === "prop" ? "Props" : "Icons",
+        icon: kind === "prop" ? <CodeIcon /> : <SparkleIcon />,
+        onSelect: () => router.push(href),
+      })),
+    [index, router],
+  );
+  const kindOf = (group: string) => group.toLowerCase();
+  const results = query.trim()
+    ? search([...commands, ...extra].map((c) => ({ ...c, kind: kindOf(c.group) })), query, { pages: 5, components: 8, recipes: 4, blocks: 4, props: 8, icons: 6, theme: 1 })
+    : commands;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/80 backdrop-blur-xl">
@@ -108,7 +145,7 @@ export function SiteHeader() {
             className="hidden h-9 items-center gap-6 rounded-[10px] border border-border bg-surface px-3 text-sm text-subtle transition-colors hover:text-muted xl:flex"
           >
             <span className="flex items-center gap-2">
-              <SearchIcon size={14} /> Search components
+              <SearchIcon size={14} /> Search
             </span>
             <Kbd>⌘K</Kbd>
           </button>
@@ -155,7 +192,17 @@ export function SiteHeader() {
           />
         </div>
       </div>
-      <CommandPalette items={commands} open={open} onOpenChange={setOpen} placeholder="Search components, pages, actions…" />
+      <CommandPalette
+        items={results}
+        filter={false}
+        onQueryChange={setQuery}
+        open={open}
+        onOpenChange={(v) => {
+          setOpen(v);
+          if (!v) setQuery("");
+        }}
+        placeholder="Search components, props, icons, recipes…"
+      />
     </header>
   );
 }

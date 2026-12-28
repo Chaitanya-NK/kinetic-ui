@@ -248,6 +248,8 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `placeholder?`: `string`
 - `hotkey?`: `boolean` = true. Open with ⌘K / Ctrl+K. Default true.
 - `emptyText?`: `string`
+- `onQueryChange?`: `((query: string) => void)`. Called as the user types. Use with `filter={false}` to search yourself (a large index, or a server).
+- `filter?`: `boolean` = true. Built-in fuzzy filtering of `items`. Turn off when you pass already-filtered results. Default true.
 
 ## progress
 

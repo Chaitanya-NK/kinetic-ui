@@ -23,6 +23,15 @@ export function IconGallery() {
   const [limit, setLimit] = React.useState(PAGE);
   const sentinel = React.useRef<HTMLDivElement>(null);
 
+  // /icons?q=arrow filters; /icons?icon=arrow-right (from site search) selects that icon.
+  React.useEffect(() => {
+    const params = new URLSearchParams(window.location.search);
+    const icon = params.get("icon");
+    const query = params.get("q") ?? icon;
+    if (query) setQ(query);
+    if (icon && (iconNames as readonly string[]).includes(icon)) setSelected(icon as IconName);
+  }, []);
+
   const terms = q.toLowerCase().trim().split(/\s+/).filter(Boolean);
   const shown = React.useMemo(
     () =>
