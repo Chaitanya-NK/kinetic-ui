@@ -40,8 +40,8 @@
   },
   "peerDependencies": {
     "@emotion/react": ">=11",
-    "react": ">=18",
-    "motion": ">=12"
+    "motion": "^15.0.3",
+    "react": ">=18"
   },
   "devDependencies": {
     "@emotion/react": "^11.14.0",

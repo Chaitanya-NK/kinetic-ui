@@ -25,7 +25,7 @@
   },
   "dependencies": {
     "@kineticui/core": "^0.8.0",
-    "motion": "^12.23.0"
+    "motion": "^15.0.3"
   },
   "peerDependencies": {
     "react": ">=18",

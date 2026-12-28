@@ -28,7 +28,7 @@
     "@kineticui/icons": "^0.8.0",
     "@kineticui/motion": "^0.8.0",
     "@kineticui/ui": "^0.8.0",
-    "motion": "^12.23.0",
+    "motion": "^15.0.3",
     "radix-ui": "^1.4.3"
   },
   "peerDependencies": {
