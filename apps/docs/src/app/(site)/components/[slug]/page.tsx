@@ -8,6 +8,8 @@ import { categories, entries, registryUrl, site } from "@/lib/site";
 import { InstallTabs, Preview } from "@/components/component-view";
 import { ComponentsSidebar } from "@/components/components-sidebar";
 import { Accessibility, ApiReference, Related } from "@/components/api-reference";
+import { Playground } from "@/components/playground";
+import propsData from "@/generated/props.json";
 
 export function generateStaticParams() {
   return fullEntries.map((e) => ({ slug: e.name }));
@@ -29,6 +31,9 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
   const next = fullEntries[index + 1];
   const category = categories.find((c) => c.id === entry.categories[0]);
   const code = entry.files[0]?.content ?? "";
+  // The file's main component: the one named like the page, else the first with props.
+  const comps = (propsData as Record<string, { name: string; props: { name: string; type: string; required: boolean; default: string | null; description: string }[] }[]>)[slug] ?? [];
+  const main = comps.find((c) => c.name.toLowerCase() === slug.replace(/-/g, "")) ?? comps.find((c) => c.props.length) ?? comps[0];
   const related = entries.filter((e) => e.categories[0] === entry.categories[0] && e.name !== slug).slice(0, 4);
 
   return (
@@ -50,6 +55,8 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
         </div>
 
         <Preview slug={slug} code={code} />
+
+        {main ? <Playground slug={slug} component={main.name} comps={comps} /> : null}
 
         <section className="flex flex-col gap-4">
           <h2 className="font-display text-2xl font-semibold tracking-tight">Installation</h2>

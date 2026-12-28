@@ -73,7 +73,8 @@ export function Select({
     <SelectPrimitive.Root dir={dir} value={value} defaultValue={defaultValue} onValueChange={onValueChange} disabled={disabled} name={name}>
       <SelectPrimitive.Trigger
         id={id}
-        aria-label={rest["aria-label"]}
+        // A combobox takes no name from its text: fall back to the placeholder when there is no label.
+        aria-label={rest["aria-label"] ?? (id ? undefined : typeof placeholder === "string" ? placeholder : undefined)}
         aria-invalid={invalid || undefined}
         className={cn(
           "group flex w-full items-center justify-between gap-2 border text-start text-foreground outline-none transition-[border-color,box-shadow,background-color]",

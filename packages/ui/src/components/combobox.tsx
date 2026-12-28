@@ -70,7 +70,7 @@ export function Combobox(props: ComboboxProps) {
       <PopoverPrimitive.Trigger
         disabled={disabled}
         role="combobox"
-        aria-label={props["aria-label"]}
+        aria-label={props["aria-label"] ?? placeholder}
         className={cn(
           "flex min-h-11 w-full items-center gap-2 rounded-xl border border-border bg-background px-2 py-1.5 text-start text-sm outline-none transition-[border-color,box-shadow]",
           "focus-visible:border-accent focus-visible:shadow-[0_0_0_4px_var(--kn-ring)] data-[state=open]:border-accent disabled:opacity-50",
