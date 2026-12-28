@@ -104,7 +104,9 @@ test.describe("DropdownMenu", () => {
     const menu = page.getByRole("menu");
     await expect(menu).toBeVisible();
     await expect(page.getByRole("menuitem", { name: "Edit" })).toBeFocused();
+    // Wait for each move: Radix moves focus a tick after the key.
     await page.keyboard.press("ArrowDown");
+    await expect(page.getByRole("menuitem", { name: "Duplicate" })).toBeFocused();
     await page.keyboard.press("ArrowDown");
     await expect(page.getByRole("menuitem", { name: "Delete" })).toBeFocused();
     await page.keyboard.press("Enter");
