@@ -1,7 +1,7 @@
 "use client";
 
 import * as React from "react";
-import { motion } from "motion/react";
+import { motion, useReducedMotion } from "motion/react";
 import { cn } from "@kineticui/core";
 import { ChartTooltip, chartPalette, defaultFormat, useChartSize, type ChartTip } from "./charts";
 
@@ -34,6 +34,8 @@ const nice = (min: number, max: number) => {
 /** Scatter and bubble chart with trend lines and a crosshair. Groups fade in point by point. */
 export function ScatterChart({ groups, height = 300, xLabel, yLabel, formatX = defaultFormat, formatY = defaultFormat, trend = false, radius = [4, 22], showLegend = true, className }: ScatterChartProps) {
   const [ref, w] = useChartSize<HTMLDivElement>();
+  // Motion's reduced-motion setting skips transforms, not pathLength or opacity, so the trend line checks itself.
+  const reduce = useReducedMotion();
   const [tip, setTip] = React.useState<ChartTip>(null);
   const [hover, setHover] = React.useState<{ x: number; y: number } | null>(null);
   const all = groups.flatMap((g) => g.points);
@@ -82,7 +84,7 @@ export function ScatterChart({ groups, height = 300, xLabel, yLabel, formatX = d
             const n = g.points.length, sx = g.points.reduce((a, p) => a + p.x, 0), sy = g.points.reduce((a, p) => a + p.y, 0);
             const sxy = g.points.reduce((a, p) => a + p.x * p.y, 0), sxx = g.points.reduce((a, p) => a + p.x * p.x, 0);
             const m = (n * sxy - sx * sy) / (n * sxx - sx * sx || 1), b = (sy - m * sx) / n;
-            line = <motion.line x1={X(xs.lo)} y1={Y(m * xs.lo + b)} x2={X(xs.hi)} y2={Y(m * xs.hi + b)} stroke={col} strokeWidth={1.5} strokeDasharray="6 5" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.8 }} transition={{ duration: 1, delay: 0.4 }} />;
+            line = <motion.line x1={X(xs.lo)} y1={Y(m * xs.lo + b)} x2={X(xs.hi)} y2={Y(m * xs.hi + b)} stroke={col} strokeWidth={1.5} strokeDasharray="6 5" initial={{ pathLength: 0, opacity: 0 }} animate={{ pathLength: 1, opacity: 0.8 }} transition={reduce ? { duration: 0 } : { duration: 1, delay: 0.4 }} />;
           }
           return (
             <g key={g.key}>
