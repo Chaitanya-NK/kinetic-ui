@@ -13,6 +13,7 @@ export function ComponentsSidebar({ active }: { active?: string }) {
           <Link href="/docs#frameworks" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Frameworks</Link>
           <Link href="/docs#theming" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Theming</Link>
           <Link href="/docs/updating" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Updating components</Link>
+          <Link href="/docs/migrate" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Migration guides</Link>
           <Link href="/docs/i18n" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Languages &amp; RTL</Link>
           <Link href="/docs/accessibility" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Accessibility</Link>
           <Link href="/docs/emotion" className="rounded-lg px-3 py-1.5 text-muted hover:text-foreground">Emotion theming</Link>

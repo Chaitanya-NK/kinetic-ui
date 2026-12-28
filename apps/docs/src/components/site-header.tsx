@@ -61,6 +61,7 @@ export function SiteHeader() {
     { id: "iconify", label: "Every icon & brand logo", group: "Pages", keywords: ["iconify", "brands", "logos", "tabler", "lucide"], icon: <BoltIcon />, onSelect: () => router.push("/docs/iconify") },
     { id: "i18n", label: "Languages & right to left", group: "Pages", keywords: ["i18n", "locale", "rtl", "arabic", "translation", "language"], icon: <BoltIcon />, onSelect: () => router.push("/docs/i18n") },
     { id: "accessibility", label: "Accessibility report", group: "Pages", keywords: ["a11y", "axe", "keyboard", "wcag", "screen reader", "reduced motion"], icon: <BoltIcon />, onSelect: () => router.push("/docs/accessibility") },
+    { id: "migrate", label: "Migrate from shadcn/ui, MUI or Mantine", group: "Pages", keywords: ["migration", "shadcn", "mui", "material", "mantine", "switch"], icon: <BoltIcon />, onSelect: () => router.push("/docs/migrate") },
     ...blocks.map((e) => ({
       id: `block-${e.name}`,
       label: e.title,
