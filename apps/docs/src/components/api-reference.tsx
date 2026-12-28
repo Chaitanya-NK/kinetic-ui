@@ -2,6 +2,8 @@ import Link from "next/link";
 import propsData from "@/generated/props.json";
 import { a11y } from "@/lib/a11y";
 import { thumb } from "@/lib/thumbs";
+import { apiHistory } from "@/lib/api-history";
+import { ApiVersions } from "./api-versions";
 
 type Prop = { name: string; type: string; required: boolean; default: string | null; description: string };
 type Comp = { name: string; props: Prop[]; extends: string[] };
@@ -17,49 +19,8 @@ const nativeLabel = (ext: string[]) => {
 export function ApiReference({ slug }: { slug: string }) {
   const comps = (allProps[slug] ?? []).filter((c) => c.props.length || c.extends.length);
   if (!comps.length) return null;
-  return (
-    <section id="api" className="flex scroll-mt-24 flex-col gap-6">
-      <h2 className="font-display text-2xl font-semibold tracking-tight">API reference</h2>
-      {comps.map((c) => {
-        const native = nativeLabel(c.extends);
-        return (
-          <div key={c.name} className="flex flex-col gap-3">
-            <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
-              <code className="font-mono text-base font-semibold text-foreground">{`<${c.name} />`}</code>
-              {native ? <span className="text-xs text-subtle">Also accepts every native {native} attribute.</span> : null}
-            </div>
-            {c.props.length ? (
-              <div className="overflow-hidden rounded-2xl border border-border">
-                <div className="hidden grid-cols-[minmax(140px,0.9fr)_minmax(0,1.4fr)_minmax(90px,0.6fr)] gap-4 border-b border-border bg-surface px-4 py-2.5 text-xs font-medium text-subtle md:grid">
-                  <span>Prop</span>
-                  <span>Type</span>
-                  <span>Default</span>
-                </div>
-                <div className="divide-y divide-border">
-                  {c.props.map((p) => (
-                    <div key={p.name} className="grid gap-1.5 px-4 py-3 text-sm md:grid-cols-[minmax(140px,0.9fr)_minmax(0,1.4fr)_minmax(90px,0.6fr)] md:gap-4">
-                      <div className="flex items-start gap-1.5">
-                        <code className="font-mono text-[13px] text-accent">{p.name}</code>
-                        {p.required ? <span className="rounded bg-warning-soft px-1 font-mono text-[10px] text-warning">required</span> : null}
-                      </div>
-                      <div className="flex min-w-0 flex-col gap-1">
-                        <code className="break-words font-mono text-[12px] leading-5 text-muted">{p.type}</code>
-                        {p.description ? <span className="text-[13px] leading-relaxed text-subtle">{p.description}</span> : null}
-                      </div>
-                      <div className="font-mono text-[12px] text-muted">
-                        <span className="mr-1 text-subtle md:hidden">Default:</span>
-                        {p.default ?? <span className="text-subtle">—</span>}
-                      </div>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            ) : null}
-          </div>
-        );
-      })}
-    </section>
-  );
+  const { snapshots, changes } = apiHistory(slug, comps.map((c) => ({ name: c.name, props: c.props, native: nativeLabel(c.extends) })));
+  return <ApiVersions snapshots={snapshots} changes={changes} />;
 }
 
 export function Accessibility({ slug }: { slug: string }) {

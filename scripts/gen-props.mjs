@@ -1,12 +1,14 @@
 // Generates apps/docs/src/generated/props.json: the props of every exported component, read from the TypeScript source
 // (type, required, default from the destructuring, and the JSDoc comment). Runs after the packages are built.
-import { mkdirSync, readdirSync, writeFileSync } from "node:fs";
+import { existsSync, mkdirSync, readdirSync, writeFileSync } from "node:fs";
 import { basename, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import ts from "typescript";
 
 const root = fileURLToPath(new URL("..", import.meta.url));
-const dirs = [`${root}packages/ui/src/components`, `${root}packages/motion/src`];
+// PROPS_SRC / PROPS_OUT let scripts/gen-api-archive.mjs run this over an older release's source.
+const src = process.env.PROPS_SRC ? `${process.env.PROPS_SRC.replace(/\/$/, "")}/` : root;
+const dirs = [`${src}packages/ui/src/components`, `${src}packages/motion/src`].filter((d) => existsSync(d));
 const files = dirs.flatMap((d) => readdirSync(d).filter((f) => f.endsWith(".tsx")).map((f) => `${d}/${f}`));
 
 const program = ts.createProgram(files, {
@@ -98,7 +100,7 @@ for (const file of files) {
   if (comps.length) out[slug] = comps;
 }
 
-const target = `${root}apps/docs/src/generated/props.json`;
+const target = process.env.PROPS_OUT ?? `${root}apps/docs/src/generated/props.json`;
 mkdirSync(dirname(target), { recursive: true });
 writeFileSync(target, JSON.stringify(out));
-console.log(`✓ Props: ${Object.values(out).reduce((a, c) => a + c.length, 0)} components in ${Object.keys(out).length} files → apps/docs/src/generated/props.json`);
+console.log(`✓ Props: ${Object.values(out).reduce((a, c) => a + c.length, 0)} components in ${Object.keys(out).length} files → ${target.replace(root, "")}`);

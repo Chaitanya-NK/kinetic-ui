@@ -36,7 +36,8 @@
     "check:rtl": "node scripts/check-rtl.mjs",
     "check:icons": "node scripts/check-icon-originality.mjs",
     "icons": "python3 scripts/icons/build.py",
-    "brands": "node scripts/icons/build-brands.mjs"
+    "brands": "node scripts/icons/build-brands.mjs",
+    "archive:api": "node scripts/gen-api-archive.mjs"
   },
   "devDependencies": {
     "@axe-core/playwright": "^4.14.0",
