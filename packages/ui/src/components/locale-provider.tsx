@@ -44,6 +44,8 @@ export const defaultMessages = {
   clear: "Clear",
   clearSearch: "Clear search",
   close: "Close",
+  sidebar: "Sidebar",
+  toggleSidebar: "Toggle sidebar",
   dismiss: "Dismiss",
   notifications: "Notifications",
   loading: "Loading",

@@ -121,6 +121,7 @@ import { playfulDemos } from "./playful";
 import { appsDemos } from "./apps";
 import { essentialDemos } from "./essentials";
 import { i18nDemos } from "./i18n";
+import { CompatExample } from "@/compat/live";
 
 const team = [
   { alt: "Maya Kapoor", color: "#7C8CFF" },
@@ -619,4 +620,6 @@ export const demos: Record<string, () => React.ReactNode> = {
       ))}
     </Stack>
   ),
+  command: () => <CompatExample bare file="command" />,
+  "input-group": () => <CompatExample bare file="input-group" />,
 };

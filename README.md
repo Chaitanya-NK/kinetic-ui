@@ -15,7 +15,7 @@ Start a new app with `npm create @kineticui/app my-app`, or add Kinetic UI to an
 | You get | Import and go, updates via `npm update` | The source file in your repo, yours to edit |
 | Best for | App teams who want things to just work | Designers and devs who customise everything |
 
-Both channels are built from the same files in `packages/`, so they never drift apart. The registry is also **shadcn-compatible**.
+Both channels are built from the same files in `packages/`, so they never drift apart. The registry is also **shadcn-compatible**, and Select, Field, Tooltip, Sidebar, AlertDialog, Sheet, Command and InputGroup take shadcn/ui's composable parts with the same names, so code written for shadcn/ui moves over with an import change ([guide](https://kinetic-ui.chaitanya-nk.com/docs/migrate/shadcn)).
 
 ## Packages
 

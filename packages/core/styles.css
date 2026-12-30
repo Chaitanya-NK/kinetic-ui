@@ -297,6 +297,28 @@
 }
 /* @end theme presets */
 
+/*
+ * Density. Medium controls (Button, Input, Select) read --kn-control-h. data-kn-density="compact"
+ * on <html> (ThemeProvider density="compact") or on any element makes that part dense.
+ */
+:root {
+  --kn-control-h: 2.75rem;
+}
+[data-kn-density="compact"] {
+  --kn-control-h: 2.25rem;
+}
+[data-kn-density="compact"] :is([role="menuitem"], [role="menuitemcheckbox"], [role="menuitemradio"], [role="option"]) {
+  padding-block: 0.3125rem;
+}
+[data-kn-density="compact"] [role="tab"] {
+  height: auto;
+  min-height: 1.75rem;
+  padding-block: 0.25rem;
+}
+[data-kn-density="compact"] :is(td, th) {
+  padding-block: 0.4375rem;
+}
+
 @theme inline {
   --color-code: var(--kn-code-bg);
   --color-code-foreground: var(--kn-code-foreground);

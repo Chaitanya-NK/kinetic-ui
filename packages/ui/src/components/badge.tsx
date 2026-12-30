@@ -15,6 +15,10 @@ export const badgeVariants = cva(
         warning: "bg-warning-soft text-warning",
         danger: "bg-danger-soft text-danger",
         info: "bg-info-soft text-info",
+        /* shadcn/ui's names. */
+        default: "bg-accent text-accent-foreground font-semibold",
+        secondary: "bg-surface-overlay text-foreground border border-border",
+        destructive: "bg-danger-soft text-danger",
       },
       size: {
         sm: "px-2 py-0.5 text-[10px]",

@@ -10,6 +10,10 @@ import { ComponentsSidebar } from "@/components/components-sidebar";
 import { Accessibility, ApiReference, Related } from "@/components/api-reference";
 import { Playground } from "@/components/playground";
 import propsData from "@/generated/props.json";
+import { readFileSync } from "node:fs";
+import path from "node:path";
+import { compat } from "@/compat";
+import { CompatExample } from "@/compat/live";
 
 export function generateStaticParams() {
   return fullEntries.map((e) => ({ slug: e.name }));
@@ -76,6 +80,20 @@ export default async function ComponentPage({ params }: { params: Promise<{ slug
             </p>
           ) : null}
         </section>
+
+        {compat[slug] ? (
+          <section id="from-shadcn" className="flex scroll-mt-24 flex-col gap-4">
+            <h2 className="font-display text-2xl font-semibold tracking-tight">Coming from shadcn/ui</h2>
+            <p className="max-w-3xl text-sm leading-relaxed text-muted">{compat[slug]!.note.split("`").map((t, i) => (i % 2 ? <code key={i} className="font-mono text-foreground">{t}</code> : t))}</p>
+            <div className="flex flex-wrap gap-1.5">
+              {compat[slug]!.parts.map((p) => (
+                <code key={p} className="rounded-md border border-border px-2 py-0.5 font-mono text-xs text-foreground">{p}</code>
+              ))}
+            </div>
+            <CompatExample file={compat[slug]!.file} />
+            <CodeBlock files={{ name: `${compat[slug]!.file}.tsx`, code: readFileSync(path.join(process.cwd(), "src/compat", `${compat[slug]!.file}.tsx`), "utf8") }} maxHeight={520} />
+          </section>
+        ) : null}
 
         {usage[slug] ? (
           <section className="flex flex-col gap-4">

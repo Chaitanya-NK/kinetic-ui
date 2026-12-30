@@ -7,7 +7,7 @@ import { cn } from "@kineticui/core";
 import { SearchIcon } from "@kineticui/icons";
 import { useLocale } from "./locale-provider";
 
-export type CommandItem = {
+export type CommandPaletteItem = {
   id: string;
   label: string;
   group?: string;
@@ -20,7 +20,7 @@ export type CommandItem = {
 };
 
 export type CommandPaletteProps = {
-  items: CommandItem[];
+  items: CommandPaletteItem[];
   open?: boolean;
   onOpenChange?: (open: boolean) => void;
   placeholder?: string;
@@ -73,7 +73,7 @@ export function CommandPalette({
   }, [hotkey, open, setOpen]);
 
   const groups = React.useMemo(() => {
-    const map = new Map<string, CommandItem[]>();
+    const map = new Map<string, CommandPaletteItem[]>();
     for (const it of items) {
       const g = it.group ?? "Actions";
       map.set(g, [...(map.get(g) ?? []), it]);

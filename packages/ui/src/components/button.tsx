@@ -12,6 +12,10 @@ export const buttonVariants = cva(
     variants: {
       variant: {
         primary: "bg-accent text-accent-foreground font-semibold hover:brightness-105",
+        /** shadcn/ui's name for primary. */
+        default: "bg-accent text-accent-foreground font-semibold hover:brightness-105",
+        /** A grey surface with foreground text: what shadcn/ui calls secondary. */
+        neutral: "bg-surface-overlay text-foreground hover:bg-border",
         secondary: "bg-foreground text-background font-semibold hover:opacity-90",
         outline: "border border-border-strong bg-transparent text-foreground hover:bg-surface-raised",
         ghost: "bg-transparent text-muted hover:bg-surface-raised hover:text-foreground",
@@ -21,10 +25,14 @@ export const buttonVariants = cva(
       },
       size: {
         sm: "h-8 rounded-[9px] px-3 text-xs",
-        md: "h-11 rounded-xl px-5 text-sm",
+        md: "h-[var(--kn-control-h,2.75rem)] rounded-xl px-5 text-sm",
+        /** shadcn/ui's name for md. Follows the density: 44px, or 36px when compact. */
+        default: "h-[var(--kn-control-h,2.75rem)] rounded-xl px-5 text-sm",
         lg: "h-14 rounded-2xl px-7 text-base",
-        icon: "size-11 rounded-xl",
+        icon: "size-[var(--kn-control-h,2.75rem)] rounded-xl",
         "icon-sm": "size-8 rounded-[9px]",
+        "icon-xs": "size-6 rounded-md [&_svg]:size-3.5",
+        "icon-lg": "size-14 rounded-2xl",
       },
     },
     defaultVariants: { variant: "primary", size: "md" },

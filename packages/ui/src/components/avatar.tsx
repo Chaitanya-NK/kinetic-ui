@@ -3,7 +3,7 @@
 import { Avatar as AvatarPrimitive } from "radix-ui";
 import { cn, contrast } from "@kineticui/core";
 
-const sizes = { sm: "size-8 text-[11px]", md: "size-11 text-sm", lg: "size-14 text-base", xl: "size-20 text-xl" };
+const sizes = { xs: "size-6 text-[10px]", sm: "size-8 text-[11px]", md: "size-11 text-sm", lg: "size-14 text-base", xl: "size-20 text-xl" };
 const statusColors = { online: "bg-success", away: "bg-warning", busy: "bg-danger", offline: "bg-subtle" };
 
 export type AvatarProps = {

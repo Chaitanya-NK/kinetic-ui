@@ -1,6 +1,6 @@
 {
   "name": "@kineticui/icons",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Kinetic UI icons: 2,000+ original 24px stroke icons as tree-shakable React components, plus Iconify icons and brand logos.",
   "license": "MIT",
   "type": "module",

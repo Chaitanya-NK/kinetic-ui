@@ -61,6 +61,43 @@ import {
   TreeView,
   toast,
 } from "@kineticui/ui";
+import {
+  AlertDialog,
+  AlertDialogAction,
+  AlertDialogCancel,
+  AlertDialogContent,
+  AlertDialogDescription,
+  AlertDialogFooter,
+  AlertDialogHeader,
+  AlertDialogTitle,
+  AlertDialogTrigger,
+  Command,
+  CommandEmpty,
+  CommandGroup,
+  CommandInput,
+  CommandItem,
+  CommandList,
+  Field,
+  FieldDescription,
+  FieldError,
+  FieldLabel,
+  SelectContent,
+  SelectItem,
+  SelectTrigger,
+  SelectValue,
+  Sidebar,
+  SidebarContent,
+  SidebarInset,
+  SidebarMenu,
+  SidebarMenuButton,
+  SidebarMenuItem,
+  SidebarProvider,
+  SidebarTrigger,
+  TooltipContent,
+  TooltipProvider,
+  TooltipTrigger,
+  useSidebar,
+} from "@kineticui/ui";
 import { ar, de, en, hi, ja, type KineticMessages } from "@kineticui/ui/locales";
 import type { HarnessName } from "./names";
 
@@ -487,6 +524,130 @@ const fixtures: Record<HarnessName, () => React.ReactNode> = {
           ))}
         </Carousel>
         <Out v="" />
+      </>
+    );
+  },
+  "select-parts"() {
+    const [v, set] = useLog("");
+    return (
+      <>
+        <Select value={v} onValueChange={set}>
+          <SelectTrigger aria-label="Fruit" className="w-48">
+            <SelectValue placeholder="Pick a fruit" />
+          </SelectTrigger>
+          <SelectContent>
+            {fruit.map((f) => (
+              <SelectItem key={f.value} value={f.value}>
+                {f.label}
+              </SelectItem>
+            ))}
+          </SelectContent>
+        </Select>
+        <Out v={v} />
+      </>
+    );
+  },
+  "tooltip-parts"() {
+    return (
+      <TooltipProvider delayDuration={0}>
+        <Tooltip>
+          <TooltipTrigger asChild>
+            <Button variant="outline">Save</Button>
+          </TooltipTrigger>
+          <TooltipContent>Save changes</TooltipContent>
+        </Tooltip>
+      </TooltipProvider>
+    );
+  },
+  "sidebar-parts"() {
+    function State() {
+      const { state, openMobile } = useSidebar();
+      return <Out v={`${state}${openMobile ? " mobile-open" : ""}`} />;
+    }
+    return (
+      <SidebarProvider>
+        <Sidebar collapsible="icon">
+          <SidebarContent>
+            <SidebarMenu>
+              <SidebarMenuItem>
+                <SidebarMenuButton tooltip="Inbox">
+                  <span aria-hidden>I</span>
+                  <span>Inbox</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+              <SidebarMenuItem>
+                <SidebarMenuButton tooltip="Reports">
+                  <span aria-hidden>R</span>
+                  <span>Reports</span>
+                </SidebarMenuButton>
+              </SidebarMenuItem>
+            </SidebarMenu>
+          </SidebarContent>
+        </Sidebar>
+        <SidebarInset>
+          <SidebarTrigger />
+          <State />
+        </SidebarInset>
+      </SidebarProvider>
+    );
+  },
+  "field-parts"() {
+    const [email, setEmail] = useLog("maya@");
+    const invalid = !/^[^@\s]+@[^@\s]+\.[^@\s]+$/.test(email);
+    return (
+      <Field data-invalid={invalid || undefined} className="max-w-sm">
+        <FieldLabel htmlFor="f-email">Email</FieldLabel>
+        <Input id="f-email" value={email} aria-invalid={invalid} onChange={(e) => setEmail(e.target.value)} />
+        <FieldDescription>We only use it for receipts.</FieldDescription>
+        <FieldError errors={invalid ? [{ message: "Enter a valid email" }, { message: "Enter a valid email" }] : []} />
+      </Field>
+    );
+  },
+  "alert-dialog-parts"() {
+    const [v, set] = useLog("");
+    return (
+      <>
+        <AlertDialog>
+          <AlertDialogTrigger asChild>
+            <Button variant="destructive">Delete</Button>
+          </AlertDialogTrigger>
+          <AlertDialogContent>
+            <AlertDialogHeader>
+              <AlertDialogTitle>Delete project?</AlertDialogTitle>
+              <AlertDialogDescription>This can't be undone.</AlertDialogDescription>
+            </AlertDialogHeader>
+            <AlertDialogFooter>
+              <AlertDialogCancel onClick={() => set("cancelled")}>Cancel</AlertDialogCancel>
+              <AlertDialogAction asChild>
+                <Button variant="destructive" onClick={() => set("deleted")}>
+                  Delete project
+                </Button>
+              </AlertDialogAction>
+            </AlertDialogFooter>
+          </AlertDialogContent>
+        </AlertDialog>
+        <Out v={v} />
+      </>
+    );
+  },
+  "command-parts"() {
+    const [v, set] = useLog("");
+    return (
+      <>
+        <Command className="max-w-sm rounded-xl border border-border">
+          <CommandInput placeholder="Search fruit" />
+          <CommandList>
+            <CommandEmpty />
+            <CommandGroup heading="Fruit">
+              {fruit.map((f) => (
+                <CommandItem key={f.value} value={f.label} onSelect={() => set(f.value)}>
+                  {f.label}
+                </CommandItem>
+              ))}
+            </CommandGroup>
+          </CommandList>
+        </Command>
+        <Out v={v} />
       </>
     );
   },

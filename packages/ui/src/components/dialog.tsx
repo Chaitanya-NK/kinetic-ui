@@ -87,9 +87,11 @@ export const SheetContent = React.forwardRef<
   React.ElementRef<typeof DialogPrimitive.Content>,
   React.ComponentPropsWithoutRef<typeof DialogPrimitive.Content> & {
     /** start and end follow the reading direction (end is the right edge in LTR, the left in RTL); left and right are fixed. */
-    side?: "end" | "start" | "right" | "left" | "bottom";
+    side?: "end" | "start" | "right" | "left" | "top" | "bottom";
+    /** The × in the corner. Turn it off when the sheet has its own close control. */
+    showCloseButton?: boolean;
   }
->(({ className, children, side = "end", ...props }, ref) => {
+>(({ className, children, side = "end", showCloseButton = true, ...props }, ref) => {
   // Portalled content sits outside any dir="rtl" wrapper: carry the direction across.
   const dir = useDirectionContext();
   const { t } = useLocale();
@@ -106,20 +108,51 @@ export const SheetContent = React.forwardRef<
         side === "right" && "inset-y-0 right-0 w-[min(400px,90vw)] border-l data-[state=open]:animate-[kn-slide-left_0.3s_var(--ease-kn-out)]", // rtl-ok
         side === "left" && "inset-y-0 left-0 w-[min(400px,90vw)] border-r data-[state=open]:animate-[kn-slide-right_0.3s_var(--ease-kn-out)]", // rtl-ok
         side === "bottom" && "inset-x-0 bottom-0 max-h-[90vh] rounded-t-3xl border-t data-[state=open]:animate-[kn-slide-up_0.3s_var(--ease-kn-out)]",
+        side === "top" && "inset-x-0 top-0 max-h-[90vh] rounded-b-3xl border-b data-[state=open]:animate-[kn-fade_0.2s_ease-out]",
         className,
       )}
       {...props}
     >
       {side === "bottom" ? <span aria-hidden className="mx-auto -mt-2 h-1 w-10 rounded-full bg-border-strong" /> : null}
       {children}
-      <DialogPrimitive.Close
-        aria-label={t("close")}
-        className="absolute inset-e-4 top-4 flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-overlay hover:text-foreground"
-      >
-        <XIcon size={15} />
-      </DialogPrimitive.Close>
+      {showCloseButton ? (
+        <DialogPrimitive.Close
+          aria-label={t("close")}
+          className="absolute inset-e-4 top-4 flex size-8 items-center justify-center rounded-lg text-muted hover:bg-surface-overlay hover:text-foreground"
+        >
+          <XIcon size={15} />
+        </DialogPrimitive.Close>
+      ) : null}
     </DialogPrimitive.Content>
   </DialogPrimitive.Portal>
   );
 });
 SheetContent.displayName = "SheetContent";
+
+/* Sheet parts with shadcn/ui's names. */
+
+export const SheetClose = DialogPrimitive.Close;
+
+export function SheetHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div data-slot="sheet-header" className={cn("flex flex-col gap-1.5 pe-10", className)} {...props} />;
+}
+
+export function SheetFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div data-slot="sheet-footer" className={cn("mt-auto flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} {...props} />;
+}
+
+export const SheetTitle = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Title>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Title>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Title ref={ref} data-slot="sheet-title" className={cn("font-display text-lg font-semibold text-foreground", className)} {...props} />
+));
+SheetTitle.displayName = "SheetTitle";
+
+export const SheetDescription = React.forwardRef<
+  React.ElementRef<typeof DialogPrimitive.Description>,
+  React.ComponentPropsWithoutRef<typeof DialogPrimitive.Description>
+>(({ className, ...props }, ref) => (
+  <DialogPrimitive.Description ref={ref} data-slot="sheet-description" className={cn("text-sm text-subtle", className)} {...props} />
+));
+SheetDescription.displayName = "SheetDescription";

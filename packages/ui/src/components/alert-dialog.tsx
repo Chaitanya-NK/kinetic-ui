@@ -5,6 +5,7 @@ import { AlertDialog as AlertPrimitive } from "radix-ui";
 import { useDirectionContext, useLocale } from "./locale-provider";
 import { cn } from "@kineticui/core";
 import { AlertIcon, TrashIcon } from "@kineticui/icons";
+import { buttonVariants } from "./button";
 
 export type ConfirmDialogProps = {
   /** The button that opens the dialog. */
@@ -106,3 +107,76 @@ export function ConfirmDialog({
     </AlertPrimitive.Root>
   );
 }
+
+/* ------------------------------------------------------------------------------------------------
+ * Composable alert dialog, with shadcn/ui's part names, for when ConfirmDialog's layout doesn't fit.
+ * AlertDialogAction and AlertDialogCancel look like Buttons; with asChild they take your own Button.
+ * ----------------------------------------------------------------------------------------------*/
+
+export const AlertDialog = AlertPrimitive.Root;
+export const AlertDialogTrigger = AlertPrimitive.Trigger;
+export const AlertDialogPortal = AlertPrimitive.Portal;
+
+export const AlertDialogOverlay = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof AlertPrimitive.Overlay>>(({ className, ...props }, ref) => (
+  <AlertPrimitive.Overlay
+    ref={ref}
+    data-slot="alert-dialog-overlay"
+    className={cn("fixed inset-0 z-50 bg-black/70 backdrop-blur-[2px] data-[state=open]:animate-[kn-fade_0.2s_ease-out]", className)}
+    {...props}
+  />
+));
+AlertDialogOverlay.displayName = "AlertDialogOverlay";
+
+export const AlertDialogContent = React.forwardRef<HTMLDivElement, React.ComponentProps<typeof AlertPrimitive.Content>>(({ className, dir, ...props }, ref) => {
+  const ctxDir = useDirectionContext();
+  return (
+    <AlertPrimitive.Portal>
+      <AlertDialogOverlay />
+      <AlertPrimitive.Content
+        ref={ref}
+        dir={dir ?? ctxDir}
+        data-slot="alert-dialog-content"
+        className={cn(
+          "fixed left-1/2 top-1/2 z-50 flex w-[calc(100%-2rem)] max-w-md -translate-x-1/2 -translate-y-1/2 flex-col gap-4 rounded-[20px] border border-border-strong bg-surface-raised p-6 text-foreground shadow-overlay data-[state=open]:animate-[kn-dialog-in_0.25s_var(--ease-kn-spring)] focus:outline-none", // rtl-ok: centring
+          className,
+        )}
+        {...props}
+      />
+    </AlertPrimitive.Portal>
+  );
+});
+AlertDialogContent.displayName = "AlertDialogContent";
+
+export function AlertDialogHeader({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div data-slot="alert-dialog-header" className={cn("flex flex-col gap-1.5 text-start", className)} {...props} />;
+}
+
+export function AlertDialogFooter({ className, ...props }: React.HTMLAttributes<HTMLDivElement>) {
+  return <div data-slot="alert-dialog-footer" className={cn("mt-1 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end", className)} {...props} />;
+}
+
+export const AlertDialogTitle = React.forwardRef<HTMLHeadingElement, React.ComponentProps<typeof AlertPrimitive.Title>>(({ className, ...props }, ref) => (
+  <AlertPrimitive.Title ref={ref} data-slot="alert-dialog-title" className={cn("text-lg font-semibold tracking-tight", className)} {...props} />
+));
+AlertDialogTitle.displayName = "AlertDialogTitle";
+
+export const AlertDialogDescription = React.forwardRef<HTMLParagraphElement, React.ComponentProps<typeof AlertPrimitive.Description>>(({ className, ...props }, ref) => (
+  <AlertPrimitive.Description ref={ref} data-slot="alert-dialog-description" className={cn("text-sm leading-relaxed text-muted", className)} {...props} />
+));
+AlertDialogDescription.displayName = "AlertDialogDescription";
+
+export const AlertDialogAction = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof AlertPrimitive.Action>>(({ className, asChild, ...props }, ref) => (
+  <AlertPrimitive.Action ref={ref} asChild={asChild} data-slot="alert-dialog-action" className={asChild ? className : cn(buttonVariants({ size: "sm" }), "h-10 px-4", className)} {...props} />
+));
+AlertDialogAction.displayName = "AlertDialogAction";
+
+export const AlertDialogCancel = React.forwardRef<HTMLButtonElement, React.ComponentProps<typeof AlertPrimitive.Cancel>>(({ className, asChild, ...props }, ref) => (
+  <AlertPrimitive.Cancel
+    ref={ref}
+    asChild={asChild}
+    data-slot="alert-dialog-cancel"
+    className={asChild ? className : cn(buttonVariants({ variant: "outline", size: "sm" }), "h-10 px-4", className)}
+    {...props}
+  />
+));
+AlertDialogCancel.displayName = "AlertDialogCancel";

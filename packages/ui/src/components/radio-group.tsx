@@ -50,6 +50,24 @@ export const Radio = React.forwardRef<React.ElementRef<typeof RadioPrimitive.Ite
 );
 Radio.displayName = "Radio";
 
+/** shadcn/ui's name: the bare radio button, without a label. Pair it with a <Label> or <FieldLabel>. */
+export const RadioGroupItem = React.forwardRef<React.ElementRef<typeof RadioPrimitive.Item>, React.ComponentPropsWithoutRef<typeof RadioPrimitive.Item>>(
+  ({ className, ...props }, ref) => (
+    <RadioPrimitive.Item
+      ref={ref}
+      data-slot="radio-group-item"
+      className={cn(
+        "size-5 shrink-0 rounded-full border-[1.5px] border-border-strong transition-[border-width,border-color] duration-200 ease-kn-spring",
+        "data-[state=checked]:border-[6px] data-[state=checked]:border-accent",
+        "focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-foreground focus-visible:ring-offset-2 focus-visible:ring-offset-background disabled:opacity-50",
+        className,
+      )}
+      {...props}
+    />
+  ),
+);
+RadioGroupItem.displayName = "RadioGroupItem";
+
 export type RadioCardProps = React.ComponentPropsWithoutRef<typeof RadioPrimitive.Item> & {
   title: React.ReactNode;
   description?: React.ReactNode;
