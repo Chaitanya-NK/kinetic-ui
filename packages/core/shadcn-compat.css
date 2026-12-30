@@ -1,0 +1,46 @@
+/*
+ * Optional: shadcn/ui's Tailwind colour names, mapped to Kinetic UI tokens, so classes such as
+ * text-muted-foreground, bg-primary, bg-popover or border-input keep working while you move code over.
+ *
+ *   @import "tailwindcss";
+ *   @import "@kineticui/core/styles.css";
+ *   @import "@kineticui/core/shadcn-compat.css";
+ *
+ * Not aliased, because the same names mean different things in the two systems:
+ *   accent  shadcn: a subtle hover background.  Kinetic: the brand colour.
+ *   muted   shadcn: a subtle background.        Kinetic: secondary text.
+ * Rename those usages: shadcn's bg-accent and bg-muted are bg-surface-raised or bg-surface-overlay here,
+ * and shadcn's text-accent-foreground is text-foreground.
+ *
+ * Every theme, accent and light/dark mode applies, because these read the same --kn-* variables.
+ */
+
+@theme inline {
+  --color-muted-foreground: var(--kn-muted);
+  --color-primary: var(--kn-accent);
+  --color-primary-foreground: var(--kn-accent-foreground);
+  --color-secondary: var(--kn-surface-overlay);
+  --color-secondary-foreground: var(--kn-foreground);
+  --color-destructive: var(--kn-danger);
+  --color-destructive-foreground: var(--kn-background);
+  --color-popover: var(--kn-surface-overlay);
+  --color-popover-foreground: var(--kn-foreground);
+  --color-card: var(--kn-surface);
+  --color-card-foreground: var(--kn-foreground);
+  --color-input: var(--kn-border);
+
+  --color-sidebar: var(--kn-surface);
+  --color-sidebar-foreground: var(--kn-foreground);
+  --color-sidebar-primary: var(--kn-accent);
+  --color-sidebar-primary-foreground: var(--kn-accent-foreground);
+  --color-sidebar-accent: var(--kn-surface-raised);
+  --color-sidebar-accent-foreground: var(--kn-foreground);
+  --color-sidebar-border: var(--kn-border);
+  --color-sidebar-ring: var(--kn-ring);
+
+  --color-chart-1: var(--kn-accent);
+  --color-chart-2: var(--kn-info);
+  --color-chart-3: var(--kn-warning);
+  --color-chart-4: var(--kn-success);
+  --color-chart-5: var(--kn-danger);
+}

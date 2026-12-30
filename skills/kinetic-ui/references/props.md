@@ -6,8 +6,8 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 **Button** (also accepts ButtonHTMLAttributes, HTMLAttributes)
 
-- `variant?`: `"link" | "destructive" | "soft" | "outline" | "primary" | "secondary" | "ghost"`
-- `size?`: `"sm" | "md" | "lg" | "icon" | "icon-sm"`
+- `variant?`: `"link" | "default" | "destructive" | "soft" | "outline" | "neutral" | "secondary" | "primary" | "ghost"`
+- `size?`: `"default" | "sm" | "md" | "lg" | "icon" | "icon-sm" | "icon-xs" | "icon-lg"`
 - `asChild?`: `boolean` = false. Render as the child element (e.g. a Next.js <Link>).
 - `loading?`: `boolean` = false. Shows a spinner and disables the button.
 
@@ -19,7 +19,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 **Badge** (also accepts HTMLAttributes)
 
-- `variant?`: `"warning" | "info" | "success" | "danger" | "solid" | "soft" | "outline" | "neutral"`
+- `variant?`: `"default" | "warning" | "destructive" | "info" | "success" | "danger" | "solid" | "soft" | "outline" | "neutral" | "secondary"`
 - `size?`: `"sm" | "md" | "lg"`
 - `dot?`: `boolean | "pulse"`. Show a status dot. `pulse` animates it.
 
@@ -37,33 +37,39 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `invalid?`: `boolean`
 - `showCount?`: `boolean`. Show "used / max" under the field when maxLength is set.
 
-**Field**
+**Field** (also accepts HTMLAttributes)
 
-- `children`: `ReactNode`
-- `label?`: `ReactNode`
-- `hint?`: `ReactNode`
-- `error?`: `ReactNode`
+- `label?`: `ReactNode`. All-in-one: the label above the control.
+- `hint?`: `ReactNode`. All-in-one: help text under the control.
+- `error?`: `ReactNode`. All-in-one: an error under the control, in place of the hint.
 - `htmlFor?`: `string`
-- `className?`: `string`
+- `orientation?`: `"horizontal" | "vertical" | "responsive"` = "vertical". vertical stacks label and control; horizontal puts them side by side (a switch beside its label); responsive is vertical on narrow screens and horizontal from md.
+- `children?`: `ReactNode`
+
+**FieldError** (also accepts HTMLAttributes)
+
+- `errors?`: `({ message?: string; })[]`. Errors as validation libraries return them. Duplicates are shown once; several become a list.
+
+**FieldLegend** (also accepts HTMLAttributes)
+
+- `variant?`: `"label" | "legend"` = "legend". legend is a heading for the set; label sizes it like a field label (for a radio group).
 
 ## select
 
 **Select**
 
-- `options`: `SelectOption[]`
+- `options?`: `SelectOption[]`
 - `value?`: `string`
 - `defaultValue?`: `string`
-- `onValueChange?`: `((value: string) => void)`
-- `placeholder?`: `string`
+- `onValueChange?`: `((value: string) => void) | ((value: string) => void)`
 - `disabled?`: `boolean`
-- `invalid?`: `boolean`
-- `className?`: `string`
-- `contentClassName?`: `string`
 - `name?`: `string`
-- `aria-label?`: `string`
-- `id?`: `string`
-- `size?`: `"sm" | "md" | "xs"` = "md". md (44px, default) for forms, sm (36px) for toolbars and table rows, xs (28px) for inline chips.
+- `children?`: `ReactNode`
+
+**SelectTrigger** (also accepts ButtonHTMLAttributes, HTMLAttributes)
+
 - `variant?`: `"default" | "ghost"` = "default". ghost drops the border, for a select embedded in another control.
+- `size?`: `"default" | "xs" | "sm" | "md"` = "default". sm is 32px; default follows the density (44px, or 36px when compact); xs is 28px.
 
 ## checkbox
 
@@ -125,7 +131,8 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 **SheetContent** (also accepts HTMLAttributes)
 
-- `side?`: `"start" | "end" | "right" | "bottom" | "left"` = "end". start and end follow the reading direction (end is the right edge in LTR, the left in RTL); left and right are fixed.
+- `side?`: `"start" | "end" | "top" | "right" | "bottom" | "left"` = "end". start and end follow the reading direction (end is the right edge in LTR, the left in RTL); left and right are fixed.
+- `showCloseButton?`: `boolean` = true. The × in the corner. Turn it off when the sheet has its own close control.
 
 ## popover
 
@@ -137,12 +144,8 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 **Tooltip**
 
-- `content`: `ReactNode`
-- `children`: `ReactNode`
-- `shortcut?`: `string`. Keyboard shortcut shown on the right, e.g. "⌘ C".
-- `side?`: `"top" | "right" | "bottom" | "left"` = "top"
-- `delay?`: `number` = 300
-- `className?`: `string`
+- `content?`: `ReactNode`
+- `children?`: `ReactNode`
 
 ## dropdown-menu
 
@@ -178,7 +181,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 - `src?`: `string`
 - `alt?`: `string` = ""
 - `fallback?`: `string`. Shown while the image loads or if it fails. Defaults to initials of `alt`.
-- `size?`: `"sm" | "md" | "lg" | "xl"` = "md"
+- `size?`: `"xs" | "sm" | "md" | "lg" | "xl"` = "md"
 - `status?`: `"online" | "away" | "busy" | "offline"`
 - `ring?`: `boolean`. Accent ring, e.g. for "has a new story".
 - `color?`: `string`. Fallback background colour.
@@ -188,7 +191,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 - `avatars`: `AvatarProps[]`
 - `max?`: `number` = 4. Show at most this many, then "+N".
-- `size?`: `"sm" | "md" | "lg" | "xl"` = "md"
+- `size?`: `"xs" | "sm" | "md" | "lg" | "xl"` = "md"
 - `className?`: `string`
 
 ## combobox
@@ -242,7 +245,7 @@ Generated from source. Everything else is documented at https://kinetic-ui.chait
 
 **CommandPalette**
 
-- `items`: `CommandItem[]`
+- `items`: `CommandPaletteItem[]`
 - `open?`: `boolean`
 - `onOpenChange?`: `((open: boolean) => void)`
 - `placeholder?`: `string`

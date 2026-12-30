@@ -1,6 +1,6 @@
 {
   "name": "@kineticui/create-app",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Start a Next.js or Vite app with Kinetic UI set up: `npm create @kineticui/app`.",
   "license": "MIT",
   "type": "module",

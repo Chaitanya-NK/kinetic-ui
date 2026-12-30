@@ -33,3 +33,22 @@ for (const { name, url } of pages) {
     expect(problems, `Accessibility problems on ${url}:\n  ${problems.join("\n  ")}`).toEqual([]);
   });
 }
+
+// The "Coming from shadcn/ui" examples on component pages: the live example and its code.
+const compatSlugs = ["select", "input", "tooltip", "sidebar", "alert-dialog", "dialog", "command", "input-group", "button", "badge"];
+for (const slug of compatSlugs) {
+  test(`shadcn section ${slug}`, async ({ page }) => {
+    await prepare(page);
+    await page.goto(`/components/${slug}#from-shadcn`);
+    await expect(page.locator("#from-shadcn [data-compat-demo] > *").first()).toBeVisible();
+    await settle(page, 800);
+    const results = await new AxeBuilder({ page })
+      .include("#from-shadcn")
+      .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa"])
+      .analyze();
+    const problems = results.violations
+      .filter((v) => v.impact === "serious" || v.impact === "critical")
+      .map((v) => `${v.id} (${v.impact}): ${v.help}\n    ${v.nodes.slice(0, 3).map((n) => n.target.join(" ")).join("\n    ")}`);
+    expect(problems, `Accessibility problems in the shadcn section of ${slug}:\n  ${problems.join("\n  ")}`).toEqual([]);
+  });
+}

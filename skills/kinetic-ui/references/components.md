@@ -1,6 +1,6 @@
-# Kinetic UI components (v0.8.0)
+# Kinetic UI components (v0.9.0)
 
-247 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
+249 components. Install source with `npx @kineticui/cli add <name>`, or import from npm as shown.
 
 ## ai
 
@@ -148,6 +148,7 @@
 - **color-picker**: Saturation area, hue slider, hex field, eyedropper and swatches. `import { ColorPicker, ColorPickerPopover } from "@kineticui/ui"`
 - **color-wheel**: Pick hue and saturation on a wheel, by pointer or arrow keys. `import { ColorWheel } from "@kineticui/ui"`
 - **combobox**: Searchable select; set multiple for tag-style multi-select, with create. `import { Combobox } from "@kineticui/ui"`
+- **command**: Composable command menu on cmdk (Command, CommandInput, CommandList, CommandItem…), for searchable pickers and ⌘K menus. `import { Command, CommandDialog, CommandInput, CommandList, CommandEmpty, CommandGroup, … } from "@kineticui/ui"`
 - **currency-input**: Formats money as you type per currency and locale, with presets and limits. `import { CurrencyInput } from "@kineticui/ui"`
 - **date-time-picker**: Pick a day and a time in one popover: calendar, time wheels and quick picks like Tomorrow 9 AM. `import { DateTimePicker } from "@kineticui/ui"`
 - **emoji-picker**: Searchable emoji picker with recents, plus Slack-style reaction chips. `import { EmojiPicker, ReactionBar } from "@kineticui/ui"`
@@ -157,7 +158,8 @@
 - **font-picker**: Font chooser with categories, live preview text and optional Google Fonts loading. `import { FontPicker } from "@kineticui/ui"`
 - **gradient-picker**: Draggable stops, linear/radial/conic, angle dial, presets and copy CSS. `import { GradientPicker } from "@kineticui/ui"`
 - **inline-edit**: Click text to edit in place. Enter saves, Escape cancels. `import { InlineEdit } from "@kineticui/ui"`
-- **input**: Input, Textarea, Label and Field with leading/trailing slots and states. `import { Input, Textarea, Label, Field } from "@kineticui/ui"`
+- **input-group**: An input with icons, text, buttons or a toolbar row inside its border: InputGroup, InputGroupAddon, InputGroupInput, InputGroupButton. `import { InputGroup, InputGroupAddon, InputGroupInput, InputGroupTextarea, InputGroupText, InputGroupButton } from "@kineticui/ui"`
+- **input**: Input, Textarea, Label and Field, with composable Field parts (FieldLabel, FieldError, FieldSet…) named like shadcn/ui's. `import { Input, Textarea, Label, Field, FieldLabel, FieldDescription, … } from "@kineticui/ui"`
 - **json-input**: A JSON field that validates as you type, formats on blur and indents with Tab. `import { JsonInput } from "@kineticui/ui"`
 - **markdown-editor**: Markdown with toolbar, shortcuts and a safe live preview (split or tabs). Exports <Markdown>. `import { Markdown, MarkdownEditor } from "@kineticui/ui"`
 - **mask-input**: Formats as you type: phone numbers, cards, dates and IDs, with ready-made masks. `import { MaskInput } from "@kineticui/ui"`
@@ -167,12 +169,12 @@
 - **passkey-login**: Passwordless sign-in with passkey and a magic-link fallback. `import { PasskeyLogin } from "@kineticui/ui"`
 - **password-input**: Show/hide toggle with a live strength meter and rule checklist. `import { PasswordInput } from "@kineticui/ui"`
 - **phone-input**: Country picker with auto-formatting and E.164 output. `import { PhoneInput } from "@kineticui/ui"`
-- **radio-group**: Radio, RadioGroup and selectable RadioCard. `import { RadioGroup, Radio, RadioCard } from "@kineticui/ui"`
+- **radio-group**: Radio, RadioGroup and selectable RadioCard. `import { RadioGroup, Radio, RadioGroupItem, RadioCard } from "@kineticui/ui"`
 - **rating**: Star rating with hover preview, labels and keyboard support. `import { Rating } from "@kineticui/ui"`
 - **relative-date-range**: Time range picker with quick-selects (Last 24 hours, Yesterday, Last week) and date math like now-1d/d, plus a parser you can use on its own. `import { RelativeDateRangePicker } from "@kineticui/ui"`
 - **rich-text-editor**: WYSIWYG editor with toolbar, shortcuts, plain-text paste and word count. `import { RichTextEditor } from "@kineticui/ui"`
 - **search-input**: Search field with clear button, / shortcut and result count. `import { SearchInput } from "@kineticui/ui"`
-- **select**: Custom select with groups, icons and descriptions. `import { Select } from "@kineticui/ui"`
+- **select**: Custom select with groups, icons and descriptions, or composable SelectTrigger/SelectContent/SelectItem parts named like shadcn/ui's. `import { Select, SelectTrigger, SelectValue, SelectContent, SelectItem, SelectGroup, … } from "@kineticui/ui"`
 - **signature-pad**: Draw a signature with mouse, pen or finger; export as PNG. `import { SignaturePad } from "@kineticui/ui"`
 - **slider**: Single or range slider with value bubble. `import { Slider } from "@kineticui/ui"`
 - **switch**: Spring-loaded toggle with optional label. `import { Switch } from "@kineticui/ui"`
@@ -251,7 +253,7 @@
 - **page-header**: Breadcrumbs, icon, title, badges, actions, meta and tabs. `import { PageHeader } from "@kineticui/ui"`
 - **pagination**: Numbered pagination with smart gaps. `import { Pagination } from "@kineticui/ui"`
 - **shortcut-overlay**: Press ? for all shortcuts; useHotkeys supports combos and sequences. `import { Keys, ShortcutOverlay } from "@kineticui/ui"`
-- **sidebar**: App sidebar with sections, badges, footer slot and collapse-to-icons. `import { Sidebar, SidebarSection, SidebarItem } from "@kineticui/ui"`
+- **sidebar**: App sidebar: all-in-one with sections and badges, or the composable SidebarProvider set with icon collapse, ⌘B, a cookie and a mobile sheet. `import { Sidebar, SidebarSection, SidebarItem, SidebarProvider, SidebarTrigger, SidebarRail, … } from "@kineticui/ui"`
 - **speed-dial**: Floating action button that fans out labelled actions. `import { SpeedDial } from "@kineticui/ui"`
 - **stepper**: Numbered steps with a filling connector. `import { Stepper } from "@kineticui/ui"`
 - **table-of-contents**: On-this-page list that highlights the section you're reading. `import { TableOfContents } from "@kineticui/ui"`
@@ -261,7 +263,7 @@
 ## overlay
 
 - **affix**: Pins content to a corner of the viewport, optionally after scrolling. `import { Affix } from "@kineticui/ui"`
-- **alert-dialog**: Blocking confirmation with tones, async confirm and type-to-confirm. `import { ConfirmDialog } from "@kineticui/ui"`
+- **alert-dialog**: Blocking confirmation with tones, async confirm and type-to-confirm. `import { ConfirmDialog, AlertDialog, AlertDialogTrigger, AlertDialogPortal, AlertDialogOverlay, AlertDialogContent, … } from "@kineticui/ui"`
 - **context-menu**: Right-click menu with shortcuts, submenus and destructive items. `import { ContextMenu, ContextMenuTrigger, ContextMenuSub, ContextMenuContent, ContextMenuItem, ContextMenuSeparator, … } from "@kineticui/ui"`
 - **dialog**: Modal dialog that springs in, plus Sheet (side and bottom drawers). `import { Dialog, DialogTrigger, DialogClose, DialogContent, DialogHeader, DialogFooter, … } from "@kineticui/ui"`
 - **dropdown-menu**: Menus with shortcuts, checkbox and radio items, and submenus. `import { DropdownMenu, DropdownMenuTrigger, DropdownMenuGroup, DropdownMenuSub, DropdownMenuRadioGroup, DropdownMenuContent, … } from "@kineticui/ui"`
@@ -269,7 +271,7 @@
 - **hover-card**: Rich preview card on hover or focus, with intent delay. `import { HoverCard } from "@kineticui/ui"`
 - **lightbox**: Image grid with full-screen viewer, swipe, keys and thumbnails. `import { Lightbox } from "@kineticui/ui"`
 - **popover**: Anchored floating panel with optional arrow. `import { Popover, PopoverTrigger, PopoverClose, PopoverContent } from "@kineticui/ui"`
-- **tooltip**: Zero-setup tooltip with arrow and keyboard shortcut slot. `import { Tooltip } from "@kineticui/ui"`
+- **tooltip**: Zero-setup tooltip with arrow and keyboard shortcut slot. Also composable: TooltipProvider, TooltipTrigger, TooltipContent. `import { Tooltip, TooltipProvider, TooltipTrigger, TooltipContent } from "@kineticui/ui"`
 - **tour**: Spotlight onboarding tour with animated cutout and step dots. `import { Tour } from "@kineticui/ui"`
 
 ## playful

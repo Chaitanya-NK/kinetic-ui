@@ -1,6 +1,6 @@
 {
   "name": "@kineticui/core",
-  "version": "0.8.0",
+  "version": "0.9.0",
   "description": "Kinetic UI core: design tokens, theme provider, cn(), hooks and an optional Emotion theme.",
   "license": "MIT",
   "type": "module",
@@ -22,13 +22,15 @@
       "types": "./dist/emotion.d.ts",
       "import": "./dist/emotion.js"
     },
-    "./styles.css": "./styles.css"
+    "./styles.css": "./styles.css",
+    "./shadcn-compat.css": "./shadcn-compat.css"
   },
   "files": [
     "dist",
     "styles.css",
     "README.md",
-    "LICENSE"
+    "LICENSE",
+    "shadcn-compat.css"
   ],
   "scripts": {
     "build": "tsup",

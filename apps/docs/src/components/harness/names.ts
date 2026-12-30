@@ -32,6 +32,12 @@ export const harnessNames = [
   "time-picker",
   "sortable-list",
   "carousel",
+  "select-parts",
+  "tooltip-parts",
+  "sidebar-parts",
+  "field-parts",
+  "alert-dialog-parts",
+  "command-parts",
 ] as const;
 
 export type HarnessName = (typeof harnessNames)[number];

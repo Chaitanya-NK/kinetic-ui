@@ -2,6 +2,29 @@
 
 All packages (`@kineticui/core`, `icons`, `motion`, `ui`, `blocks`, `cli`, `mcp`, `create-app`) share one version number.
 
+## [0.9.0] - 2026-12-30
+
+shadcn/ui-compatible composable APIs. Code written for shadcn/ui's parts now moves over with an import change. Every existing all-in-one API works exactly as before.
+
+### Added
+- `Select` parts: leave out `options` and `Select` is the composable root, with `SelectTrigger` (`size="sm" | "default"`), `SelectValue`, `SelectContent`, `SelectItem` (any children: avatars, colour dots, badges), `SelectGroup`, `SelectLabel`, `SelectSeparator` and the scroll buttons. The trigger has `role="combobox"` and items `role="option"`; typeahead and arrow keys work.
+- `Field` parts, with no form library needed and no hooks, so they render on the server: `FieldLabel` (also wraps a choice card), `FieldDescription`, `FieldError` (children or an `errors` array, de-duplicated, nothing rendered when empty), `FieldGroup`, `FieldSet`, `FieldLegend`, `FieldContent`, `FieldTitle`, `FieldSeparator`. `Field` takes `orientation` and `data-invalid`; `aria-invalid` on Input, Textarea and SelectTrigger gives the red border.
+- `Tooltip` parts: leave out `content` and `Tooltip` is the composable root, with `TooltipTrigger`, `TooltipContent` and an optional `TooltipProvider` for the delay. A `Kbd` inside the content restyles for the dark surface.
+- `Sidebar` parts: inside a `SidebarProvider`, `Sidebar` is shadcn/ui's composable sidebar (`side`, `variant`, `collapsible="offcanvas" | "icon" | "none"`) with `useSidebar()`, `SidebarTrigger`, `SidebarRail`, `SidebarInset`, `SidebarHeader`, `SidebarContent`, `SidebarFooter`, `SidebarGroup` (+ label, action, content), `SidebarMenu`, `SidebarMenuItem`, `SidebarMenuButton` (`isActive`, `tooltip` when collapsed, `asChild`), `SidebarMenuAction`, `SidebarMenuBadge`, `SidebarMenuSkeleton`, `SidebarMenuSub` (+ item, button), `SidebarInput` and `SidebarSeparator`. The state is kept in the `sidebar_state` cookie, Ctrl/⌘ + B toggles it, and below 768px it opens as a sheet that keeps focus inside. It follows right-to-left layouts.
+- `AlertDialog` parts: `AlertDialog`, `AlertDialogTrigger`, `AlertDialogContent`, `AlertDialogHeader`, `AlertDialogFooter`, `AlertDialogTitle`, `AlertDialogDescription`, `AlertDialogAction` and `AlertDialogCancel` (both take your own Button with `asChild`). `ConfirmDialog` is unchanged.
+- `Sheet` parts: `SheetHeader`, `SheetFooter`, `SheetTitle`, `SheetDescription`, `SheetClose`; `SheetContent` adds `side="top"` and `showCloseButton`.
+- `Command` parts (cmdk): `Command`, `CommandDialog`, `CommandInput`, `CommandList`, `CommandEmpty`, `CommandGroup`, `CommandItem`, `CommandSeparator`, `CommandShortcut`, with locale defaults for the placeholder and empty text.
+- `InputGroup` parts: `InputGroup`, `InputGroupAddon` (`align="inline-start" | "inline-end" | "block-start" | "block-end"`), `InputGroupInput`, `InputGroupTextarea`, `InputGroupButton`, `InputGroupText`.
+- `RadioGroupItem`: the bare radio button, as in shadcn/ui.
+- Density: `<ThemeProvider density="compact">`, or `data-kn-density="compact"` on any element, makes medium controls 36px instead of 44px and tightens menu items, options, tabs and table cells. Controls read `--kn-control-h`.
+- shadcn/ui variant names: Button `variant="default"` (primary) and a new `neutral` variant (shadcn's secondary), sizes `default`, `icon-xs` and `icon-lg`; Badge `default`, `secondary` and `destructive`. Avatar `size="xs"` (24px).
+- `@kineticui/core/shadcn-compat.css`: maps shadcn/ui's colour names (`muted-foreground`, `primary`, `secondary`, `destructive`, `popover`, `card`, `input`, `sidebar-*`, `chart-1` to `chart-5`) to Kinetic's tokens.
+- Docs: a "Coming from shadcn/ui" section with a live example on the Select, Input, Tooltip, Sidebar, AlertDialog, Dialog, Command, InputGroup, Button and Badge pages; new Command and InputGroup pages; density and colour-name sections in the docs; an updated shadcn/ui migration guide.
+- Tests: keyboard tests for the new parts (Select typeahead and arrows, Tooltip on focus, Sidebar Ctrl/⌘ + B and its cookie, the focus trap in the phone sheet, Field errors, AlertDialog, Command filtering) and axe checks on every "Coming from shadcn/ui" section.
+
+### Changed
+- The `CommandPalette` item type is now `CommandPaletteItem`. Importing it as the type `CommandItem` still compiles, but is deprecated, because `CommandItem` is now the cmdk part.
+
 ## [0.8.0] - 2026-12-28
 
 ### Added

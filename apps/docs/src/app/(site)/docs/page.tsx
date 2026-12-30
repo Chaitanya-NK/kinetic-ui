@@ -158,6 +158,35 @@ import { createTheme, themeToCss } from "@kineticui/core";
 const css = themeToCss(createTheme({ mode: "dark", background: "#0b1020", foreground: "#e6ebff", accent: "#ff5a1f" }));`}
         />
 
+        <H2 id="density">Density</H2>
+        <p>
+          For data-heavy screens, <code className="font-mono text-foreground">density=&quot;compact&quot;</code> makes buttons, inputs and select triggers 36px
+          instead of 44px and tightens menu items, tabs and table cells. It sets <code className="font-mono text-foreground">data-kn-density</code> on the page;
+          put that attribute on one element to make only that part compact. Your own controls can follow it with{" "}
+          <code className="font-mono text-foreground">h-[var(--kn-control-h)]</code>.
+        </p>
+        <CodeBlock
+          code={`<ThemeProvider density="compact">…</ThemeProvider>
+
+// or only one area
+<section data-kn-density="compact">…</section>`}
+        />
+
+        <H2 id="shadcn-colours">shadcn/ui colour names</H2>
+        <p>
+          Moving code from shadcn/ui? One extra import maps its colour classes (<code className="font-mono text-foreground">text-muted-foreground</code>,{" "}
+          <code className="font-mono text-foreground">bg-primary</code>, <code className="font-mono text-foreground">bg-destructive</code>,{" "}
+          <code className="font-mono text-foreground">bg-popover</code>, <code className="font-mono text-foreground">bg-sidebar</code> and the rest) to Kinetic&apos;s
+          tokens, so they follow the theme. <code className="font-mono text-foreground">accent</code> and <code className="font-mono text-foreground">muted</code> are
+          left out because Kinetic already uses those names.{" "}
+          <Link href="/docs/migrate/shadcn" className="text-accent underline decoration-accent/40 underline-offset-2 hover:decoration-accent">Migrating from shadcn/ui →</Link>
+        </p>
+        <CodeBlock
+          code={`@import "tailwindcss";
+@import "@kineticui/core/styles.css";
+@import "@kineticui/core/shadcn-compat.css";`}
+        />
+
         <H2 id="motion">Motion &amp; accessibility</H2>
         <p>
           Animations use spring physics and respect <code className="font-mono text-foreground">prefers-reduced-motion</code>. Interactive pieces are built on

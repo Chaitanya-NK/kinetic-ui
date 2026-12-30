@@ -15,7 +15,11 @@ type ThemeContextValue = {
   setTheme: (theme: ThemeName) => void;
   setMode: (mode: ThemeMode) => void;
   setAccent: (accent: ThemeAccent) => void;
+  density: ThemeDensity;
 };
+
+/** comfortable: 44px controls (the default). compact: 36px controls and tighter menus, tabs and table rows, for dense apps. */
+export type ThemeDensity = "comfortable" | "compact";
 
 const ThemeContext = React.createContext<ThemeContextValue | null>(null);
 
@@ -31,6 +35,12 @@ export type ThemeProviderProps = {
    * who ask for less of it, while fades and colour changes still run; "always" and "never" force it.
    */
   reducedMotion?: "user" | "always" | "never";
+  /**
+   * "compact" shrinks medium controls (Button, Input, Select) to 36px and tightens menus, tabs and
+   * table rows, by setting data-kn-density="compact" on <html>. Set that attribute in your HTML too
+   * to avoid a jump on first paint, or on any element to make just that part compact.
+   */
+  density?: ThemeDensity;
 };
 
 function readStored<T extends string>(key: string | null, fallback: T): T {
@@ -53,6 +63,7 @@ export function ThemeProvider({
   defaultTheme = "default",
   storageKey = "kinetic-theme",
   reducedMotion = "user",
+  density = "comfortable",
 }: ThemeProviderProps) {
   const [mode, setModeState] = React.useState<ThemeMode>(defaultMode);
   const [accent, setAccentState] = React.useState<ThemeAccent>(defaultAccent);
@@ -83,6 +94,12 @@ export function ThemeProvider({
     else root.dataset.theme = theme;
   }, [resolvedMode, accent, theme]);
 
+  React.useEffect(() => {
+    const root = document.documentElement;
+    if (density === "compact") root.dataset.knDensity = "compact";
+    else delete root.dataset.knDensity;
+  }, [density]);
+
   const persist = (suffix: string, value: string) => {
     if (!storageKey) return;
     try {
@@ -110,9 +127,10 @@ export function ThemeProvider({
         setAccentState(a);
         persist("accent", a);
       },
+      density,
     }),
     // eslint-disable-next-line react-hooks/exhaustive-deps
-    [mode, resolvedMode, accent, theme],
+    [mode, resolvedMode, accent, theme, density],
   );
 
   return (

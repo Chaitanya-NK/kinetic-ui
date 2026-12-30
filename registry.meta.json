@@ -12,7 +12,7 @@
   "input": {
     "title": "Input",
     "category": "forms",
-    "description": "Input, Textarea, Label and Field with leading/trailing slots and states."
+    "description": "Input, Textarea, Label and Field, with composable Field parts (FieldLabel, FieldError, FieldSet…) named like shadcn/ui's."
   },
   "checkbox": {
     "title": "Checkbox",
@@ -52,7 +52,7 @@
   "tooltip": {
     "title": "Tooltip",
     "category": "overlay",
-    "description": "Zero-setup tooltip with arrow and keyboard shortcut slot."
+    "description": "Zero-setup tooltip with arrow and keyboard shortcut slot. Also composable: TooltipProvider, TooltipTrigger, TooltipContent."
   },
   "progress": {
     "title": "Progress",
@@ -192,7 +192,7 @@
   "select": {
     "title": "Select",
     "category": "forms",
-    "description": "Custom select with groups, icons and descriptions."
+    "description": "Custom select with groups, icons and descriptions, or composable SelectTrigger/SelectContent/SelectItem parts named like shadcn/ui's."
   },
   "combobox": {
     "title": "Combobox",
@@ -292,7 +292,7 @@
   "sidebar": {
     "title": "Sidebar",
     "category": "navigation",
-    "description": "App sidebar with sections, badges, footer slot and collapse-to-icons."
+    "description": "App sidebar: all-in-one with sections and badges, or the composable SidebarProvider set with icon collapse, ⌘B, a cookie and a mobile sheet."
   },
   "mega-menu": {
     "title": "Mega Menu",
@@ -1734,5 +1734,15 @@
     "title": "Locale & Direction Provider",
     "category": "foundations",
     "description": "Language, formats and direction for every component: built-in labels in English, Hindi, Arabic, German and Japanese, locale dates and numbers, and right to left."
+  },
+  "command": {
+    "title": "Command",
+    "category": "forms",
+    "description": "Composable command menu on cmdk (Command, CommandInput, CommandList, CommandItem…), for searchable pickers and ⌘K menus."
+  },
+  "input-group": {
+    "title": "Input Group",
+    "category": "forms",
+    "description": "An input with icons, text, buttons or a toolbar row inside its border: InputGroup, InputGroupAddon, InputGroupInput, InputGroupButton."
   }
 }
